@@ -1,11 +1,32 @@
 On{PxqW6TB18FM}: {UNKNOWN_DETOUR: Priority: 0}[DisplayMessageCommand::]Celeste.Mod.DisplayMessageCommand.DisplayMessageCommandModule.copyConsoleCommandToHolder(orig_EnterCommand,Commands)
+[V_0] System.String
+[V_1] System.String[]
+[V_2] System.Exception
    IL_0000: ldarg.0
    IL_0001: ldfld System.String Monocle.Commands::currentText
-   IL_0006: ldstr ","
-   IL_000b: ldstr ""
-   IL_0010: callvirt System.String System.String::Replace(System.String,System.String)
-   IL_0015: call System.Boolean System.String::IsNullOrWhiteSpace(System.String)
-   IL_001a: brtrue.s IL_0022
-   IL_001c: ldarg.0
-   IL_001d: callvirt System.Void Monocle.Commands::orig_EnterCommand()
-   IL_0022: ret
+   IL_0006: ldloca.s V_0
+   IL_0008: ldloca.s V_1
+   IL_000a: call System.Void Monocle.Commands::ParseCommand(System.String,System.String&,System.String[]&)
+   IL_000f: leave.s IL_0035
+   IL_0011: stloc.2
+   IL_0012: ldarg.0
+   IL_0013: callvirt System.Void Monocle.Commands::<EnterCommand>g__RecordCommand|32_0()
+   IL_0018: ldarg.0
+   IL_0019: ldstr "Invalid command: "
+   IL_001e: ldloc.2
+   IL_001f: callvirt System.String System.Exception::get_Message()
+   IL_0024: call System.String System.String::Concat(System.String,System.String)
+   IL_0029: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::get_Yellow()
+   IL_002e: callvirt System.Void Monocle.Commands::Log(System.Object,Microsoft.Xna.Framework.Color)
+   IL_0033: leave.s IL_0048
+   IL_0035: ldloc.0
+   IL_0036: brtrue.s IL_0039
+   IL_0038: ret
+   IL_0039: ldarg.0
+   IL_003a: callvirt System.Void Monocle.Commands::<EnterCommand>g__RecordCommand|32_0()
+   IL_003f: ldarg.0
+   IL_0040: ldloc.0
+   IL_0041: ldloc.1
+   IL_0042: callvirt System.Void Monocle.Commands::ExecuteCommand(System.String,System.String[])
+   IL_0047: ret
+   IL_0048: ret
