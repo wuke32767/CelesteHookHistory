@@ -1,4 +1,5 @@
 On{F2jI+fGBWak}: {UNKNOWN_DETOUR: Priority: 0}[XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.TimedStrawberry.OnStrawberryOnAnimate(orig_OnAnimate,Strawberry,String)
+IL: {UNKNOWN_DETOUR: Priority: -1}[audiohelper::]Celeste.Mod.audiohelper.audiohelperModule.IL_BlueberryPulseHook(ILContext)
 IL: {ExtendedVariantMode_Default: }[ExtendedVariantMode::]ExtendedVariants.Variants.AllStrawberriesAreGoldens.patchAllGoldenFlags(ILContext)
 IL: {MaddieHelpingHand_Default: }[MaxHelpingHand::]Celeste.Mod.MaxHelpingHand.Entities.SecretBerry.replaceStrawberryStrings(ILContext)
 IL: {MaddieHelpingHand_Default: }[MaxHelpingHand::]Celeste.Mod.MaxHelpingHand.Entities.SecretBerry.toggleStrawberryPulse(ILContext)
@@ -69,6 +70,8 @@ IL: {MaddieHelpingHand_Default: }[MaxHelpingHand::]Celeste.Mod.MaxHelpingHand.En
    IL_00a5: ldstr "event:/game/general/strawberry_pulse"
  + IL_10003: ldarg.0 @ [MaxHelpingHand::]Celeste.Mod.MaxHelpingHand.Entities.SecretBerry.replaceStrawberryStrings(ILContext)
  + IL_10004: call System.String Celeste.Mod.MaxHelpingHand.Entities.SecretBerry::getStrawberryPulseSound(System.String,Celeste.Strawberry) @ [MaxHelpingHand::]Celeste.Mod.MaxHelpingHand.Entities.SecretBerry.replaceStrawberryStrings(ILContext)
+ + IL_10005: ldarg.0 @ [audiohelper::]Celeste.Mod.audiohelper.audiohelperModule.IL_BlueberryPulseHook(ILContext)
+ + IL_10006: call System.String Celeste.Mod.audiohelper.audiohelperModule::BlueberryPulseDelegate(System.String,Celeste.Strawberry) @ [audiohelper::]Celeste.Mod.audiohelper.audiohelperModule.IL_BlueberryPulseHook(ILContext)
    IL_00aa: ldarg.0
    IL_00ab: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
    IL_00b0: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String,Microsoft.Xna.Framework.Vector2)
@@ -88,8 +91,10 @@ IL: {MaddieHelpingHand_Default: }[MaxHelpingHand::]Celeste.Mod.MaxHelpingHand.En
    IL_00e2: pop
    IL_00e3: ret
    IL_00e4: ldstr "event:/game/general/strawberry_pulse"
- + IL_10005: ldarg.0 @ [MaxHelpingHand::]Celeste.Mod.MaxHelpingHand.Entities.SecretBerry.replaceStrawberryStrings(ILContext)
- + IL_10006: call System.String Celeste.Mod.MaxHelpingHand.Entities.SecretBerry::getStrawberryPulseSound(System.String,Celeste.Strawberry) @ [MaxHelpingHand::]Celeste.Mod.MaxHelpingHand.Entities.SecretBerry.replaceStrawberryStrings(ILContext)
+ + IL_10007: ldarg.0 @ [MaxHelpingHand::]Celeste.Mod.MaxHelpingHand.Entities.SecretBerry.replaceStrawberryStrings(ILContext)
+ + IL_10008: call System.String Celeste.Mod.MaxHelpingHand.Entities.SecretBerry::getStrawberryPulseSound(System.String,Celeste.Strawberry) @ [MaxHelpingHand::]Celeste.Mod.MaxHelpingHand.Entities.SecretBerry.replaceStrawberryStrings(ILContext)
+ + IL_10009: ldarg.0 @ [audiohelper::]Celeste.Mod.audiohelper.audiohelperModule.IL_BlueberryPulseHook(ILContext)
+ + IL_1000a: call System.String Celeste.Mod.audiohelper.audiohelperModule::BlueberryPulseDelegate(System.String,Celeste.Strawberry) @ [audiohelper::]Celeste.Mod.audiohelper.audiohelperModule.IL_BlueberryPulseHook(ILContext)
    IL_00e9: ldarg.0
    IL_00ea: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
    IL_00ef: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String,Microsoft.Xna.Framework.Vector2)

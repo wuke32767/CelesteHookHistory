@@ -1,0 +1,171 @@
+IL: [LuckyHelper::]LuckyHelper.Entities.EeveeLike.FollowerContainer.LeaderOnUpdate(ILContext)
+[V_0] Microsoft.Xna.Framework.Vector2
+[V_1] System.Int32
+[V_2] System.Boolean
+[V_3] Microsoft.Xna.Framework.Vector2
+[V_4] System.Boolean
+[V_5] System.Collections.Generic.List`1/Enumerator<Celeste.Follower>
+[V_6] Celeste.Follower
+[V_7] Microsoft.Xna.Framework.Vector2
+[V_8] System.Boolean
+[V_9] System.Boolean
+   IL_0000: nop
+   IL_0001: ldarg.1
+   IL_0002: callvirt Monocle.Entity Monocle.Component::get_Entity()
+   IL_0007: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_000c: ldarg.1
+   IL_000d: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Leader::Position
+   IL_0012: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0017: stloc.0
+   IL_0018: ldarg.1
+   IL_0019: ldfld System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2> Celeste.Leader::PastPoints
+   IL_001e: callvirt System.Int32 System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::get_Count()
+   IL_0023: brfalse.s IL_004b
+   IL_0025: ldloc.0
+   IL_0026: ldarg.1
+   IL_0027: ldfld System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2> Celeste.Leader::PastPoints
+   IL_002c: ldc.i4.0
+   IL_002d: callvirt T System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::get_Item(System.Int32)
+   IL_0032: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Subtraction(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0037: stloc.3
+   IL_0038: ldloca.s V_3
+   IL_003a: call System.Single Microsoft.Xna.Framework.Vector2::Length()
+   IL_003f: call System.Single VivHelper.VivHelperModule::getFPDistance()
+   IL_0044: clt.un
+   IL_0046: ldc.i4.0
+   IL_0047: ceq
+   IL_0049: br.s IL_004c
+   IL_004b: ldc.i4.1
+   IL_004c: stloc.2
+   IL_004d: ldloc.2
+   IL_004e: brfalse.s IL_0093
+   IL_0050: nop
+   IL_0051: ldarg.1
+   IL_0052: ldfld System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2> Celeste.Leader::PastPoints
+   IL_0057: ldc.i4.0
+   IL_0058: ldloc.0
+   IL_0059: callvirt System.Void System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::Insert(System.Int32,T)
+   IL_005e: nop
+   IL_005f: ldarg.1
+   IL_0060: ldfld System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2> Celeste.Leader::PastPoints
+   IL_0065: callvirt System.Int32 System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::get_Count()
+   IL_006a: ldc.i4 350
+   IL_006f: cgt
+   IL_0071: stloc.s V_4
+   IL_0073: ldloc.s V_4
+   IL_0075: brfalse.s IL_0092
+   IL_0077: nop
+   IL_0078: ldarg.1
+   IL_0079: ldfld System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2> Celeste.Leader::PastPoints
+   IL_007e: ldarg.1
+   IL_007f: ldfld System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2> Celeste.Leader::PastPoints
+   IL_0084: callvirt System.Int32 System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::get_Count()
+   IL_0089: ldc.i4.1
+   IL_008a: sub
+   IL_008b: callvirt System.Void System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::RemoveAt(System.Int32)
+   IL_0090: nop
+   IL_0091: nop
+   IL_0092: nop
+   IL_0093: call System.Single VivHelper.VivHelperModule::getFPDistance()
+   IL_0098: conv.i4
+   IL_0099: stloc.1
+   IL_009a: nop
+   IL_009b: ldarg.1
+   IL_009c: ldfld System.Collections.Generic.List`1<Celeste.Follower> Celeste.Leader::Followers
+   IL_00a1: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.Follower>::GetEnumerator()
+   IL_00a6: stloc.s V_5
+   IL_00a8: br IL_0181
+   IL_00ad: ldloca.s V_5
+   IL_00af: call T System.Collections.Generic.List`1/Enumerator<Celeste.Follower>::get_Current()
+   IL_00b4: stloc.s V_6
+ + IL_10000: ldloc V_1 @ [LuckyHelper::]LuckyHelper.Entities.EeveeLike.FollowerContainer.LeaderOnUpdate(ILContext)
+ + IL_10001: ldloc V_6 @ [LuckyHelper::]LuckyHelper.Entities.EeveeLike.FollowerContainer.LeaderOnUpdate(ILContext)
+ + IL_10002: ldc.i4 0 @ [LuckyHelper::]LuckyHelper.Entities.EeveeLike.FollowerContainer.LeaderOnUpdate(ILContext)
+ + IL_10003: ldc.i4 0 @ [LuckyHelper::]LuckyHelper.Entities.EeveeLike.FollowerContainer.LeaderOnUpdate(ILContext)
+ + IL_10004: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [LuckyHelper::]LuckyHelper.Entities.EeveeLike.FollowerContainer.LeaderOnUpdate(ILContext)
+       => Invoke: [LuckyHelper::]LuckyHelper.Entities.EeveeLike.FollowerContainer+<>c.<LeaderOnUpdate>b__4_1(Int32,Follower)
+ + IL_10005: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal2<System.Int32,System.Int32,Celeste.Follower>(T0,T1,MonoMod.Cil.FastDelegateInvokers/TypeVal2`3<TResult,T0,T1>) @ [LuckyHelper::]LuckyHelper.Entities.EeveeLike.FollowerContainer.LeaderOnUpdate(ILContext)
+ + IL_10006: stloc V_1 @ [LuckyHelper::]LuckyHelper.Entities.EeveeLike.FollowerContainer.LeaderOnUpdate(ILContext)
+   IL_00b6: nop
+   IL_00b7: ldloc.1
+   IL_00b8: ldarg.1
+   IL_00b9: ldfld System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2> Celeste.Leader::PastPoints
+   IL_00be: callvirt System.Int32 System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::get_Count()
+   IL_00c3: clt
+   IL_00c5: ldc.i4.0
+   IL_00c6: ceq
+   IL_00c8: stloc.s V_8
+   IL_00ca: ldloc.s V_8
+   IL_00cc: brfalse.s IL_00d4
+   IL_00ce: nop
+   IL_00cf: br IL_018d
+   IL_00d4: ldarg.1
+   IL_00d5: ldfld System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2> Celeste.Leader::PastPoints
+   IL_00da: ldloc.1
+   IL_00db: callvirt T System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::get_Item(System.Int32)
+   IL_00e0: stloc.s V_7
+   IL_00e2: ldloc.s V_6
+   IL_00e4: ldfld System.Single Celeste.Follower::DelayTimer
+   IL_00e9: ldc.r4 0
+   IL_00ee: bgt.un.s IL_00f9
+   IL_00f0: ldloc.s V_6
+   IL_00f2: ldfld System.Boolean Celeste.Follower::MoveTowardsLeader
+   IL_00f7: br.s IL_00fa
+   IL_00f9: ldc.i4.0
+   IL_00fa: stloc.s V_9
+   IL_00fc: ldloc.s V_9
+   IL_00fe: brfalse IL_0178
+   IL_0103: nop
+   IL_0104: ldloc.s V_6
+   IL_0106: callvirt Monocle.Entity Monocle.Component::get_Entity()
+   IL_010b: ldloc.s V_6
+   IL_010d: callvirt Monocle.Entity Monocle.Component::get_Entity()
+   IL_0112: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_0117: ldloc.s V_7
+   IL_0119: ldloc.s V_6
+   IL_011b: callvirt Monocle.Entity Monocle.Component::get_Entity()
+   IL_0120: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_0125: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Subtraction(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_012a: ldc.r4 1
+   IL_012f: ldc.r8 0.009999999776482582
+ + IL_10007: ldloc V_6 @ [LuckyHelper::]LuckyHelper.Entities.EeveeLike.FollowerContainer.LeaderOnUpdate(ILContext)
+ + IL_10008: ldc.i4 0 @ [LuckyHelper::]LuckyHelper.Entities.EeveeLike.FollowerContainer.LeaderOnUpdate(ILContext)
+ + IL_10009: ldc.i4 0 @ [LuckyHelper::]LuckyHelper.Entities.EeveeLike.FollowerContainer.LeaderOnUpdate(ILContext)
+ + IL_1000a: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [LuckyHelper::]LuckyHelper.Entities.EeveeLike.FollowerContainer.LeaderOnUpdate(ILContext)
+       => Invoke: [LuckyHelper::]LuckyHelper.Entities.EeveeLike.FollowerContainer+<>c.<LeaderOnUpdate>b__4_3(Double,Follower)
+ + IL_1000b: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal2<System.Double,System.Double,Celeste.Follower>(T0,T1,MonoMod.Cil.FastDelegateInvokers/TypeVal2`3<TResult,T0,T1>) @ [LuckyHelper::]LuckyHelper.Entities.EeveeLike.FollowerContainer.LeaderOnUpdate(ILContext)
+   IL_0138: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_013d: call VivHelper.VivHelperModuleSettings VivHelper.VivHelperModule::get_Settings()
+   IL_0142: callvirt System.Boolean VivHelper.VivHelperModuleSettings::get_MakeClose()
+   IL_0147: brtrue.s IL_0150
+   IL_0149: ldc.r4 1
+   IL_014e: br.s IL_015f
+   IL_0150: ldloc.1
+   IL_0151: brfalse.s IL_015a
+   IL_0153: ldc.r4 0.25
+   IL_0158: br.s IL_015f
+   IL_015a: ldc.r4 0.05
+   IL_015f: div
+   IL_0160: conv.r8
+   IL_0161: call System.Double System.Math::Pow(System.Double,System.Double)
+   IL_0166: conv.r4
+   IL_0167: sub
+   IL_0168: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Multiply(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_016d: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0172: stfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_0177: nop
+   IL_0178: ldloc.1
+   IL_0179: call System.Int32 VivHelper.VivHelperModule::getFFDistance()
+   IL_017e: add
+   IL_017f: stloc.1
+   IL_0180: nop
+   IL_0181: ldloca.s V_5
+   IL_0183: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.Follower>::MoveNext()
+   IL_0188: brtrue IL_00ad
+   IL_018d: leave.s IL_019e
+   IL_018f: ldloca.s V_5
+   IL_0191: constrained. System.Collections.Generic.List`1/Enumerator<Celeste.Follower>
+   IL_0197: callvirt System.Void System.IDisposable::Dispose()
+   IL_019c: nop
+   IL_019d: endfinally
+   IL_019e: ret

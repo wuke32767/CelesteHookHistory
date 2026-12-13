@@ -1,6 +1,7 @@
 On{VzhXNXxRTvA}: {UNKNOWN_DETOUR: Priority: 0}[ProfilingTools::]Celeste.Mod.ProfilingTools.ProfilingUtils.EntityList_Update(orig_Update,EntityList)
 On{rCABbm29pmI}: {UNKNOWN_DETOUR: Priority: 0}[Aqua::]Celeste.Mod.Aqua.Core.EntityListExtensions.EntityList_Update(orig_Update,EntityList)
 On{lDh9kF7BylU}: [CelesteTAS-EverestInterop::]TAS.Gameplay.Hitboxes.ActualCollideHitbox.On_EntityList_Update(orig_Update,EntityList)
+IL: {UNKNOWN_DETOUR: Priority: -1}[XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.SlopeNew.ilEntityListUpdate(ILContext)
 IL: {UNKNOWN_DETOUR: Priority: -1}[SkinModHelperPlus::]Celeste.Mod.SkinModHelper.ParticleModify.ilEntityList_Update(ILContext)
 IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
         [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass6_0.<IlHook>b__0(ILContext)
@@ -32,24 +33,25 @@ IL: [vitmod::]vitmod.VitModule.EntityList_Update(ILContext)
        => Invoke: [vitmod::]vitmod.VitModule+<>c__DisplayClass17_0.<EntityList_Update>b__0(EntityList,Entity)
  + IL_10009: call System.Void MonoMod.Cil.FastDelegateInvokers::InvokeVoidVal2<Monocle.EntityList,Monocle.Entity>(T0,T1,MonoMod.Cil.FastDelegateInvokers/VoidVal2`2<T0,T1>) @ [vitmod::]vitmod.VitModule.EntityList_Update(ILContext)
    IL_0024: ldloc.1
-   IL_0025: callvirt System.Void Monocle.Entity::Update()
- + IL_1000a: ldc.i4 0 @ [vitmod::]vitmod.VitModule.EntityList_Update(ILContext)
+ - IL_0025: callvirt System.Void Monocle.Entity::Update() @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.SlopeNew.ilEntityListUpdate(ILContext)
+ + IL_1000a: call System.Void Celeste.Mod.XaphanHelper.Entities.SlopeNew::WrappedEntityUpdate(Monocle.Entity) @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.SlopeNew.ilEntityListUpdate(ILContext)
  + IL_1000b: ldc.i4 0 @ [vitmod::]vitmod.VitModule.EntityList_Update(ILContext)
- + IL_1000c: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Action>(System.Int32,System.Int32) @ [vitmod::]vitmod.VitModule.EntityList_Update(ILContext)
+ + IL_1000c: ldc.i4 0 @ [vitmod::]vitmod.VitModule.EntityList_Update(ILContext)
+ + IL_1000d: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Action>(System.Int32,System.Int32) @ [vitmod::]vitmod.VitModule.EntityList_Update(ILContext)
        => Invoke: [vitmod::]vitmod.VitModule+<>c__DisplayClass17_0.<EntityList_Update>b__1()
- + IL_1000d: callvirt System.Void System.Action::Invoke() @ [vitmod::]vitmod.VitModule.EntityList_Update(ILContext)
+ + IL_1000e: callvirt System.Void System.Action::Invoke() @ [vitmod::]vitmod.VitModule.EntityList_Update(ILContext)
    IL_002a: ldloc.1
    IL_002b: callvirt System.Void Monocle.Entity::_PostUpdate()
    IL_0030: ldloca.s V_0
    IL_0032: call System.Boolean System.Collections.Generic.List`1/Enumerator<Monocle.Entity>::MoveNext()
    IL_0037: brtrue.s IL_000e
- + IL_1000e: ldnull @ [SkinModHelperPlus::]Celeste.Mod.SkinModHelper.ParticleModify.ilEntityList_Update(ILContext)
- + IL_1000f: stsfld Monocle.Entity Celeste.Mod.SkinModHelper.ParticleModify::Tracked @ [SkinModHelperPlus::]Celeste.Mod.SkinModHelper.ParticleModify.ilEntityList_Update(ILContext)
-   IL_0039: leave.s IL_10010
+ + IL_1000f: ldnull @ [SkinModHelperPlus::]Celeste.Mod.SkinModHelper.ParticleModify.ilEntityList_Update(ILContext)
+ + IL_10010: stsfld Monocle.Entity Celeste.Mod.SkinModHelper.ParticleModify::Tracked @ [SkinModHelperPlus::]Celeste.Mod.SkinModHelper.ParticleModify.ilEntityList_Update(ILContext)
+   IL_0039: leave.s IL_10011
    IL_003b: ldloca.s V_0
    IL_003d: constrained. System.Collections.Generic.List`1/Enumerator<Monocle.Entity>
    IL_0043: callvirt System.Void System.IDisposable::Dispose()
    IL_0048: endfinally
- + IL_10010: ldarg.0 @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
- + IL_10011: call DynamicMethod!Load_HookAfter!System.Void TAS.Gameplay.Events::Load_HookAfter(Monocle.EntityList) @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
+ + IL_10011: ldarg.0 @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
+ + IL_10012: call DynamicMethod!Load_HookAfter!System.Void TAS.Gameplay.Events::Load_HookAfter(Monocle.EntityList) @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
    IL_0049: ret

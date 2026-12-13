@@ -9,6 +9,7 @@ IL: {UNKNOWN_DETOUR: Priority: -1}[RushHelper::]Celeste.Mod.RushHelper.PlayerExt
 IL: {ExtendedVariantMode_Default: }[ExtendedVariantMode::]ExtendedVariants.Variants.JumpDuration.modVarJumpTimer(ILContext)
 IL: {ExtendedVariantMode_Default: }[ExtendedVariantMode::]ExtendedVariants.Variants.InvertGrab.modInputGrabCheck(ILContext)
 IL: {ExtendedVariantMode_Default: }[ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
+IL: [BreadHelper::]Celeste.Mod.BreadHelper.Entities.StrictFeatherTurnController.FeatherHook(ILContext)
 IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
 IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEndSpeedPreservation.patch_Player_StarFlyUpdate(ILContext)
 [V_0] Microsoft.Xna.Framework.Vector2
@@ -47,6 +48,8 @@ IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEnd
    IL_005b: br IL_03e5
    IL_0060: ldsfld Monocle.VirtualJoystick Celeste.Input::Feather
    IL_0065: callvirt Microsoft.Xna.Framework.Vector2 Monocle.VirtualJoystick::get_Value()
+ + IL_10000: ldarg.0 @ [BreadHelper::]Celeste.Mod.BreadHelper.Entities.StrictFeatherTurnController.FeatherHook(ILContext)
+ + IL_10001: call Microsoft.Xna.Framework.Vector2 Celeste.Mod.BreadHelper.Entities.StrictFeatherTurnController::NewInput(Microsoft.Xna.Framework.Vector2,Celeste.Player) @ [BreadHelper::]Celeste.Mod.BreadHelper.Entities.StrictFeatherTurnController.FeatherHook(ILContext)
    IL_006a: stloc.0
    IL_006b: ldc.i4.0
    IL_006c: stloc.1
@@ -88,9 +91,9 @@ IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEnd
    IL_00c8: ldc.r4 0
    IL_00cd: stfld System.Single Celeste.Player::starFlySpeedLerp
    IL_00d2: ldc.r4 91
- + IL_10000: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
- + IL_10001: ldc.r4 0.65 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
- + IL_10002: call System.Single Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers::overrideFeatherSpeed(System.Single,Celeste.Player,System.Single) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_10002: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_10003: ldc.r4 0.65 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_10004: call System.Single Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers::overrideFeatherSpeed(System.Single,Celeste.Player,System.Single) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
    IL_00d7: stloc.3
    IL_00d8: br.s IL_013f
    IL_00da: ldloc.2
@@ -112,13 +115,13 @@ IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEnd
    IL_010c: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
    IL_0111: stfld System.Single Celeste.Player::starFlySpeedLerp
    IL_0116: ldc.r4 140
- + IL_10003: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
- + IL_10004: ldc.r4 0.9 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
- + IL_10005: call System.Single Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers::overrideFeatherSpeed(System.Single,Celeste.Player,System.Single) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_10005: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_10006: ldc.r4 0.9 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_10007: call System.Single Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers::overrideFeatherSpeed(System.Single,Celeste.Player,System.Single) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
    IL_011b: ldc.r4 190
- + IL_10006: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
- + IL_10007: ldc.r4 1.05 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
- + IL_10008: call System.Single Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers::overrideFeatherSpeed(System.Single,Celeste.Player,System.Single) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_10008: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_10009: ldc.r4 1.05 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_1000a: call System.Single Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers::overrideFeatherSpeed(System.Single,Celeste.Player,System.Single) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
    IL_0120: ldarg.0
    IL_0121: ldfld System.Single Celeste.Player::starFlySpeedLerp
    IL_0126: call System.Single Microsoft.Xna.Framework.MathHelper::Lerp(System.Single,System.Single,System.Single)
@@ -128,9 +131,9 @@ IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEnd
    IL_012f: ldc.r4 0
    IL_0134: stfld System.Single Celeste.Player::starFlySpeedLerp
    IL_0139: ldc.r4 140
- + IL_10009: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
- + IL_1000a: ldc.r4 0.9 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
- + IL_1000b: call System.Single Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers::overrideFeatherSpeed(System.Single,Celeste.Player,System.Single) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_1000b: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_1000c: ldc.r4 0.9 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_1000d: call System.Single Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers::overrideFeatherSpeed(System.Single,Celeste.Player,System.Single) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
    IL_013e: stloc.3
    IL_013f: ldarg.0
    IL_0140: ldfld Celeste.SoundSource Celeste.Player::starFlyLoopSfx
@@ -163,7 +166,7 @@ IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEnd
    IL_0189: ldfld Celeste.Level Celeste.Player::level
    IL_018e: ldc.r4 0.02
    IL_0193: callvirt System.Boolean Monocle.Scene::OnInterval(System.Single)
-   IL_0198: brfalse.s IL_1000c
+   IL_0198: brfalse.s IL_1000e
    IL_019a: ldarg.0
    IL_019b: ldfld Celeste.Level Celeste.Player::level
    IL_01a0: ldfld Monocle.ParticleSystem Celeste.Level::Particles
@@ -179,17 +182,17 @@ IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEnd
    IL_01c6: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_UnaryNegation(Microsoft.Xna.Framework.Vector2)
    IL_01cb: call System.Single Monocle.Calc::Angle(Microsoft.Xna.Framework.Vector2)
    IL_01d0: callvirt System.Void Monocle.ParticleSystem::Emit(Monocle.ParticleType,System.Int32,Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2,System.Single)
- + IL_1000c: ldsfld System.Boolean ExtendedVariants.Variants.AlwaysFeather::IsFeatherForced @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
- + IL_1000d: brfalse IL_10010 @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
- + IL_1000e: ldc.i4.s 19 @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
- + IL_1000f: ret @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
- + IL_10010: ldsfld System.Boolean ExtendedVariants.Variants.AlwaysFeather::WasFeatherForced @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
- + IL_10011: ldsfld System.Boolean ExtendedVariants.Variants.AlwaysFeather::WasAlreadyInFeather @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
- + IL_10012: not @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
- + IL_10013: and @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
- + IL_10014: brfalse IL_01d5 @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
- + IL_10015: ldc.i4.0 @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
- + IL_10016: ret @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
+ + IL_1000e: ldsfld System.Boolean ExtendedVariants.Variants.AlwaysFeather::IsFeatherForced @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
+ + IL_1000f: brfalse IL_10012 @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
+ + IL_10010: ldc.i4.s 19 @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
+ + IL_10011: ret @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
+ + IL_10012: ldsfld System.Boolean ExtendedVariants.Variants.AlwaysFeather::WasFeatherForced @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
+ + IL_10013: ldsfld System.Boolean ExtendedVariants.Variants.AlwaysFeather::WasAlreadyInFeather @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
+ + IL_10014: not @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
+ + IL_10015: and @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
+ + IL_10016: brfalse IL_01d5 @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
+ + IL_10017: ldc.i4.0 @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
+ + IL_10018: ret @ [ExtendedVariantMode::]ExtendedVariants.Variants.AlwaysFeather.modPlayerStarFlyUpdate(ILContext)
    IL_01d5: ldsfld Monocle.VirtualButton Celeste.Input::Jump
    IL_01da: callvirt System.Boolean Monocle.VirtualButton::get_Pressed()
    IL_01df: brfalse.s IL_0218
@@ -222,8 +225,8 @@ IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEnd
    IL_0216: ldc.i4.0
    IL_0217: ret
    IL_0218: call System.Boolean Celeste.Input::get_GrabCheck()
- + IL_10017: call System.Boolean ExtendedVariants.Variants.InvertGrab::invertButtonCheck(System.Boolean) @ [ExtendedVariantMode::]ExtendedVariants.Variants.InvertGrab.modInputGrabCheck(ILContext)
-   IL_021d: brfalse IL_10018
+ + IL_10019: call System.Boolean ExtendedVariants.Variants.InvertGrab::invertButtonCheck(System.Boolean) @ [ExtendedVariantMode::]ExtendedVariants.Variants.InvertGrab.modInputGrabCheck(ILContext)
+   IL_021d: brfalse IL_1001a
    IL_0222: ldc.i4.0
    IL_0223: stloc.s V_5
    IL_0225: ldc.i4.0
@@ -262,7 +265,7 @@ IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEnd
    IL_026f: ldc.i4.1
    IL_0270: stloc.s V_5
    IL_0272: ldloc.s V_5
-   IL_0274: brfalse.s IL_10018
+   IL_0274: brfalse.s IL_1001a
    IL_0276: ldsfld Celeste.SaveData Celeste.SaveData::Instance
    IL_027b: ldflda Celeste.Assists Celeste.SaveData::Assists
    IL_0280: ldfld System.Boolean Celeste.Assists::NoGrabbing
@@ -277,12 +280,12 @@ IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEnd
    IL_029b: ret
    IL_029c: ldc.i4.1
    IL_029d: ret
- + IL_10018: ldarg.0 @ [RushHelper::]Celeste.Mod.RushHelper.PlayerExtensions.InsertUseCard(ILContext)
- + IL_10019: call System.Boolean Celeste.Mod.RushHelper.PlayerExtensions::CheckUseCard(Celeste.Player) @ [RushHelper::]Celeste.Mod.RushHelper.PlayerExtensions.InsertUseCard(ILContext)
- + IL_1001a: brfalse IL_029e @ [RushHelper::]Celeste.Mod.RushHelper.PlayerExtensions.InsertUseCard(ILContext)
- + IL_1001b: ldarg.0 @ [RushHelper::]Celeste.Mod.RushHelper.PlayerExtensions.InsertUseCard(ILContext)
- + IL_1001c: call System.Int32 Celeste.Mod.RushHelper.PlayerExtensions::UseCard(Celeste.Player) @ [RushHelper::]Celeste.Mod.RushHelper.PlayerExtensions.InsertUseCard(ILContext)
- + IL_1001d: ret @ [RushHelper::]Celeste.Mod.RushHelper.PlayerExtensions.InsertUseCard(ILContext)
+ + IL_1001a: ldarg.0 @ [RushHelper::]Celeste.Mod.RushHelper.PlayerExtensions.InsertUseCard(ILContext)
+ + IL_1001b: call System.Boolean Celeste.Mod.RushHelper.PlayerExtensions::CheckUseCard(Celeste.Player) @ [RushHelper::]Celeste.Mod.RushHelper.PlayerExtensions.InsertUseCard(ILContext)
+ + IL_1001c: brfalse IL_029e @ [RushHelper::]Celeste.Mod.RushHelper.PlayerExtensions.InsertUseCard(ILContext)
+ + IL_1001d: ldarg.0 @ [RushHelper::]Celeste.Mod.RushHelper.PlayerExtensions.InsertUseCard(ILContext)
+ + IL_1001e: call System.Int32 Celeste.Mod.RushHelper.PlayerExtensions::UseCard(Celeste.Player) @ [RushHelper::]Celeste.Mod.RushHelper.PlayerExtensions.InsertUseCard(ILContext)
+ + IL_1001f: ret @ [RushHelper::]Celeste.Mod.RushHelper.PlayerExtensions.InsertUseCard(ILContext)
    IL_029e: ldarg.0
    IL_029f: callvirt System.Boolean Celeste.Player::get_CanDash()
    IL_02a4: brfalse.s IL_02ad
@@ -299,9 +302,9 @@ IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEnd
    IL_02c0: ldfld System.Single Celeste.Player::starFlyTimer
    IL_02c5: ldc.r4 0
    IL_02ca: bgt.un IL_038b
- + IL_1001e: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEndSpeedPreservation.patch_Player_StarFlyUpdate(ILContext)
- + IL_1001f: call System.Boolean Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEndSpeedPreservation::tryPreserveSpeed(Celeste.Player) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEndSpeedPreservation.patch_Player_StarFlyUpdate(ILContext)
- + IL_10020: brtrue IL_0382 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEndSpeedPreservation.patch_Player_StarFlyUpdate(ILContext)
+ + IL_10020: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEndSpeedPreservation.patch_Player_StarFlyUpdate(ILContext)
+ + IL_10021: call System.Boolean Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEndSpeedPreservation::tryPreserveSpeed(Celeste.Player) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEndSpeedPreservation.patch_Player_StarFlyUpdate(ILContext)
+ + IL_10022: brtrue IL_0382 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEndSpeedPreservation.patch_Player_StarFlyUpdate(ILContext)
    IL_02cf: ldsfld Monocle.VirtualIntegerAxis Celeste.Input::MoveY
    IL_02d4: ldfld System.Int32 Monocle.VirtualIntegerAxis::Value
    IL_02d9: ldc.i4.m1
@@ -327,12 +330,12 @@ IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEnd
    IL_0317: stfld System.Single Celeste.Player::AutoJumpTimer
    IL_031c: ldarg.0
    IL_031d: ldc.r4 0.2
- + IL_10021: ldc.i4 0 @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall.modVarJumpTimer(ILContext)
- + IL_10022: ldc.i4 0 @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall.modVarJumpTimer(ILContext)
- + IL_10023: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall.modVarJumpTimer(ILContext)
-       => Invoke: [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall+<>c.<modVarJumpTimer>b__18_0(Single)
- + IL_10024: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal1<System.Single,System.Single>(T0,MonoMod.Cil.FastDelegateInvokers/TypeVal1`2<TResult,T0>) @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall.modVarJumpTimer(ILContext)
- + IL_10025: call System.Single ExtendedVariants.Variants.JumpDuration::applyJumpDuration(System.Single) @ [ExtendedVariantMode::]ExtendedVariants.Variants.JumpDuration.modVarJumpTimer(ILContext)
+ + IL_10023: ldc.i4 0 @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall.modVarJumpTimer(ILContext)
+ + IL_10024: ldc.i4 0 @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall.modVarJumpTimer(ILContext)
+ + IL_10025: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall.modVarJumpTimer(ILContext)
+       => Invoke: [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall+<>c.<modVarJumpTimer>b__25_0(Single)
+ + IL_10026: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal1<System.Single,System.Single>(T0,MonoMod.Cil.FastDelegateInvokers/TypeVal1`2<TResult,T0>) @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall.modVarJumpTimer(ILContext)
+ + IL_10027: call System.Single ExtendedVariants.Variants.JumpDuration::applyJumpDuration(System.Single) @ [ExtendedVariantMode::]ExtendedVariants.Variants.JumpDuration.modVarJumpTimer(ILContext)
    IL_0322: stfld System.Single Celeste.Player::varJumpTimer
    IL_0327: ldarg.0
    IL_0328: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
@@ -348,16 +351,16 @@ IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.FeatherEnd
    IL_034f: ldfld System.Single Microsoft.Xna.Framework.Vector2::X
    IL_0354: call System.Single System.Math::Abs(System.Single)
    IL_0359: ldc.r4 140
- + IL_10026: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
- + IL_10027: ldc.r4 0.9 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
- + IL_10028: call System.Single Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers::overrideFeatherSpeed(System.Single,Celeste.Player,System.Single) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_10028: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_10029: ldc.r4 0.9 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_1002a: call System.Single Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers::overrideFeatherSpeed(System.Single,Celeste.Player,System.Single) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
    IL_035e: ble.un.s IL_0382
    IL_0360: ldarg.0
    IL_0361: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
    IL_0366: ldc.r4 140
- + IL_10029: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
- + IL_1002a: ldc.r4 0.75 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
- + IL_1002b: call System.Single Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers::overrideFeatherSpeed(System.Single,Celeste.Player,System.Single) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_1002b: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_1002c: ldc.r4 0.75 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
+ + IL_1002d: call System.Single Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers::overrideFeatherSpeed(System.Single,Celeste.Player,System.Single) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.CustomFeathers.patch_Player_StarFlyUpdate(ILContext)
    IL_036b: ldarg.0
    IL_036c: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
    IL_0371: ldfld System.Single Microsoft.Xna.Framework.Vector2::X

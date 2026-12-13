@@ -4,7 +4,6 @@ IL: {Celeste.Mod.Randomizer.RandoModule::HeartSfx: Priority: -1}[Randomizer::]Ce
 IL: {Celeste.Mod.Randomizer.RandoModule::FakeoutHeart: Priority: -1}[Randomizer::]Celeste.Mod.Randomizer.RandoModule.FakeoutHeart(ILContext)
         [Randomizer::]Celeste.Mod.Randomizer.RandoModule+<>c__DisplayClass16_0.<LateInitialize>b__4()
         [Randomizer::]Celeste.Mod.Randomizer.RandoModule+<>c__DisplayClass16_1.<LateInitialize>b__6()
-IL: [aonHelper::]Celeste.Mod.aonHelper.Entities.Misc.FlagCustomCoreMessage.IL_HeartGem_orig_CollectRoutine(ILContext)
 IL: [DiamondBerry::]Celeste.Mod.DiamondBerry.Entities.DiamondBerry.Heartorig_CollectRoutinePatch(ILContext)
 IL: [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHookHeartGemCollectCoroutine(ILContext)
 [V_0] System.Int32
@@ -387,8 +386,6 @@ IL: [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHook
    IL_045b: ldfld Celeste.FormationBackdrop Celeste.Level::FormationBackdrop
    IL_0460: ldc.r4 1
    IL_0465: stfld System.Single Celeste.FormationBackdrop::Alpha
- + IL_10007: ldloc.1 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Misc.FlagCustomCoreMessage.IL_HeartGem_orig_CollectRoutine(ILContext)
- + IL_10008: call System.Void Celeste.Mod.aonHelper.Entities.Misc.FlagCustomCoreMessage::<IL_HeartGem_orig_CollectRoutine>g__HideFlagCustomCoreMessages|25_2(Celeste.HeartGem) @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Misc.FlagCustomCoreMessage.IL_HeartGem_orig_CollectRoutine(ILContext)
    IL_046a: ldloc.1
    IL_046b: ldfld Celeste.VertexLight Celeste.HeartGem::light
    IL_0470: ldloc.1
@@ -410,7 +407,7 @@ IL: [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHook
    IL_04a3: ldc.r4 0
    IL_04a8: call System.Single Monocle.Engine::get_RawDeltaTime()
    IL_04ad: ldc.r4 0.25
- + IL_10009: call System.Single Celeste.Mod.DiamondBerry.Entities.DiamondBerry::GetEndSpeed(System.Single) @ [DiamondBerry::]Celeste.Mod.DiamondBerry.Entities.DiamondBerry.Heartorig_CollectRoutinePatch(ILContext)
+ + IL_10007: call System.Single Celeste.Mod.DiamondBerry.Entities.DiamondBerry::GetEndSpeed(System.Single) @ [DiamondBerry::]Celeste.Mod.DiamondBerry.Entities.DiamondBerry.Heartorig_CollectRoutinePatch(ILContext)
    IL_04b2: mul
    IL_04b3: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
    IL_04b8: stsfld System.Single Monocle.Engine::TimeRate
@@ -434,7 +431,7 @@ IL: [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHook
    IL_04e6: ldarg.0
    IL_04e7: ldfld System.Single Celeste.HeartGem/<CollectRoutine>d__35::<t>5__6
    IL_04ec: ldc.r4 2
- + IL_1000a: call System.Single Celeste.Mod.DiamondBerry.Entities.DiamondBerry::GetEndTime(System.Single) @ [DiamondBerry::]Celeste.Mod.DiamondBerry.Entities.DiamondBerry.Heartorig_CollectRoutinePatch(ILContext)
+ + IL_10008: call System.Single Celeste.Mod.DiamondBerry.Entities.DiamondBerry::GetEndTime(System.Single) @ [DiamondBerry::]Celeste.Mod.DiamondBerry.Entities.DiamondBerry.Heartorig_CollectRoutinePatch(ILContext)
    IL_04f1: blt.s IL_049e
    IL_04f3: ldarg.0
    IL_04f4: ldnull
@@ -450,12 +447,12 @@ IL: [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHook
    IL_050a: ldarg.0
    IL_050b: ldfld Celeste.Player Celeste.HeartGem/<CollectRoutine>d__35::player
    IL_0510: callvirt System.Boolean Celeste.Player::get_Dead()
- + IL_1000b: ldc.i4 0 @ [Randomizer::]Celeste.Mod.Randomizer.RandoModule.FakeoutHeart(ILContext)
- + IL_1000c: ldc.i4 0 @ [Randomizer::]Celeste.Mod.Randomizer.RandoModule.FakeoutHeart(ILContext)
- + IL_1000d: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Func`1<System.Boolean>>(System.Int32,System.Int32) @ [Randomizer::]Celeste.Mod.Randomizer.RandoModule.FakeoutHeart(ILContext)
+ + IL_10009: ldc.i4 0 @ [Randomizer::]Celeste.Mod.Randomizer.RandoModule.FakeoutHeart(ILContext)
+ + IL_1000a: ldc.i4 0 @ [Randomizer::]Celeste.Mod.Randomizer.RandoModule.FakeoutHeart(ILContext)
+ + IL_1000b: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Func`1<System.Boolean>>(System.Int32,System.Int32) @ [Randomizer::]Celeste.Mod.Randomizer.RandoModule.FakeoutHeart(ILContext)
        => Invoke: [Randomizer::]Celeste.Mod.Randomizer.RandoModule.<FakeoutHeart>b__106_0()
- + IL_1000e: callvirt TResult System.Func`1<System.Boolean>::Invoke() @ [Randomizer::]Celeste.Mod.Randomizer.RandoModule.FakeoutHeart(ILContext)
- + IL_1000f: or @ [Randomizer::]Celeste.Mod.Randomizer.RandoModule.FakeoutHeart(ILContext)
+ + IL_1000c: callvirt TResult System.Func`1<System.Boolean>::Invoke() @ [Randomizer::]Celeste.Mod.Randomizer.RandoModule.FakeoutHeart(ILContext)
+ + IL_1000d: or @ [Randomizer::]Celeste.Mod.Randomizer.RandoModule.FakeoutHeart(ILContext)
    IL_0515: brfalse.s IL_0537
    IL_0517: ldarg.0
    IL_0518: ldc.r4 100
@@ -512,14 +509,14 @@ IL: [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHook
    IL_05b7: call System.String Celeste.Dialog::Clean(System.String,Celeste.Language)
    IL_05bc: stloc.s V_14
    IL_05be: ldloc.1
- + IL_10010: ldloc.1 @ [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHookHeartGemCollectCoroutine(ILContext)
- + IL_10011: ldloc V_14 @ [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHookHeartGemCollectCoroutine(ILContext)
- + IL_10012: ldc.i4 0 @ [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHookHeartGemCollectCoroutine(ILContext)
- + IL_10013: ldc.i4 0 @ [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHookHeartGemCollectCoroutine(ILContext)
- + IL_10014: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHookHeartGemCollectCoroutine(ILContext)
+ + IL_1000e: ldloc.1 @ [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHookHeartGemCollectCoroutine(ILContext)
+ + IL_1000f: ldloc V_14 @ [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHookHeartGemCollectCoroutine(ILContext)
+ + IL_10010: ldc.i4 0 @ [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHookHeartGemCollectCoroutine(ILContext)
+ + IL_10011: ldc.i4 0 @ [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHookHeartGemCollectCoroutine(ILContext)
+ + IL_10012: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHookHeartGemCollectCoroutine(ILContext)
        => Invoke: [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule+<>c.<ILHookHeartGemCollectCoroutine>b__6_4(HeartGem,String)
- + IL_10015: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal2<System.String,Celeste.HeartGem,System.String>(T0,T1,MonoMod.Cil.FastDelegateInvokers/TypeVal2`3<TResult,T0,T1>) @ [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHookHeartGemCollectCoroutine(ILContext)
- + IL_10016: stloc V_14 @ [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHookHeartGemCollectCoroutine(ILContext)
+ + IL_10013: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal2<System.String,Celeste.HeartGem,System.String>(T0,T1,MonoMod.Cil.FastDelegateInvokers/TypeVal2`3<TResult,T0,T1>) @ [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHookHeartGemCollectCoroutine(ILContext)
+ + IL_10014: stloc V_14 @ [LuckyHelper::]LuckyHelper.Modules.CrystalHeartDialogControllerModule.ILHookHeartGemCollectCoroutine(ILContext)
    IL_05bf: ldloc.s V_14
    IL_05c1: ldloc.1
    IL_05c2: ldfld System.Boolean Celeste.HeartGem::IsFake

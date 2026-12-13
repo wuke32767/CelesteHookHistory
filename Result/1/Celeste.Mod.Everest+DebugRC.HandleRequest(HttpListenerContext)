@@ -1,0 +1,104 @@
+IL: [ChroniaHelper::]ChroniaHelper.Settings.LoennTeleportPause.InjectTeleportDetector(ILContext)
+[V_0] Celeste.Mod.Everest/DebugRC/<>c__DisplayClass3_0
+[V_1] System.Int32
+[V_2] System.String
+[V_3] Celeste.Mod.Logger/LogInterpolatedStringHandler`1<Celeste.Mod.LogLevelConstTypes/Verbose>
+[V_4] System.Boolean
+ + IL_10000: ldarg.0 @ [ChroniaHelper::]ChroniaHelper.Settings.LoennTeleportPause.InjectTeleportDetector(ILContext)
+ + IL_10001: call System.Void ChroniaHelper.Settings.LoennTeleportPause::DetectTeleportRequest(System.Net.HttpListenerContext) @ [ChroniaHelper::]ChroniaHelper.Settings.LoennTeleportPause.InjectTeleportDetector(ILContext)
+   IL_0000: newobj System.Void Celeste.Mod.Everest/DebugRC/<>c__DisplayClass3_0::.ctor()
+   IL_0005: stloc.0
+   IL_0006: ldloc.0
+   IL_0007: ldarg.0
+   IL_0008: stfld System.Net.HttpListenerContext Celeste.Mod.Everest/DebugRC/<>c__DisplayClass3_0::c
+   IL_000d: ldstr "debugrc"
+   IL_0012: stloc.2
+   IL_0013: ldloc.2
+   IL_0014: ldc.i4.s 11
+   IL_0016: ldc.i4.1
+   IL_0017: ldloc.2
+   IL_0018: ldloca.s V_4
+   IL_001a: newobj System.Void Celeste.Mod.Logger/LogInterpolatedStringHandler`1<Celeste.Mod.LogLevelConstTypes/Verbose>::.ctor(System.Int32,System.Int32,System.String,System.Boolean&)
+   IL_001f: stloc.3
+   IL_0020: ldloc.s V_4
+   IL_0022: brfalse.s IL_0047
+   IL_0024: ldloca.s V_3
+   IL_0026: ldstr "Requested: "
+   IL_002b: call System.Void Celeste.Mod.Logger/LogInterpolatedStringHandler`1<Celeste.Mod.LogLevelConstTypes/Verbose>::AppendLiteral(System.String)
+   IL_0030: ldloca.s V_3
+   IL_0032: ldloc.0
+   IL_0033: ldfld System.Net.HttpListenerContext Celeste.Mod.Everest/DebugRC/<>c__DisplayClass3_0::c
+   IL_0038: callvirt System.Net.HttpListenerRequest System.Net.HttpListenerContext::get_Request()
+   IL_003d: callvirt System.String System.Net.HttpListenerRequest::get_RawUrl()
+   IL_0042: call System.Void Celeste.Mod.Logger/LogInterpolatedStringHandler`1<Celeste.Mod.LogLevelConstTypes/Verbose>::AppendFormatted(System.String)
+   IL_0047: ldloc.3
+   IL_0048: call System.Void Celeste.Mod.Logger::Verbose(System.String,Celeste.Mod.Logger/LogInterpolatedStringHandler`1<Celeste.Mod.LogLevelConstTypes/Verbose>)
+   IL_004d: ldloc.0
+   IL_004e: ldloc.0
+   IL_004f: ldfld System.Net.HttpListenerContext Celeste.Mod.Everest/DebugRC/<>c__DisplayClass3_0::c
+   IL_0054: callvirt System.Net.HttpListenerRequest System.Net.HttpListenerContext::get_Request()
+   IL_0059: callvirt System.String System.Net.HttpListenerRequest::get_RawUrl()
+   IL_005e: stfld System.String Celeste.Mod.Everest/DebugRC/<>c__DisplayClass3_0::url
+   IL_0063: ldloc.0
+   IL_0064: ldfld System.String Celeste.Mod.Everest/DebugRC/<>c__DisplayClass3_0::url
+   IL_0069: ldc.i4.s 63
+   IL_006b: callvirt System.Int32 System.String::IndexOf(System.Char)
+   IL_0070: stloc.1
+   IL_0071: ldloc.1
+   IL_0072: ldc.i4.m1
+   IL_0073: beq.s IL_0088
+   IL_0075: ldloc.0
+   IL_0076: ldloc.0
+   IL_0077: ldfld System.String Celeste.Mod.Everest/DebugRC/<>c__DisplayClass3_0::url
+   IL_007c: ldc.i4.0
+   IL_007d: ldloc.1
+   IL_007e: callvirt System.String System.String::Substring(System.Int32,System.Int32)
+   IL_0083: stfld System.String Celeste.Mod.Everest/DebugRC/<>c__DisplayClass3_0::url
+   IL_0088: ldsfld System.Collections.Generic.List`1<Celeste.Mod.RCEndPoint> Celeste.Mod.Everest/DebugRC::EndPoints
+   IL_008d: ldloc.0
+   IL_008e: ldftn System.Boolean Celeste.Mod.Everest/DebugRC/<>c__DisplayClass3_0::<HandleRequest>b__0(Celeste.Mod.RCEndPoint)
+   IL_0094: newobj System.Void System.Func`2<Celeste.Mod.RCEndPoint,System.Boolean>::.ctor(System.Object,System.IntPtr)
+   IL_0099: call TSource System.Linq.Enumerable::FirstOrDefault<Celeste.Mod.RCEndPoint>(System.Collections.Generic.IEnumerable`1<TSource>,System.Func`2<TSource,System.Boolean>)
+   IL_009e: dup
+   IL_009f: brtrue IL_011c
+   IL_00a4: pop
+   IL_00a5: ldsfld System.Collections.Generic.List`1<Celeste.Mod.RCEndPoint> Celeste.Mod.Everest/DebugRC::EndPoints
+   IL_00aa: ldloc.0
+   IL_00ab: ldftn System.Boolean Celeste.Mod.Everest/DebugRC/<>c__DisplayClass3_0::<HandleRequest>b__1(Celeste.Mod.RCEndPoint)
+   IL_00b1: newobj System.Void System.Func`2<Celeste.Mod.RCEndPoint,System.Boolean>::.ctor(System.Object,System.IntPtr)
+   IL_00b6: call TSource System.Linq.Enumerable::FirstOrDefault<Celeste.Mod.RCEndPoint>(System.Collections.Generic.IEnumerable`1<TSource>,System.Func`2<TSource,System.Boolean>)
+   IL_00bb: dup
+   IL_00bc: brtrue.s IL_011c
+   IL_00be: pop
+   IL_00bf: ldsfld System.Collections.Generic.List`1<Celeste.Mod.RCEndPoint> Celeste.Mod.Everest/DebugRC::EndPoints
+   IL_00c4: ldloc.0
+   IL_00c5: ldftn System.Boolean Celeste.Mod.Everest/DebugRC/<>c__DisplayClass3_0::<HandleRequest>b__2(Celeste.Mod.RCEndPoint)
+   IL_00cb: newobj System.Void System.Func`2<Celeste.Mod.RCEndPoint,System.Boolean>::.ctor(System.Object,System.IntPtr)
+   IL_00d0: call TSource System.Linq.Enumerable::FirstOrDefault<Celeste.Mod.RCEndPoint>(System.Collections.Generic.IEnumerable`1<TSource>,System.Func`2<TSource,System.Boolean>)
+   IL_00d5: dup
+   IL_00d6: brtrue.s IL_011c
+   IL_00d8: pop
+   IL_00d9: ldsfld System.Collections.Generic.List`1<Celeste.Mod.RCEndPoint> Celeste.Mod.Everest/DebugRC::EndPoints
+   IL_00de: ldloc.0
+   IL_00df: ldftn System.Boolean Celeste.Mod.Everest/DebugRC/<>c__DisplayClass3_0::<HandleRequest>b__3(Celeste.Mod.RCEndPoint)
+   IL_00e5: newobj System.Void System.Func`2<Celeste.Mod.RCEndPoint,System.Boolean>::.ctor(System.Object,System.IntPtr)
+   IL_00ea: call TSource System.Linq.Enumerable::FirstOrDefault<Celeste.Mod.RCEndPoint>(System.Collections.Generic.IEnumerable`1<TSource>,System.Func`2<TSource,System.Boolean>)
+   IL_00ef: dup
+   IL_00f0: brtrue.s IL_011c
+   IL_00f2: pop
+   IL_00f3: ldsfld System.Collections.Generic.List`1<Celeste.Mod.RCEndPoint> Celeste.Mod.Everest/DebugRC::EndPoints
+   IL_00f8: ldsfld System.Func`2<Celeste.Mod.RCEndPoint,System.Boolean> Celeste.Mod.Everest/DebugRC/<>c::<>9__3_4
+   IL_00fd: dup
+   IL_00fe: brtrue.s IL_0117
+   IL_0100: pop
+   IL_0101: ldsfld Celeste.Mod.Everest/DebugRC/<>c Celeste.Mod.Everest/DebugRC/<>c::<>9
+   IL_0106: ldftn System.Boolean Celeste.Mod.Everest/DebugRC/<>c::<HandleRequest>b__3_4(Celeste.Mod.RCEndPoint)
+   IL_010c: newobj System.Void System.Func`2<Celeste.Mod.RCEndPoint,System.Boolean>::.ctor(System.Object,System.IntPtr)
+   IL_0111: dup
+   IL_0112: stsfld System.Func`2<Celeste.Mod.RCEndPoint,System.Boolean> Celeste.Mod.Everest/DebugRC/<>c::<>9__3_4
+   IL_0117: call TSource System.Linq.Enumerable::FirstOrDefault<Celeste.Mod.RCEndPoint>(System.Collections.Generic.IEnumerable`1<TSource>,System.Func`2<TSource,System.Boolean>)
+   IL_011c: ldfld System.Action`1<System.Net.HttpListenerContext> Celeste.Mod.RCEndPoint::Handle
+   IL_0121: ldloc.0
+   IL_0122: ldfld System.Net.HttpListenerContext Celeste.Mod.Everest/DebugRC/<>c__DisplayClass3_0::c
+   IL_0127: callvirt System.Void System.Action`1<System.Net.HttpListenerContext>::Invoke(T)
+   IL_012c: ret

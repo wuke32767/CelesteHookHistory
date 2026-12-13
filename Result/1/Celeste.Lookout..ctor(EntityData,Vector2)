@@ -52,59 +52,65 @@ On{J25b6/owM1g}: [SSMQoLMod::]Celeste.Mod.SSMQoLMod.Commands.RemoveLookoutsComma
    IL_008a: callvirt System.Boolean Celeste.EntityData::Bool(System.String,System.Boolean)
    IL_008f: stfld System.Boolean Celeste.Lookout::onlyY
    IL_0094: ldarg.0
-   IL_0095: ldc.r4 4
-   IL_009a: ldc.r4 4
-   IL_009f: ldc.r4 -2
-   IL_00a4: ldc.r4 -4
-   IL_00a9: newobj System.Void Monocle.Hitbox::.ctor(System.Single,System.Single,System.Single,System.Single)
-   IL_00ae: call System.Void Monocle.Entity::set_Collider(Monocle.Collider)
-   IL_00b3: ldc.r4 -1
-   IL_00b8: ldc.r4 -11
-   IL_00bd: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
-   IL_00c2: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::get_White()
-   IL_00c7: ldc.r4 0.8
-   IL_00cc: ldc.i4.s 16
-   IL_00ce: ldc.i4.s 24
-   IL_00d0: newobj System.Void Celeste.VertexLight::.ctor(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Color,System.Single,System.Int32,System.Int32)
-   IL_00d5: stloc.0
-   IL_00d6: ldarg.0
-   IL_00d7: ldloc.0
-   IL_00d8: call System.Void Monocle.Entity::Add(Monocle.Component)
-   IL_00dd: ldarg.0
-   IL_00de: ldloc.0
-   IL_00df: callvirt Monocle.Tween Celeste.VertexLight::CreatePulseTween()
-   IL_00e4: stfld Monocle.Tween Celeste.Lookout::lightTween
-   IL_00e9: ldarg.0
-   IL_00ea: ldarg.0
-   IL_00eb: ldfld Monocle.Tween Celeste.Lookout::lightTween
-   IL_00f0: call System.Void Monocle.Entity::Add(Monocle.Component)
-   IL_00f5: ldarg.0
-   IL_00f6: ldarg.0
-   IL_00f7: ldsfld Monocle.SpriteBank Celeste.GFX::SpriteBank
-   IL_00fc: ldstr "lookout"
-   IL_0101: callvirt Monocle.Sprite Monocle.SpriteBank::Create(System.String)
-   IL_0106: dup
-   IL_0107: stloc.3
-   IL_0108: stfld Monocle.Sprite Celeste.Lookout::sprite
-   IL_010d: ldloc.3
-   IL_010e: call System.Void Monocle.Entity::Add(Monocle.Component)
-   IL_0113: ldarg.0
-   IL_0114: ldfld Monocle.Sprite Celeste.Lookout::sprite
-   IL_0119: ldarg.0
-   IL_011a: ldftn System.Void Celeste.Lookout::<.ctor>b__11_0(System.String)
-   IL_0120: newobj System.Void System.Action`1<System.String>::.ctor(System.Object,System.IntPtr)
-   IL_0125: stfld System.Action`1<System.String> Monocle.Sprite::OnFrameChange
-   IL_012a: ldarg.1
-   IL_012b: ldarg.2
-   IL_012c: callvirt Microsoft.Xna.Framework.Vector2[] Celeste.EntityData::NodesOffset(Microsoft.Xna.Framework.Vector2)
-   IL_0131: stloc.1
-   IL_0132: ldloc.1
-   IL_0133: brfalse.s IL_0145
-   IL_0135: ldloc.1
-   IL_0136: ldlen
-   IL_0137: brfalse.s IL_0145
-   IL_0139: ldarg.0
-   IL_013a: ldloc.1
-   IL_013b: newobj System.Void System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::.ctor(System.Collections.Generic.IEnumerable`1<T>)
-   IL_0140: stfld System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2> Celeste.Lookout::nodes
-   IL_0145: ret
+   IL_0095: ldarg.1
+   IL_0096: ldstr "onlyX"
+   IL_009b: ldc.i4 0
+   IL_00a0: callvirt System.Boolean Celeste.EntityData::Bool(System.String,System.Boolean)
+   IL_00a5: stfld System.Boolean Celeste.Lookout::onlyX
+   IL_00aa: ldarg.0
+   IL_00ab: ldc.r4 4
+   IL_00b0: ldc.r4 4
+   IL_00b5: ldc.r4 -2
+   IL_00ba: ldc.r4 -4
+   IL_00bf: newobj System.Void Monocle.Hitbox::.ctor(System.Single,System.Single,System.Single,System.Single)
+   IL_00c4: call System.Void Monocle.Entity::set_Collider(Monocle.Collider)
+   IL_00c9: ldc.r4 -1
+   IL_00ce: ldc.r4 -11
+   IL_00d3: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_00d8: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::get_White()
+   IL_00dd: ldc.r4 0.8
+   IL_00e2: ldc.i4.s 16
+   IL_00e4: ldc.i4.s 24
+   IL_00e6: newobj System.Void Celeste.VertexLight::.ctor(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Color,System.Single,System.Int32,System.Int32)
+   IL_00eb: stloc.0
+   IL_00ec: ldarg.0
+   IL_00ed: ldloc.0
+   IL_00ee: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_00f3: ldarg.0
+   IL_00f4: ldloc.0
+   IL_00f5: callvirt Monocle.Tween Celeste.VertexLight::CreatePulseTween()
+   IL_00fa: stfld Monocle.Tween Celeste.Lookout::lightTween
+   IL_00ff: ldarg.0
+   IL_0100: ldarg.0
+   IL_0101: ldfld Monocle.Tween Celeste.Lookout::lightTween
+   IL_0106: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_010b: ldarg.0
+   IL_010c: ldarg.0
+   IL_010d: ldsfld Monocle.SpriteBank Celeste.GFX::SpriteBank
+   IL_0112: ldstr "lookout"
+   IL_0117: callvirt Monocle.Sprite Monocle.SpriteBank::Create(System.String)
+   IL_011c: dup
+   IL_011d: stloc.3
+   IL_011e: stfld Monocle.Sprite Celeste.Lookout::sprite
+   IL_0123: ldloc.3
+   IL_0124: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_0129: ldarg.0
+   IL_012a: ldfld Monocle.Sprite Celeste.Lookout::sprite
+   IL_012f: ldarg.0
+   IL_0130: ldftn System.Void Celeste.Lookout::<.ctor>b__11_0(System.String)
+   IL_0136: newobj System.Void System.Action`1<System.String>::.ctor(System.Object,System.IntPtr)
+   IL_013b: stfld System.Action`1<System.String> Monocle.Sprite::OnFrameChange
+   IL_0140: ldarg.1
+   IL_0141: ldarg.2
+   IL_0142: callvirt Microsoft.Xna.Framework.Vector2[] Celeste.EntityData::NodesOffset(Microsoft.Xna.Framework.Vector2)
+   IL_0147: stloc.1
+   IL_0148: ldloc.1
+   IL_0149: brfalse.s IL_015b
+   IL_014b: ldloc.1
+   IL_014c: ldlen
+   IL_014d: brfalse.s IL_015b
+   IL_014f: ldarg.0
+   IL_0150: ldloc.1
+   IL_0151: newobj System.Void System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::.ctor(System.Collections.Generic.IEnumerable`1<T>)
+   IL_0156: stfld System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2> Celeste.Lookout::nodes
+   IL_015b: ret

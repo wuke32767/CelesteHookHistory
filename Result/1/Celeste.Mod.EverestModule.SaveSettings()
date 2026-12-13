@@ -1,0 +1,153 @@
+On{O/hDJss1wBs}: [SomeSplitButtons::]Celeste.Mod.SomeSplitButtons.Integration.SceneSwitchClear.OnSaveSettings(Action`1,EverestModule)
+[V_0] System.Boolean
+[V_1] System.String
+[V_2] System.IO.FileStream
+[V_3] Celeste.Mod.EverestModuleBinarySettings
+[V_4] System.IO.BinaryWriter
+[V_5] System.Nullable`1<System.Boolean>
+[V_6] System.IO.StreamWriter
+[V_7] System.String
+[V_8] Celeste.Mod.Logger/LogInterpolatedStringHandler`1<Celeste.Mod.LogLevelConstTypes/Warn>
+[V_9] System.Boolean
+   IL_0000: ldarg.0
+   IL_0001: ldfld System.Int32 Celeste.Mod.EverestModule::ForceSaveDataFlush
+   IL_0006: ldc.i4.0
+   IL_0007: cgt
+   IL_0009: stloc.0
+   IL_000a: ldloc.0
+   IL_000b: brfalse.s IL_001b
+   IL_000d: ldarg.0
+   IL_000e: ldarg.0
+   IL_000f: ldfld System.Int32 Celeste.Mod.EverestModule::ForceSaveDataFlush
+   IL_0014: ldc.i4.1
+   IL_0015: sub
+   IL_0016: stfld System.Int32 Celeste.Mod.EverestModule::ForceSaveDataFlush
+   IL_001b: ldarg.0
+   IL_001c: callvirt System.Type Celeste.Mod.EverestModule::get_SettingsType()
+   IL_0021: ldnull
+   IL_0022: call System.Boolean System.Type::op_Equality(System.Type,System.Type)
+   IL_0027: brtrue.s IL_0031
+   IL_0029: ldarg.0
+   IL_002a: callvirt Celeste.Mod.EverestModuleSettings Celeste.Mod.EverestModule::get__Settings()
+   IL_002f: brtrue.s IL_0032
+   IL_0031: ret
+   IL_0032: ldstr "modsettings-"
+   IL_0037: ldarg.0
+   IL_0038: callvirt Celeste.Mod.EverestModuleMetadata Celeste.Mod.EverestModule::get_Metadata()
+   IL_003d: callvirt System.String Celeste.Mod.EverestModuleMetadata::get_Name()
+   IL_0042: call System.String System.String::Concat(System.String,System.String)
+   IL_0047: call System.String Celeste.UserIO::GetSaveFilePath(System.String)
+   IL_004c: stloc.1
+   IL_004d: ldloc.1
+   IL_004e: call System.Boolean System.IO.File::Exists(System.String)
+   IL_0053: brfalse.s IL_005b
+   IL_0055: ldloc.1
+   IL_0056: call System.Void System.IO.File::Delete(System.String)
+   IL_005b: ldloc.1
+   IL_005c: call System.String System.IO.Path::GetDirectoryName(System.String)
+   IL_0061: call System.IO.DirectoryInfo System.IO.Directory::CreateDirectory(System.String)
+   IL_0066: pop
+   IL_0067: ldloc.1
+   IL_0068: call System.IO.FileStream System.IO.File::OpenWrite(System.String)
+   IL_006d: stloc.2
+   IL_006e: ldarg.0
+   IL_006f: callvirt Celeste.Mod.EverestModuleSettings Celeste.Mod.EverestModule::get__Settings()
+   IL_0074: isinst Celeste.Mod.EverestModuleBinarySettings
+   IL_0079: stloc.3
+   IL_007a: ldloc.3
+   IL_007b: brfalse.s IL_00c9
+   IL_007d: ldloc.2
+   IL_007e: newobj System.Void System.IO.BinaryWriter::.ctor(System.IO.Stream)
+   IL_0083: stloc.s V_4
+   IL_0085: ldloc.3
+   IL_0086: ldloc.s V_4
+   IL_0088: callvirt System.Void Celeste.Mod.EverestModuleBinarySettings::Write(System.IO.BinaryWriter)
+   IL_008d: ldloc.0
+   IL_008e: brtrue.s IL_00ad
+   IL_0090: call Celeste.Mod.Core.CoreModuleSettings Celeste.Mod.Core.CoreModule::get_Settings()
+   IL_0095: callvirt System.Nullable`1<System.Boolean> Celeste.Mod.Core.CoreModuleSettings::get_SaveDataFlush()
+   IL_009a: stloc.s V_5
+   IL_009c: ldloca.s V_5
+   IL_009e: ldc.i4.1
+   IL_009f: call T System.Nullable`1<System.Boolean>::GetValueOrDefault(T)
+   IL_00a4: brfalse.s IL_00bb
+   IL_00a6: call System.Boolean Celeste.Mod.MainThreadHelper::get_IsMainThread()
+   IL_00ab: brtrue.s IL_00bb
+   IL_00ad: ldloc.s V_4
+   IL_00af: callvirt System.Void System.IO.BinaryWriter::Flush()
+   IL_00b4: ldloc.2
+   IL_00b5: ldc.i4.1
+   IL_00b6: callvirt System.Void System.IO.FileStream::Flush(System.Boolean)
+   IL_00bb: leave.s IL_0125
+   IL_00bd: ldloc.s V_4
+   IL_00bf: brfalse.s IL_00c8
+   IL_00c1: ldloc.s V_4
+   IL_00c3: callvirt System.Void System.IDisposable::Dispose()
+   IL_00c8: endfinally
+   IL_00c9: ldloc.2
+   IL_00ca: newobj System.Void System.IO.StreamWriter::.ctor(System.IO.Stream)
+   IL_00cf: stloc.s V_6
+   IL_00d1: ldsfld YamlDotNet.Serialization.ISerializer Celeste.Mod.YamlHelper::Serializer
+   IL_00d6: ldloc.s V_6
+   IL_00d8: ldarg.0
+   IL_00d9: callvirt Celeste.Mod.EverestModuleSettings Celeste.Mod.EverestModule::get__Settings()
+   IL_00de: ldarg.0
+   IL_00df: callvirt System.Type Celeste.Mod.EverestModule::get_SettingsType()
+   IL_00e4: callvirt System.Void YamlDotNet.Serialization.ISerializer::Serialize(System.IO.TextWriter,System.Object,System.Type)
+   IL_00e9: ldloc.0
+   IL_00ea: brtrue.s IL_0109
+   IL_00ec: call Celeste.Mod.Core.CoreModuleSettings Celeste.Mod.Core.CoreModule::get_Settings()
+   IL_00f1: callvirt System.Nullable`1<System.Boolean> Celeste.Mod.Core.CoreModuleSettings::get_SaveDataFlush()
+   IL_00f6: stloc.s V_5
+   IL_00f8: ldloca.s V_5
+   IL_00fa: ldc.i4.1
+   IL_00fb: call T System.Nullable`1<System.Boolean>::GetValueOrDefault(T)
+   IL_0100: brfalse.s IL_0117
+   IL_0102: call System.Boolean Celeste.Mod.MainThreadHelper::get_IsMainThread()
+   IL_0107: brtrue.s IL_0117
+   IL_0109: ldloc.s V_6
+   IL_010b: callvirt System.Void System.IO.TextWriter::Flush()
+   IL_0110: ldloc.2
+   IL_0111: ldc.i4.1
+   IL_0112: callvirt System.Void System.IO.FileStream::Flush(System.Boolean)
+   IL_0117: leave.s IL_0125
+   IL_0119: ldloc.s V_6
+   IL_011b: brfalse.s IL_0124
+   IL_011d: ldloc.s V_6
+   IL_011f: callvirt System.Void System.IDisposable::Dispose()
+   IL_0124: endfinally
+   IL_0125: leave.s IL_0131
+   IL_0127: ldloc.2
+   IL_0128: brfalse.s IL_0130
+   IL_012a: ldloc.2
+   IL_012b: callvirt System.Void System.IDisposable::Dispose()
+   IL_0130: endfinally
+   IL_0131: leave.s IL_0187
+   IL_0133: ldstr "EverestModule"
+   IL_0138: stloc.s V_7
+   IL_013a: ldloc.s V_7
+   IL_013c: ldc.i4.s 32
+   IL_013e: ldc.i4.1
+   IL_013f: ldloc.s V_7
+   IL_0141: ldloca.s V_9
+   IL_0143: newobj System.Void Celeste.Mod.Logger/LogInterpolatedStringHandler`1<Celeste.Mod.LogLevelConstTypes/Warn>::.ctor(System.Int32,System.Int32,System.String,System.Boolean&)
+   IL_0148: stloc.s V_8
+   IL_014a: ldloc.s V_9
+   IL_014c: brfalse.s IL_0178
+   IL_014e: ldloca.s V_8
+   IL_0150: ldstr "Failed to save the settings of "
+   IL_0155: call System.Void Celeste.Mod.Logger/LogInterpolatedStringHandler`1<Celeste.Mod.LogLevelConstTypes/Warn>::AppendLiteral(System.String)
+   IL_015a: ldloca.s V_8
+   IL_015c: ldarg.0
+   IL_015d: callvirt Celeste.Mod.EverestModuleMetadata Celeste.Mod.EverestModule::get_Metadata()
+   IL_0162: callvirt System.String Celeste.Mod.EverestModuleMetadata::get_Name()
+   IL_0167: call System.Void Celeste.Mod.Logger/LogInterpolatedStringHandler`1<Celeste.Mod.LogLevelConstTypes/Warn>::AppendFormatted(System.String)
+   IL_016c: ldloca.s V_8
+   IL_016e: ldstr "!"
+   IL_0173: call System.Void Celeste.Mod.Logger/LogInterpolatedStringHandler`1<Celeste.Mod.LogLevelConstTypes/Warn>::AppendLiteral(System.String)
+   IL_0178: ldloc.s V_8
+   IL_017a: call System.Void Celeste.Mod.Logger::Warn(System.String,Celeste.Mod.Logger/LogInterpolatedStringHandler`1<Celeste.Mod.LogLevelConstTypes/Warn>)
+   IL_017f: ldnull
+   IL_0180: call System.Void Celeste.Mod.Logger::LogDetailed(System.Exception,System.String)
+   IL_0185: leave.s IL_0187
+   IL_0187: ret

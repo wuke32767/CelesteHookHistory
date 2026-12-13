@@ -1,4 +1,5 @@
 IL: {UNKNOWN_DETOUR: Priority: -1}[AltSidesHelper::]AltSidesHelper.AltSidesHelperModule.ModJournalPoemLineRender(ILContext)
+IL: {UNKNOWN_DETOUR: Priority: -1}[MultiheartHelper::]Celeste.Mod.MultiheartHelper.MultiheartHelperModule.Hook_CorrectPoemRender(ILContext)
 IL: [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modJournalPoemHeartColors(ILContext)
 [V_0] System.Single
 [V_1] System.Single
@@ -54,6 +55,9 @@ IL: [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modJournalPoemHeartColo
    IL_007e: br.s IL_0085
    IL_0080: ldstr "heartgem1"
    IL_0085: callvirt Monocle.MTexture Monocle.Atlas::get_Item(System.String)
+ + IL_10008: ldarg.0 @ [MultiheartHelper::]Celeste.Mod.MultiheartHelper.MultiheartHelperModule.Hook_CorrectPoemRender(ILContext)
+ + IL_10009: ldfld System.String Celeste.OuiJournalPoem/PoemLine::Text @ [MultiheartHelper::]Celeste.Mod.MultiheartHelper.MultiheartHelperModule.Hook_CorrectPoemRender(ILContext)
+ + IL_1000a: call Monocle.MTexture Celeste.Mod.MultiheartHelper.MultiheartHelperModule::CorrectTexture(Monocle.MTexture,System.String) @ [MultiheartHelper::]Celeste.Mod.MultiheartHelper.MultiheartHelperModule.Hook_CorrectPoemRender(ILContext)
    IL_008a: ldloc.0
    IL_008b: ldc.r4 20
    IL_0090: add
@@ -82,6 +86,7 @@ IL: [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modJournalPoemHeartColo
    IL_00db: stloc.s V_4
    IL_00dd: ldarg.0
    IL_00de: ldfld System.String Celeste.OuiJournalPoem/PoemLine::Text
+ + IL_1000b: call System.String Celeste.Mod.MultiheartHelper.MultiheartHelperModule::CorrectPoem(System.String) @ [MultiheartHelper::]Celeste.Mod.MultiheartHelper.MultiheartHelperModule.Hook_CorrectPoemRender(ILContext)
    IL_00e3: ldloc.0
    IL_00e4: ldc.r4 60
    IL_00e9: add

@@ -1,0 +1,152 @@
+On{glJcMqYoDXE}: [EndHelper::]Celeste.Mod.EndHelper.Integration.QuantumMechanicsIntegration.WonkyCassetteControllerAwakeHook(Action`2,WonkyCassetteBlockController,Scene)
+[V_0] Celeste.Mod.QuantumMechanics.QuantumMechanicsModuleSession
+[V_1] System.Boolean
+[V_2] System.Boolean
+[V_3] System.Collections.Generic.List`1/Enumerator<Monocle.Entity>
+[V_4] Celeste.Mod.QuantumMechanics.Entities.WonkyMinorCassetteBlockController
+[V_5] System.Boolean
+   IL_0000: nop
+   IL_0001: ldarg.0
+   IL_0002: ldarg.1
+   IL_0003: call System.Void Monocle.Entity::Awake(Monocle.Scene)
+   IL_0008: nop
+   IL_0009: ldarg.0
+   IL_000a: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_000f: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
+   IL_0014: callvirt T Monocle.Tracker::GetEntity<Celeste.CassetteBlockManager>()
+   IL_0019: ldnull
+   IL_001a: ceq
+   IL_001c: ldc.i4.0
+   IL_001d: ceq
+   IL_001f: stloc.1
+   IL_0020: ldloc.1
+   IL_0021: brfalse.s IL_002e
+   IL_0023: ldstr "WonkyCassetteBlockController detected in same room as CassetteBlockManager!"
+   IL_0028: newobj System.Void System.Exception::.ctor(System.String)
+   IL_002d: throw
+   IL_002e: ldarg.0
+   IL_002f: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
+   IL_0034: ldarg.0
+   IL_0035: call T Monocle.Entity::SceneAs<Celeste.Level>()
+   IL_003a: ldfld Celeste.Session Celeste.Level::Session
+   IL_003f: ldflda Celeste.AreaKey Celeste.Session::Area
+   IL_0044: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_0049: callvirt T System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
+   IL_004e: ldfld System.String Celeste.AreaData::CassetteSong
+   IL_0053: ldstr "-"
+   IL_0058: call System.Boolean System.String::op_Equality(System.String,System.String)
+   IL_005d: stfld System.Boolean Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::isLevelMusic
+   IL_0062: ldarg.0
+   IL_0063: ldfld System.Boolean Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::isLevelMusic
+   IL_0068: stloc.2
+   IL_0069: ldloc.2
+   IL_006a: brfalse.s IL_0079
+   IL_006c: ldarg.0
+   IL_006d: call FMOD.Studio.EventInstance Celeste.Audio::get_CurrentMusicEventInstance()
+   IL_0072: stfld FMOD.Studio.EventInstance Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::sfx
+   IL_0077: br.s IL_008a
+   IL_0079: ldarg.0
+   IL_007a: ldstr "snapshot:/music_mains_mute"
+   IL_007f: ldc.i4.1
+   IL_0080: call FMOD.Studio.EventInstance Celeste.Audio::CreateSnapshot(System.String,System.Boolean)
+   IL_0085: stfld FMOD.Studio.EventInstance Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::snapshot
+   IL_008a: call Celeste.Mod.QuantumMechanics.QuantumMechanicsModuleSession Celeste.Mod.QuantumMechanics.QuantumMechanicsModule::get_Session()
+   IL_008f: stloc.0
+   IL_0090: ldarg.0
+   IL_0091: ldc.r8 60
+   IL_009a: ldarg.0
+   IL_009b: ldfld System.Int32 Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::bpm
+   IL_00a0: conv.r8
+   IL_00a1: div
+   IL_00a2: ldarg.0
+   IL_00a3: ldfld System.Int32 Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::beatLength
+   IL_00a8: conv.r8
+   IL_00a9: mul
+   IL_00aa: ldc.r8 16
+   IL_00b3: div
+   IL_00b4: conv.r4
+   IL_00b5: stfld System.Single Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::beatIncrement
+   IL_00ba: ldarg.0
+   IL_00bb: ldc.i4.s 16
+   IL_00bd: ldarg.0
+   IL_00be: ldfld System.Int32 Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::bars
+   IL_00c3: mul
+   IL_00c4: ldarg.0
+   IL_00c5: ldfld System.Int32 Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::barLength
+   IL_00ca: mul
+   IL_00cb: ldarg.0
+   IL_00cc: ldfld System.Int32 Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::beatLength
+   IL_00d1: div
+   IL_00d2: stfld System.Int32 Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::maxBeats
+   IL_00d7: ldarg.0
+   IL_00d8: ldc.i4.s 16
+   IL_00da: ldarg.0
+   IL_00db: ldfld System.Int32 Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::introBars
+   IL_00e0: mul
+   IL_00e1: ldarg.0
+   IL_00e2: ldfld System.Int32 Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::barLength
+   IL_00e7: mul
+   IL_00e8: ldarg.0
+   IL_00e9: ldfld System.Int32 Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::beatLength
+   IL_00ee: div
+   IL_00ef: stfld System.Int32 Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::introBeats
+   IL_00f4: ldloc.0
+   IL_00f5: ldloc.0
+   IL_00f6: ldfld System.Int32 Celeste.Mod.QuantumMechanics.QuantumMechanicsModuleSession::MusicWonkyBeatIndex
+   IL_00fb: ldarg.0
+   IL_00fc: ldfld System.Int32 Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::maxBeats
+   IL_0101: rem
+   IL_0102: stfld System.Int32 Celeste.Mod.QuantumMechanics.QuantumMechanicsModuleSession::MusicWonkyBeatIndex
+   IL_0107: ldloc.0
+   IL_0108: ldloc.0
+   IL_0109: ldfld System.Int32 Celeste.Mod.QuantumMechanics.QuantumMechanicsModuleSession::MusicWonkyBeatIndex
+   IL_010e: stfld System.Int32 Celeste.Mod.QuantumMechanics.QuantumMechanicsModuleSession::CassetteWonkyBeatIndex
+   IL_0113: ldloc.0
+   IL_0114: ldloc.0
+   IL_0115: ldfld System.Single Celeste.Mod.QuantumMechanics.QuantumMechanicsModuleSession::MusicBeatTimer
+   IL_011a: ldarg.0
+   IL_011b: ldfld System.Single Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::cassetteOffset
+   IL_0120: sub
+   IL_0121: stfld System.Single Celeste.Mod.QuantumMechanics.QuantumMechanicsModuleSession::CassetteBeatTimer
+   IL_0126: nop
+   IL_0127: ldarg.0
+   IL_0128: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_012d: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
+   IL_0132: callvirt System.Collections.Generic.List`1<Monocle.Entity> Monocle.Tracker::GetEntities<Celeste.Mod.QuantumMechanics.Entities.WonkyMinorCassetteBlockController>()
+   IL_0137: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Monocle.Entity>::GetEnumerator()
+   IL_013c: stloc.3
+   IL_013d: br.s IL_017e
+   IL_013f: ldloca.s V_3
+   IL_0141: call T System.Collections.Generic.List`1/Enumerator<Monocle.Entity>::get_Current()
+   IL_0146: castclass Celeste.Mod.QuantumMechanics.Entities.WonkyMinorCassetteBlockController
+   IL_014b: stloc.s V_4
+   IL_014d: nop
+   IL_014e: ldloc.s V_4
+   IL_0150: ldflda Celeste.EntityID Celeste.Mod.QuantumMechanics.Entities.WonkyMinorCassetteBlockController::ID
+   IL_0155: ldfld System.String Celeste.EntityID::Level
+   IL_015a: ldarg.0
+   IL_015b: ldflda Celeste.EntityID Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController::ID
+   IL_0160: ldfld System.String Celeste.EntityID::Level
+   IL_0165: call System.Boolean System.String::op_Equality(System.String,System.String)
+   IL_016a: stloc.s V_5
+   IL_016c: ldloc.s V_5
+   IL_016e: brfalse.s IL_017d
+   IL_0170: nop
+   IL_0171: ldloc.s V_4
+   IL_0173: ldarg.1
+   IL_0174: ldloc.0
+   IL_0175: ldarg.0
+   IL_0176: callvirt System.Void Celeste.Mod.QuantumMechanics.Entities.WonkyMinorCassetteBlockController::MinorAwake(Monocle.Scene,Celeste.Mod.QuantumMechanics.QuantumMechanicsModuleSession,Celeste.Mod.QuantumMechanics.Entities.WonkyCassetteBlockController)
+   IL_017b: nop
+   IL_017c: nop
+   IL_017d: nop
+   IL_017e: ldloca.s V_3
+   IL_0180: call System.Boolean System.Collections.Generic.List`1/Enumerator<Monocle.Entity>::MoveNext()
+   IL_0185: brtrue.s IL_013f
+   IL_0187: leave.s IL_0198
+   IL_0189: ldloca.s V_3
+   IL_018b: constrained. System.Collections.Generic.List`1/Enumerator<Monocle.Entity>
+   IL_0191: callvirt System.Void System.IDisposable::Dispose()
+   IL_0196: nop
+   IL_0197: endfinally
+   IL_0198: ret

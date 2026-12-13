@@ -1,4 +1,5 @@
 IL: {UNKNOWN_DETOUR: Priority: -1}[SpeedrunTool::]Celeste.Mod.SpeedrunTool.Message.NonFrozenMiniTextbox.MiniTextboxOnRender(ILContext)
+IL: {UNKNOWN_DETOUR: Priority: -1}[XaphanHelper::]PortraitOverlays.modMiniTextboxRender(ILContext)
 IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
         [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass6_0.<IlHook>b__0(ILContext)
 [V_0] Celeste.Level
@@ -22,7 +23,7 @@ IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHo
  + IL_10004: ldc.i4 0 @ [SpeedrunTool::]Celeste.Mod.SpeedrunTool.Message.NonFrozenMiniTextbox.MiniTextboxOnRender(ILContext)
  + IL_10005: ldc.i4 0 @ [SpeedrunTool::]Celeste.Mod.SpeedrunTool.Message.NonFrozenMiniTextbox.MiniTextboxOnRender(ILContext)
  + IL_10006: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [SpeedrunTool::]Celeste.Mod.SpeedrunTool.Message.NonFrozenMiniTextbox.MiniTextboxOnRender(ILContext)
-       => Invoke: [SpeedrunTool::]Celeste.Mod.SpeedrunTool.Message.NonFrozenMiniTextbox+<>c.<MiniTextboxOnRender>b__5_0(Boolean,MiniTextbox)
+       => Invoke: [SpeedrunTool::]Celeste.Mod.SpeedrunTool.Message.NonFrozenMiniTextbox+<>c.<MiniTextboxOnRender>b__5_1(Boolean,MiniTextbox)
  + IL_10007: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal2<System.Boolean,System.Boolean,Celeste.MiniTextbox>(T0,T1,MonoMod.Cil.FastDelegateInvokers/TypeVal2`3<TResult,T0,T1>) @ [SpeedrunTool::]Celeste.Mod.SpeedrunTool.Message.NonFrozenMiniTextbox.MiniTextboxOnRender(ILContext)
    IL_0020: brtrue.s IL_0032
    IL_0022: ldloc.0
@@ -94,6 +95,9 @@ IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHo
    IL_00f7: ldarg.0
    IL_00f8: ldfld Monocle.Sprite Celeste.MiniTextbox::portrait
    IL_00fd: callvirt System.Void Monocle.Component::Render()
+ + IL_10008: ldarg.0 @ [XaphanHelper::]PortraitOverlays.modMiniTextboxRender(ILContext)
+ + IL_10009: ldfld Monocle.Sprite Celeste.MiniTextbox::portrait @ [XaphanHelper::]PortraitOverlays.modMiniTextboxRender(ILContext)
+ + IL_1000a: call System.Void PortraitOverlays::DrawOverlays(Monocle.Image) @ [XaphanHelper::]PortraitOverlays.modMiniTextboxRender(ILContext)
    IL_0102: ldarg.0
    IL_0103: ldfld Celeste.FancyText/Text Celeste.MiniTextbox::text
    IL_0108: ldloc.2
