@@ -6,6 +6,7 @@ IL: {UNKNOWN_DETOUR: Priority: -1}[FrostTempleHelper::]FrostHelper.CustomFeather
 IL: {UNKNOWN_DETOUR: Priority: -1}[VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
 IL: {UNKNOWN_DETOUR: Priority: -1}[RushHelper::]Celeste.Mod.RushHelper.PlayerExtensions.Player_BeforeUpTransition_il(ILContext)
 IL: {ExtendedVariantMode_Default: }[ExtendedVariantMode::]ExtendedVariants.Variants.JumpDuration.modVarJumpTimer(ILContext)
+IL: [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.DreamDashThroughTransitionController.IL_Player_BeforeUpTransition(ILContext)
 [V_0] System.Single
    IL_0000: ldarg.0
  + IL_10000: dup @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
@@ -14,44 +15,52 @@ IL: {ExtendedVariantMode_Default: }[ExtendedVariantMode::]ExtendedVariants.Varia
  + IL_10003: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
        => Invoke: [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash+<>c.<CheckState>b__57_0(Player)
  + IL_10004: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal1<System.Boolean,Celeste.Player>(T0,MonoMod.Cil.FastDelegateInvokers/TypeVal1`2<TResult,T0>) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
- + IL_10005: brtrue IL_1000e @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
+ + IL_10005: brtrue IL_10011 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
+ + IL_10006: dup @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.DreamDashThroughTransitionController.IL_Player_BeforeUpTransition(ILContext)
+ + IL_10007: call System.Boolean Celeste.Mod.aonHelper.Entities.Controllers.DreamDashThroughTransitionController::IsAffectedAndDreamDashing(Celeste.Player) @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.DreamDashThroughTransitionController.IL_Player_BeforeUpTransition(ILContext)
+ + IL_10008: brtrue IL_10013 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.DreamDashThroughTransitionController.IL_Player_BeforeUpTransition(ILContext)
    IL_0001: ldfld Monocle.StateMachine Celeste.Player::StateMachine
    IL_0006: callvirt System.Int32 Monocle.StateMachine::get_State()
    IL_000b: ldc.i4.5
- + IL_10006: ldarg.0 @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
- + IL_10007: ldc.i4 0 @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
- + IL_10008: ldc.i4 0 @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
- + IL_10009: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
+ + IL_10009: ldarg.0 @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
+ + IL_1000a: ldc.i4 0 @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
+ + IL_1000b: ldc.i4 0 @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
+ + IL_1000c: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
        => Invoke: [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<TranslateRedDash>b__2_0(Int32,Player)
- + IL_1000a: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal2<System.Int32,System.Int32,Celeste.Player>(T0,T1,MonoMod.Cil.FastDelegateInvokers/TypeVal2`3<TResult,T0,T1>) @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
- + IL_1000b: ldarg.0 @ [FrostTempleHelper::]FrostHelper.CustomFeather.modFeatherState(ILContext)
- + IL_1000c: call System.Int32 FrostHelper.FrostModule::GetRedDashState(System.Int32,Celeste.Player) @ [FrostTempleHelper::]FrostHelper.CustomFeather.modFeatherState(ILContext)
+ + IL_1000d: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal2<System.Int32,System.Int32,Celeste.Player>(T0,T1,MonoMod.Cil.FastDelegateInvokers/TypeVal2`3<TResult,T0,T1>) @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
+ + IL_1000e: ldarg.0 @ [FrostTempleHelper::]FrostHelper.CustomFeather.modFeatherState(ILContext)
+ + IL_1000f: call System.Int32 FrostHelper.FrostModule::GetRedDashState(System.Int32,Celeste.Player) @ [FrostTempleHelper::]FrostHelper.CustomFeather.modFeatherState(ILContext)
    IL_000c: beq.s IL_001e
    IL_000e: ldarg.0
    IL_000f: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
    IL_0014: ldc.r4 0
    IL_0019: stfld System.Single Microsoft.Xna.Framework.Vector2::X
- + IL_1000d: br IL_001e @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
- + IL_1000e: pop @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
+ + IL_10010: br IL_001e @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
+ + IL_10011: pop @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
+ + IL_10012: br IL_001e @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.DreamDashThroughTransitionController.IL_Player_BeforeUpTransition(ILContext)
+ + IL_10013: pop @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.DreamDashThroughTransitionController.IL_Player_BeforeUpTransition(ILContext)
    IL_001e: ldarg.0
- + IL_1000f: dup @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
- + IL_10010: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
- + IL_10011: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
- + IL_10012: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
+ + IL_10014: dup @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
+ + IL_10015: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
+ + IL_10016: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
+ + IL_10017: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
        => Invoke: [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash+<>c.<CheckState>b__57_0(Player)
- + IL_10013: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal1<System.Boolean,Celeste.Player>(T0,MonoMod.Cil.FastDelegateInvokers/TypeVal1`2<TResult,T0>) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
- + IL_10014: brtrue IL_10024 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
+ + IL_10018: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal1<System.Boolean,Celeste.Player>(T0,MonoMod.Cil.FastDelegateInvokers/TypeVal1`2<TResult,T0>) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
+ + IL_10019: brtrue IL_1002c @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
+ + IL_1001a: dup @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.DreamDashThroughTransitionController.IL_Player_BeforeUpTransition(ILContext)
+ + IL_1001b: call System.Boolean Celeste.Mod.aonHelper.Entities.Controllers.DreamDashThroughTransitionController::IsAffectedAndDreamDashing(Celeste.Player) @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.DreamDashThroughTransitionController.IL_Player_BeforeUpTransition(ILContext)
+ + IL_1001c: brtrue IL_1002e @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.DreamDashThroughTransitionController.IL_Player_BeforeUpTransition(ILContext)
    IL_001f: ldfld Monocle.StateMachine Celeste.Player::StateMachine
    IL_0024: callvirt System.Int32 Monocle.StateMachine::get_State()
    IL_0029: ldc.i4.5
- + IL_10015: ldarg.0 @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
- + IL_10016: ldc.i4 0 @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
- + IL_10017: ldc.i4 0 @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
- + IL_10018: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
+ + IL_1001d: ldarg.0 @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
+ + IL_1001e: ldc.i4 0 @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
+ + IL_1001f: ldc.i4 0 @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
+ + IL_10020: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
        => Invoke: [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<TranslateRedDash>b__2_0(Int32,Player)
- + IL_10019: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal2<System.Int32,System.Int32,Celeste.Player>(T0,T1,MonoMod.Cil.FastDelegateInvokers/TypeVal2`3<TResult,T0,T1>) @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
- + IL_1001a: ldarg.0 @ [FrostTempleHelper::]FrostHelper.CustomFeather.modFeatherState(ILContext)
- + IL_1001b: call System.Int32 FrostHelper.FrostModule::GetRedDashState(System.Int32,Celeste.Player) @ [FrostTempleHelper::]FrostHelper.CustomFeather.modFeatherState(ILContext)
+ + IL_10021: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal2<System.Int32,System.Int32,Celeste.Player>(T0,T1,MonoMod.Cil.FastDelegateInvokers/TypeVal2`3<TResult,T0,T1>) @ [VivHelper::]VivHelper.Entities.Boosters.BoostFunctions+<>c.<Load>b__0_1(ILContext)
+ + IL_10022: ldarg.0 @ [FrostTempleHelper::]FrostHelper.CustomFeather.modFeatherState(ILContext)
+ + IL_10023: call System.Int32 FrostHelper.FrostModule::GetRedDashState(System.Int32,Celeste.Player) @ [FrostTempleHelper::]FrostHelper.CustomFeather.modFeatherState(ILContext)
    IL_002a: beq IL_00ad
    IL_002f: ldarg.0
    IL_0030: ldfld Monocle.StateMachine Celeste.Player::StateMachine
@@ -62,8 +71,8 @@ IL: {ExtendedVariantMode_Default: }[ExtendedVariantMode::]ExtendedVariants.Varia
    IL_003f: ldfld Monocle.StateMachine Celeste.Player::StateMachine
    IL_0044: callvirt System.Int32 Monocle.StateMachine::get_State()
    IL_0049: ldc.i4.s 19
- + IL_1001c: ldarg.0 @ [FrostTempleHelper::]FrostHelper.CustomFeather.modFeatherState(ILContext)
- + IL_1001d: call System.Int32 FrostHelper.FrostModule::GetFeatherState(System.Int32,Celeste.Player) @ [FrostTempleHelper::]FrostHelper.CustomFeather.modFeatherState(ILContext)
+ + IL_10024: ldarg.0 @ [FrostTempleHelper::]FrostHelper.CustomFeather.modFeatherState(ILContext)
+ + IL_10025: call System.Int32 FrostHelper.FrostModule::GetFeatherState(System.Int32,Celeste.Player) @ [FrostTempleHelper::]FrostHelper.CustomFeather.modFeatherState(ILContext)
    IL_004b: beq.s IL_00ad
    IL_004d: ldarg.0
    IL_004e: ldarg.0
@@ -96,15 +105,17 @@ IL: {ExtendedVariantMode_Default: }[ExtendedVariantMode::]ExtendedVariants.Varia
    IL_009d: stfld System.Single Celeste.Player::AutoJumpTimer
    IL_00a2: ldarg.0
    IL_00a3: ldc.r4 0.2
- + IL_1001e: ldc.i4 0 @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall.modVarJumpTimer(ILContext)
- + IL_1001f: ldc.i4 0 @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall.modVarJumpTimer(ILContext)
- + IL_10020: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall.modVarJumpTimer(ILContext)
+ + IL_10026: ldc.i4 0 @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall.modVarJumpTimer(ILContext)
+ + IL_10027: ldc.i4 0 @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall.modVarJumpTimer(ILContext)
+ + IL_10028: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall.modVarJumpTimer(ILContext)
        => Invoke: [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall+<>c.<modVarJumpTimer>b__25_0(Single)
- + IL_10021: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal1<System.Single,System.Single>(T0,MonoMod.Cil.FastDelegateInvokers/TypeVal1`2<TResult,T0>) @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall.modVarJumpTimer(ILContext)
- + IL_10022: call System.Single ExtendedVariants.Variants.JumpDuration::applyJumpDuration(System.Single) @ [ExtendedVariantMode::]ExtendedVariants.Variants.JumpDuration.modVarJumpTimer(ILContext)
+ + IL_10029: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal1<System.Single,System.Single>(T0,MonoMod.Cil.FastDelegateInvokers/TypeVal1`2<TResult,T0>) @ [XaphanHelper::]Celeste.Mod.XaphanHelper.Entities.Waterfall.modVarJumpTimer(ILContext)
+ + IL_1002a: call System.Single ExtendedVariants.Variants.JumpDuration::applyJumpDuration(System.Single) @ [ExtendedVariantMode::]ExtendedVariants.Variants.JumpDuration.modVarJumpTimer(ILContext)
    IL_00a8: stfld System.Single Celeste.Player::varJumpTimer
- + IL_10023: br IL_00ad @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
- + IL_10024: pop @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
+ + IL_1002b: br IL_00ad @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
+ + IL_1002c: pop @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_BeforeUpTransition(ILContext)
+ + IL_1002d: br IL_00ad @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.DreamDashThroughTransitionController.IL_Player_BeforeUpTransition(ILContext)
+ + IL_1002e: pop @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.DreamDashThroughTransitionController.IL_Player_BeforeUpTransition(ILContext)
    IL_00ad: ldarg.0
    IL_00ae: ldc.r4 0.2
    IL_00b3: stfld System.Single Celeste.Player::dashCooldownTimer

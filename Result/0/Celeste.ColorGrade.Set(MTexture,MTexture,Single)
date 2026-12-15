@@ -1,4 +1,5 @@
 On{xAuko6Ygrgo}: [CelesteTAS-EverestInterop::]TAS.EverestInterop.SimplifiedGraphicsFeature.ColorGradeOnSet_MTexture_MTexture_float(orig_Set_MTexture_MTexture_float,MTexture,MTexture,Single)
+IL: [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.QuantizeColorgradeController.IL_ColorGrade_Set(ILContext)
    IL_0000: ldsfld System.Boolean Celeste.ColorGrade::Enabled
    IL_0005: brfalse.s IL_000d
    IL_0007: ldarg.0
@@ -23,6 +24,11 @@ On{xAuko6Ygrgo}: [CelesteTAS-EverestInterop::]TAS.EverestInterop.SimplifiedGraph
    IL_0049: ldc.r4 1
    IL_004e: call System.Single Monocle.Calc::Clamp(System.Single,System.Single,System.Single)
    IL_0053: stsfld System.Single Celeste.ColorGrade::percent
+ + IL_10000: ldsfld Monocle.MTexture Celeste.ColorGrade::from @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.QuantizeColorgradeController.IL_ColorGrade_Set(ILContext)
+ + IL_10001: ldsfld Monocle.MTexture Celeste.ColorGrade::to @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.QuantizeColorgradeController.IL_ColorGrade_Set(ILContext)
+ + IL_10002: ldsfld System.Single Celeste.ColorGrade::percent @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.QuantizeColorgradeController.IL_ColorGrade_Set(ILContext)
+ + IL_10003: call System.Boolean Celeste.Mod.aonHelper.Entities.Controllers.QuantizeColorgradeController::<IL_ColorGrade_Set>g__SetCustomParameters|16_6(Monocle.MTexture,Monocle.MTexture,System.Single) @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.QuantizeColorgradeController.IL_ColorGrade_Set(ILContext)
+ + IL_10004: brtrue IL_0101 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.QuantizeColorgradeController.IL_ColorGrade_Set(ILContext)
    IL_0058: ldsfld Monocle.MTexture Celeste.ColorGrade::from
    IL_005d: ldsfld Monocle.MTexture Celeste.ColorGrade::to
    IL_0062: beq.s IL_0070
