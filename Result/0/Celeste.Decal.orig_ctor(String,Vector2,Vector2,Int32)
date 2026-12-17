@@ -1,0 +1,44 @@
+On{1orkbqJNay0}: [auspicioushelper::]Celeste.Mod.auspicioushelper.DecalRecolor.DecalCtor(Action`5,Decal,String,Vector2,Vector2,Int32)
+[V_0] System.String
+[V_1] System.String
+   IL_0000: ldarg.0
+   IL_0001: ldc.r4 12
+   IL_0006: stfld System.Single Celeste.Decal::AnimationSpeed
+   IL_000b: ldarg.0
+   IL_000c: ldc.i4.1
+   IL_000d: stfld System.Boolean Celeste.Decal::animated
+   IL_0012: ldarg.0
+   IL_0013: ldarg.2
+   IL_0014: call System.Void Monocle.Entity::.ctor(Microsoft.Xna.Framework.Vector2)
+   IL_0019: ldarg.0
+   IL_001a: ldarg.s depth
+   IL_001c: call System.Void Monocle.Entity::set_Depth(System.Int32)
+   IL_0021: ldarg.0
+   IL_0022: ldarg.3
+   IL_0023: stfld Microsoft.Xna.Framework.Vector2 Celeste.Decal::scale
+   IL_0028: ldarg.1
+   IL_0029: call System.String System.IO.Path::GetExtension(System.String)
+   IL_002e: stloc.0
+   IL_002f: ldstr "decals"
+   IL_0034: ldarg.1
+   IL_0035: ldloc.0
+   IL_0036: ldstr ""
+   IL_003b: callvirt System.String System.String::Replace(System.String,System.String)
+   IL_0040: call System.String System.IO.Path::Combine(System.String,System.String)
+   IL_0045: ldc.i4.s 92
+   IL_0047: ldc.i4.s 47
+   IL_0049: callvirt System.String System.String::Replace(System.Char,System.Char)
+   IL_004e: stloc.1
+   IL_004f: ldarg.0
+   IL_0050: ldloc.1
+   IL_0051: ldstr "\d+$"
+   IL_0056: ldsfld System.String System.String::Empty
+   IL_005b: call System.String System.Text.RegularExpressions.Regex::Replace(System.String,System.String,System.String)
+   IL_0060: stfld System.String Celeste.Decal::Name
+   IL_0065: ldarg.0
+   IL_0066: ldsfld Monocle.Atlas Celeste.GFX::Game
+   IL_006b: ldarg.0
+   IL_006c: ldfld System.String Celeste.Decal::Name
+   IL_0071: callvirt System.Collections.Generic.List`1<Monocle.MTexture> Monocle.Atlas::GetAtlasSubtextures(System.String)
+   IL_0076: stfld System.Collections.Generic.List`1<Monocle.MTexture> Celeste.Decal::textures
+   IL_007b: ret

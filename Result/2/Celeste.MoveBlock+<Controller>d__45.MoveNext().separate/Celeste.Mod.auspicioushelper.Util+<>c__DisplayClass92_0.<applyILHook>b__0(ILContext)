@@ -1,7 +1,3 @@
-IL: {Celeste.Mod.CommunalHelper.Entities.MoveBlockRedirect::MoveBlock_Controller: Priority: -1}[CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveBlockRedirect.MoveBlock_Controller(ILContext)
-IL: [Aqua::]Celeste.Mod.Aqua.Core.MoveBlockExtensions.MoveBlock_ILController(ILContext)
-IL: [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraMoveBlock.TeraSequence(ILContext)
-IL: [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Entities.MoveBlockWaitController.ModController(ILContext)
 [V_0] System.Int32
 [V_1] Celeste.MoveBlock
 [V_2] System.Boolean
@@ -56,9 +52,6 @@ IL: [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Entities.MoveBlockWaitControl
    IL_0070: ldloc.1
    IL_0071: callvirt System.Boolean Celeste.Solid::HasPlayerRider()
    IL_0076: brfalse.s IL_0051
- + IL_10000: ldloc.1 @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraMoveBlock.TeraSequence(ILContext)
- + IL_10001: call System.Boolean Celeste.Mod.TeraHelper.Entities.TeraMoveBlock::PlayerActivate(Celeste.MoveBlock) @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraMoveBlock.TeraSequence(ILContext)
- + IL_10002: brfalse IL_0051 @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraMoveBlock.TeraSequence(ILContext)
    IL_0078: ldstr "event:/game/04_cliffside/arrowblock_activate"
    IL_007d: ldloc.1
    IL_007e: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
@@ -74,8 +67,6 @@ IL: [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Entities.MoveBlockWaitControl
    IL_009c: callvirt System.Void Celeste.MoveBlock::ActivateParticles()
    IL_00a1: ldarg.0
    IL_00a2: ldc.r4 0.2
- + IL_10003: ldloc.1 @ [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Entities.MoveBlockWaitController.ModController(ILContext)
- + IL_10004: call System.Single Celeste.Mod.HamburgerHelper.Entities.MoveBlockWaitController::ModStartTime(System.Single,Celeste.MoveBlock) @ [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Entities.MoveBlockWaitController.ModController(ILContext)
    IL_00a7: box System.Single
    IL_00ac: stfld System.Object Celeste.MoveBlock/<Controller>d__45::<>2__current
    IL_00b1: ldarg.0
@@ -91,20 +82,12 @@ IL: [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Entities.MoveBlockWaitControl
    IL_00c3: ldfld System.Boolean Celeste.MoveBlock::fast
    IL_00c8: brtrue.s IL_00d1
    IL_00ca: ldc.r4 60
- + IL_10005: ldloc.1 @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraMoveBlock.TeraSequence(ILContext)
- + IL_10006: call System.Single Celeste.Mod.TeraHelper.Entities.TeraMoveBlock::GetSpeedMultipler(Celeste.MoveBlock) @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraMoveBlock.TeraSequence(ILContext)
- + IL_10007: mul @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraMoveBlock.TeraSequence(ILContext)
    IL_00cf: br.s IL_00d6
    IL_00d1: ldc.r4 75
- + IL_10008: ldloc.1 @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraMoveBlock.TeraSequence(ILContext)
- + IL_10009: call System.Single Celeste.Mod.TeraHelper.Entities.TeraMoveBlock::GetSpeedMultipler(Celeste.MoveBlock) @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraMoveBlock.TeraSequence(ILContext)
- + IL_1000a: mul @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraMoveBlock.TeraSequence(ILContext)
    IL_00d6: stfld System.Single Celeste.MoveBlock::targetSpeed
    IL_00db: ldloc.1
    IL_00dc: ldfld Celeste.SoundSource Celeste.MoveBlock::moveSfx
    IL_00e1: ldstr "event:/game/04_cliffside/arrowblock_move"
- + IL_1000b: pop @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveBlockRedirect.MoveBlock_Controller(ILContext)
- + IL_1000c: ldstr "event:/CommunalHelperEvents/game/redirectMoveBlock/arrowblock_move" @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveBlockRedirect.MoveBlock_Controller(ILContext)
    IL_00e6: ldnull
    IL_00e7: ldc.r4 0
    IL_00ec: callvirt Celeste.SoundSource Celeste.SoundSource::Play(System.String,System.String,System.Single)
@@ -563,6 +546,10 @@ IL: [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Entities.MoveBlockWaitControl
    IL_0625: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Subtraction(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
    IL_062a: ldloc.1
    IL_062b: callvirt System.Void Celeste.Platform::DisableStaticMovers()
+ + IL_10000: ldloc.1 @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10001: ldarg.0 @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10002: ldfld System.Collections.Generic.List`1<Celeste.MoveBlock/Debris> Celeste.MoveBlock/<Controller>d__45::<debris>5__5 @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10003: call System.Void Celeste.Mod.auspicioushelper.Wrappers.MoveBlockW::breakDelegate(Celeste.MoveBlock,System.Collections.Generic.List`1<Celeste.MoveBlock/Debris>) @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
    IL_0630: callvirt System.Void Celeste.Platform::MoveStaticMovers(Microsoft.Xna.Framework.Vector2)
    IL_0635: ldloc.1
    IL_0636: ldloc.1
@@ -734,6 +721,8 @@ IL: [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Entities.MoveBlockWaitControl
    IL_081c: ldc.i4.1
    IL_081d: stfld System.Boolean Monocle.Entity::Visible
    IL_0822: ldloc.1
+ + IL_10004: ldloc.1 @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10005: call System.Void Celeste.Mod.auspicioushelper.Wrappers.MoveBlockW::reformDelegate(Celeste.MoveBlock) @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
    IL_0823: callvirt System.Void Celeste.Platform::EnableStaticMovers()
    IL_0828: ldloc.1
    IL_0829: ldloc.1

@@ -1,5 +1,6 @@
 IL: {UNKNOWN_DETOUR: Priority: -1}[StrawberryJam2021::]Celeste.Mod.StrawberryJam2021.Entities.LightSourceLimitController.GeneralLightLimitOverrideHook(ILContext)
 IL: [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
+IL: [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
 [V_0] Microsoft.Xna.Framework.Rectangle
 [V_1] System.Collections.Generic.List`1<Monocle.Component>
 [V_2] System.Collections.Generic.List`1<Monocle.Component>
@@ -143,6 +144,13 @@ IL: [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixCon
    IL_012c: ldc.r4 1
    IL_0131: callvirt Microsoft.Xna.Framework.Color Celeste.LightingRenderer::GetMask(System.Int32,System.Single,System.Single)
    IL_0136: stloc.s V_10
+ + IL_10000: ldarg.0 @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10001: ldloc V_9 @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10002: ldloc V_10 @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10003: ldloc V_7 @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10004: ldloc V_6 @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10005: ldfld System.Single Celeste.VertexLight::endRadius @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10006: call System.Void Celeste.Mod.auspicioushelper.Wrappers.TileOccluder::OccludeAll(Celeste.LightingRenderer,Microsoft.Xna.Framework.Vector3,Microsoft.Xna.Framework.Color,Microsoft.Xna.Framework.Vector2,System.Single) @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
    IL_0138: ldloc.1
    IL_0139: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
    IL_013e: stloc.3
@@ -305,20 +313,20 @@ IL: [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixCon
    IL_032a: ldloca.s V_3
    IL_032c: call System.Boolean System.Collections.Generic.List`1/Enumerator<Monocle.Component>::MoveNext()
    IL_0331: brtrue IL_0144
-   IL_0336: leave.s IL_10000
+   IL_0336: leave.s IL_10007
    IL_0338: ldloca.s V_3
    IL_033a: constrained. System.Collections.Generic.List`1/Enumerator<Monocle.Component>
    IL_0340: callvirt System.Void System.IDisposable::Dispose()
    IL_0345: endfinally
- + IL_10000: ldarg.0 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
- + IL_10001: ldarg.2 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
- + IL_10002: ldloc.0 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
- + IL_10003: ldloc V_7 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
- + IL_10004: ldloc V_8 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
- + IL_10005: ldloc V_9 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
- + IL_10006: ldloc V_10 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
- + IL_10007: call System.Boolean Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController::<IL_LightingRenderer_DrawLightOccluders>g__ShouldSkipTileOcclusionRendering|5_7(Celeste.LightingRenderer,Celeste.Level,Microsoft.Xna.Framework.Rectangle,Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Rectangle,Microsoft.Xna.Framework.Vector3,Microsoft.Xna.Framework.Color) @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
- + IL_10008: brtrue IL_074c @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
+ + IL_10007: ldarg.0 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
+ + IL_10008: ldarg.2 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
+ + IL_10009: ldloc.0 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
+ + IL_1000a: ldloc V_7 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
+ + IL_1000b: ldloc V_8 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
+ + IL_1000c: ldloc V_9 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
+ + IL_1000d: ldloc V_10 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
+ + IL_1000e: call System.Boolean Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController::<IL_LightingRenderer_DrawLightOccluders>g__ShouldSkipTileOcclusionRendering|5_7(Celeste.LightingRenderer,Celeste.Level,Microsoft.Xna.Framework.Rectangle,Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Rectangle,Microsoft.Xna.Framework.Vector3,Microsoft.Xna.Framework.Color) @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
+ + IL_1000f: brtrue IL_074c @ [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixController.IL_LightingRenderer_DrawLightOccluders(ILContext)
    IL_0346: ldloca.s V_8
    IL_0348: call System.Int32 Microsoft.Xna.Framework.Rectangle::get_Left()
    IL_034d: ldc.i4.8
@@ -863,7 +871,7 @@ IL: [aonHelper::]Celeste.Mod.aonHelper.Entities.Controllers.LightOcclusionFixCon
    IL_087d: stloc.s V_5
    IL_087f: ldloc.s V_5
    IL_0881: ldc.i4.s 64
- + IL_10009: call System.Int32 Celeste.Mod.StrawberryJam2021.Entities.LightSourceLimitController::GetArraySize(System.Int32) @ [StrawberryJam2021::]Celeste.Mod.StrawberryJam2021.Entities.LightSourceLimitController.GeneralLightLimitOverrideHook(ILContext)
+ + IL_10010: call System.Int32 Celeste.Mod.StrawberryJam2021.Entities.LightSourceLimitController::GetArraySize(System.Int32) @ [StrawberryJam2021::]Celeste.Mod.StrawberryJam2021.Entities.LightSourceLimitController.GeneralLightLimitOverrideHook(ILContext)
    IL_0883: blt IL_00a6
    IL_0888: ldarg.0
    IL_0889: ldfld System.Int32 Celeste.LightingRenderer::vertexCount

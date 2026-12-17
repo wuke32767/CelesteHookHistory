@@ -1,0 +1,106 @@
+[V_0] Monocle.Sprite
+[V_1] Monocle.Wiggler
+[V_2] Celeste.BloomPoint
+[V_3] Celeste.VertexLight
+[V_4] Monocle.SineWave
+   IL_0000: ldarg.0
+   IL_0001: ldarg.1
+   IL_0002: call System.Void Monocle.Entity::Added(Monocle.Scene)
+   IL_0007: ldarg.0
+   IL_0008: ldsfld Celeste.SaveData Celeste.SaveData::Instance
+   IL_000d: callvirt System.Collections.Generic.List`1<Celeste.AreaStats> Celeste.SaveData::get_Areas_Safe()
+   IL_0012: ldarg.0
+   IL_0013: call T Monocle.Entity::SceneAs<Celeste.Level>()
+   IL_0018: ldfld Celeste.Session Celeste.Level::Session
+   IL_001d: ldflda Celeste.AreaKey Celeste.Session::Area
+   IL_0022: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_0027: callvirt T System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
+   IL_002c: ldfld System.Boolean Celeste.AreaStats::Cassette
+ + IL_10000: ldarg.0 @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10001: call System.Boolean Celeste.Mod.auspicioushelper.TrackedCassette::CheckGhost(Celeste.Cassette) @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10002: and @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+   IL_0031: stfld System.Boolean Celeste.Cassette::IsGhost
+   IL_0036: ldarg.0
+   IL_0037: ldarg.0
+   IL_0038: ldsfld Monocle.SpriteBank Celeste.GFX::SpriteBank
+   IL_003d: ldarg.0
+   IL_003e: ldfld System.Boolean Celeste.Cassette::IsGhost
+   IL_0043: brtrue.s IL_004c
+   IL_0045: ldstr "cassette"
+   IL_004a: br.s IL_0051
+   IL_004c: ldstr "cassetteGhost"
+   IL_0051: callvirt Monocle.Sprite Monocle.SpriteBank::Create(System.String)
+   IL_0056: dup
+   IL_0057: stloc.0
+   IL_0058: stfld Monocle.Sprite Celeste.Cassette::sprite
+   IL_005d: ldloc.0
+   IL_005e: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_0063: ldarg.0
+   IL_0064: ldfld Monocle.Sprite Celeste.Cassette::sprite
+   IL_0069: ldstr "idle"
+   IL_006e: ldc.i4.0
+   IL_006f: ldc.i4.0
+   IL_0070: callvirt System.Void Monocle.Sprite::Play(System.String,System.Boolean,System.Boolean)
+   IL_0075: ldarg.0
+   IL_0076: ldarg.0
+   IL_0077: ldc.r4 0.25
+   IL_007c: ldc.r4 4
+   IL_0081: ldarg.0
+   IL_0082: ldftn System.Void Celeste.Cassette::<Added>b__14_0(System.Single)
+   IL_0088: newobj System.Void System.Action`1<System.Single>::.ctor(System.Object,System.IntPtr)
+   IL_008d: ldc.i4.0
+   IL_008e: ldc.i4.0
+   IL_008f: call Monocle.Wiggler Monocle.Wiggler::Create(System.Single,System.Single,System.Action`1<System.Single>,System.Boolean,System.Boolean)
+   IL_0094: dup
+   IL_0095: stloc.1
+   IL_0096: stfld Monocle.Wiggler Celeste.Cassette::scaleWiggler
+   IL_009b: ldloc.1
+   IL_009c: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_00a1: ldarg.0
+   IL_00a2: ldarg.0
+   IL_00a3: ldc.r4 0.25
+   IL_00a8: ldc.r4 16
+   IL_00ad: newobj System.Void Celeste.BloomPoint::.ctor(System.Single,System.Single)
+   IL_00b2: dup
+   IL_00b3: stloc.2
+   IL_00b4: stfld Celeste.BloomPoint Celeste.Cassette::bloom
+   IL_00b9: ldloc.2
+   IL_00ba: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_00bf: ldarg.0
+   IL_00c0: ldarg.0
+   IL_00c1: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::get_White()
+   IL_00c6: ldc.r4 0.4
+   IL_00cb: ldc.i4.s 32
+   IL_00cd: ldc.i4.s 64
+   IL_00cf: newobj System.Void Celeste.VertexLight::.ctor(Microsoft.Xna.Framework.Color,System.Single,System.Int32,System.Int32)
+   IL_00d4: dup
+   IL_00d5: stloc.3
+   IL_00d6: stfld Celeste.VertexLight Celeste.Cassette::light
+   IL_00db: ldloc.3
+   IL_00dc: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_00e1: ldarg.0
+   IL_00e2: ldarg.0
+   IL_00e3: ldc.r4 0.5
+   IL_00e8: ldc.r4 0
+   IL_00ed: newobj System.Void Monocle.SineWave::.ctor(System.Single,System.Single)
+   IL_00f2: dup
+   IL_00f3: stloc.s V_4
+   IL_00f5: stfld Monocle.SineWave Celeste.Cassette::hover
+   IL_00fa: ldloc.s V_4
+   IL_00fc: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_0101: ldarg.0
+   IL_0102: ldfld Monocle.SineWave Celeste.Cassette::hover
+   IL_0107: ldarg.0
+   IL_0108: ldftn System.Void Celeste.Cassette::<Added>b__14_1(System.Single)
+   IL_010e: newobj System.Void System.Action`1<System.Single>::.ctor(System.Object,System.IntPtr)
+   IL_0113: stfld System.Action`1<System.Single> Monocle.SineWave::OnUpdate
+   IL_0118: ldarg.0
+   IL_0119: ldfld System.Boolean Celeste.Cassette::IsGhost
+   IL_011e: brfalse.s IL_013a
+   IL_0120: ldarg.0
+   IL_0121: ldfld Monocle.Sprite Celeste.Cassette::sprite
+   IL_0126: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::get_White()
+   IL_012b: ldc.r4 0.8
+   IL_0130: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::op_Multiply(Microsoft.Xna.Framework.Color,System.Single)
+   IL_0135: stfld Microsoft.Xna.Framework.Color Monocle.GraphicsComponent::Color
+   IL_013a: ret

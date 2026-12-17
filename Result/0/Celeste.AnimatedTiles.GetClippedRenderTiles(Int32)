@@ -1,0 +1,139 @@
+On{9KcJ4Pc/K0U}: [auspicioushelper::]Celeste.Mod.auspicioushelper.Wrappers.IBoundsHaver.Hook(orig_GetClippedRenderTiles,AnimatedTiles,Int32)
+[V_0] Microsoft.Xna.Framework.Vector2
+[V_1] System.Int32
+[V_2] System.Int32
+[V_3] System.Int32
+[V_4] System.Int32
+[V_5] Monocle.Camera
+   IL_0000: ldarg.0
+   IL_0001: call Monocle.Entity Monocle.Component::get_Entity()
+   IL_0006: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_000b: ldarg.0
+   IL_000c: ldfld Microsoft.Xna.Framework.Vector2 Celeste.AnimatedTiles::Position
+   IL_0011: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0016: stloc.0
+   IL_0017: ldarg.0
+   IL_0018: ldfld Monocle.Camera Celeste.AnimatedTiles::ClipCamera
+   IL_001d: brtrue.s IL_0047
+   IL_001f: ldarg.1
+   IL_0020: neg
+   IL_0021: stloc.1
+   IL_0022: ldarg.1
+   IL_0023: neg
+   IL_0024: stloc.2
+   IL_0025: ldarg.0
+   IL_0026: ldfld Monocle.VirtualMap`1<System.Collections.Generic.List`1<Celeste.AnimatedTiles/Tile>> Celeste.AnimatedTiles::tiles
+   IL_002b: ldfld System.Int32 Monocle.VirtualMap`1<System.Collections.Generic.List`1<Celeste.AnimatedTiles/Tile>>::Columns
+   IL_0030: ldarg.1
+   IL_0031: add
+   IL_0032: stloc.3
+   IL_0033: ldarg.0
+   IL_0034: ldfld Monocle.VirtualMap`1<System.Collections.Generic.List`1<Celeste.AnimatedTiles/Tile>> Celeste.AnimatedTiles::tiles
+   IL_0039: ldfld System.Int32 Monocle.VirtualMap`1<System.Collections.Generic.List`1<Celeste.AnimatedTiles/Tile>>::Rows
+   IL_003e: ldarg.1
+   IL_003f: add
+   IL_0040: stloc.s V_4
+   IL_0042: br IL_010a
+   IL_0047: ldarg.0
+   IL_0048: ldfld Monocle.Camera Celeste.AnimatedTiles::ClipCamera
+   IL_004d: stloc.s V_5
+   IL_004f: ldc.r8 0
+   IL_0058: ldloc.s V_5
+   IL_005a: callvirt System.Single Monocle.Camera::get_Left()
+   IL_005f: ldloc.0
+   IL_0060: ldfld System.Single Microsoft.Xna.Framework.Vector2::X
+   IL_0065: sub
+   IL_0066: ldc.r4 8
+   IL_006b: div
+   IL_006c: conv.r8
+   IL_006d: call System.Double System.Math::Floor(System.Double)
+   IL_0072: ldarg.1
+   IL_0073: conv.r8
+   IL_0074: sub
+   IL_0075: call System.Double System.Math::Max(System.Double,System.Double)
+   IL_007a: conv.i4
+   IL_007b: stloc.1
+   IL_007c: ldc.r8 0
+   IL_0085: ldloc.s V_5
+   IL_0087: callvirt System.Single Monocle.Camera::get_Top()
+   IL_008c: ldloc.0
+   IL_008d: ldfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_0092: sub
+   IL_0093: ldc.r4 8
+   IL_0098: div
+   IL_0099: conv.r8
+   IL_009a: call System.Double System.Math::Floor(System.Double)
+   IL_009f: ldarg.1
+   IL_00a0: conv.r8
+   IL_00a1: sub
+   IL_00a2: call System.Double System.Math::Max(System.Double,System.Double)
+   IL_00a7: conv.i4
+   IL_00a8: stloc.2
+   IL_00a9: ldarg.0
+   IL_00aa: ldfld Monocle.VirtualMap`1<System.Collections.Generic.List`1<Celeste.AnimatedTiles/Tile>> Celeste.AnimatedTiles::tiles
+   IL_00af: ldfld System.Int32 Monocle.VirtualMap`1<System.Collections.Generic.List`1<Celeste.AnimatedTiles/Tile>>::Columns
+   IL_00b4: conv.r8
+   IL_00b5: ldloc.s V_5
+   IL_00b7: callvirt System.Single Monocle.Camera::get_Right()
+   IL_00bc: ldloc.0
+   IL_00bd: ldfld System.Single Microsoft.Xna.Framework.Vector2::X
+   IL_00c2: sub
+   IL_00c3: ldc.r4 8
+   IL_00c8: div
+   IL_00c9: conv.r8
+   IL_00ca: call System.Double System.Math::Ceiling(System.Double)
+   IL_00cf: ldarg.1
+   IL_00d0: conv.r8
+   IL_00d1: add
+   IL_00d2: call System.Double System.Math::Min(System.Double,System.Double)
+   IL_00d7: conv.i4
+   IL_00d8: stloc.3
+   IL_00d9: ldarg.0
+   IL_00da: ldfld Monocle.VirtualMap`1<System.Collections.Generic.List`1<Celeste.AnimatedTiles/Tile>> Celeste.AnimatedTiles::tiles
+   IL_00df: ldfld System.Int32 Monocle.VirtualMap`1<System.Collections.Generic.List`1<Celeste.AnimatedTiles/Tile>>::Rows
+   IL_00e4: conv.r8
+   IL_00e5: ldloc.s V_5
+   IL_00e7: callvirt System.Single Monocle.Camera::get_Bottom()
+   IL_00ec: ldloc.0
+   IL_00ed: ldfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_00f2: sub
+   IL_00f3: ldc.r4 8
+   IL_00f8: div
+   IL_00f9: conv.r8
+   IL_00fa: call System.Double System.Math::Ceiling(System.Double)
+   IL_00ff: ldarg.1
+   IL_0100: conv.r8
+   IL_0101: add
+   IL_0102: call System.Double System.Math::Min(System.Double,System.Double)
+   IL_0107: conv.i4
+   IL_0108: stloc.s V_4
+   IL_010a: ldloc.1
+   IL_010b: ldc.i4.0
+   IL_010c: call System.Int32 System.Math::Max(System.Int32,System.Int32)
+   IL_0111: stloc.1
+   IL_0112: ldloc.2
+   IL_0113: ldc.i4.0
+   IL_0114: call System.Int32 System.Math::Max(System.Int32,System.Int32)
+   IL_0119: stloc.2
+   IL_011a: ldloc.3
+   IL_011b: ldarg.0
+   IL_011c: ldfld Monocle.VirtualMap`1<System.Collections.Generic.List`1<Celeste.AnimatedTiles/Tile>> Celeste.AnimatedTiles::tiles
+   IL_0121: ldfld System.Int32 Monocle.VirtualMap`1<System.Collections.Generic.List`1<Celeste.AnimatedTiles/Tile>>::Columns
+   IL_0126: call System.Int32 System.Math::Min(System.Int32,System.Int32)
+   IL_012b: stloc.3
+   IL_012c: ldloc.s V_4
+   IL_012e: ldarg.0
+   IL_012f: ldfld Monocle.VirtualMap`1<System.Collections.Generic.List`1<Celeste.AnimatedTiles/Tile>> Celeste.AnimatedTiles::tiles
+   IL_0134: ldfld System.Int32 Monocle.VirtualMap`1<System.Collections.Generic.List`1<Celeste.AnimatedTiles/Tile>>::Rows
+   IL_0139: call System.Int32 System.Math::Min(System.Int32,System.Int32)
+   IL_013e: stloc.s V_4
+   IL_0140: ldloc.1
+   IL_0141: ldloc.2
+   IL_0142: ldloc.3
+   IL_0143: ldloc.1
+   IL_0144: sub
+   IL_0145: ldloc.s V_4
+   IL_0147: ldloc.2
+   IL_0148: sub
+   IL_0149: newobj System.Void Microsoft.Xna.Framework.Rectangle::.ctor(System.Int32,System.Int32,System.Int32,System.Int32)
+   IL_014e: ret

@@ -1,0 +1,365 @@
+On{S2gtF03B7iQ}: [auspicioushelper::]Celeste.Mod.auspicioushelper.LightningW.Hook(orig_RebuildEdges,LightningRenderer)
+[V_0] Microsoft.Xna.Framework.Point[]
+[V_1] Microsoft.Xna.Framework.Vector2
+[V_2] Microsoft.Xna.Framework.Vector2
+[V_3] Microsoft.Xna.Framework.Rectangle
+[V_4] System.Collections.Generic.List`1/Enumerator<Celeste.Lightning>
+[V_5] Celeste.Lightning
+[V_6] System.Int32
+[V_7] System.Int32
+[V_8] Microsoft.Xna.Framework.Point[]
+[V_9] System.Int32
+[V_10] Microsoft.Xna.Framework.Point
+[V_11] Microsoft.Xna.Framework.Point
+[V_12] Microsoft.Xna.Framework.Point
+[V_13] Microsoft.Xna.Framework.Point
+[V_14] Microsoft.Xna.Framework.Vector2
+[V_15] System.Int32
+   IL_0000: ldarg.0
+   IL_0001: ldc.i4.0
+   IL_0002: stfld System.Boolean Celeste.LightningRenderer::dirty
+   IL_0007: ldarg.0
+   IL_0008: ldfld System.Collections.Generic.List`1<Celeste.LightningRenderer/Edge> Celeste.LightningRenderer::edges
+   IL_000d: callvirt System.Void System.Collections.Generic.List`1<Celeste.LightningRenderer/Edge>::Clear()
+   IL_0012: ldarg.0
+   IL_0013: ldfld System.Collections.Generic.List`1<Celeste.Lightning> Celeste.LightningRenderer::list
+   IL_0018: callvirt System.Int32 System.Collections.Generic.List`1<Celeste.Lightning>::get_Count()
+   IL_001d: ldc.i4.0
+   IL_001e: ble IL_03d5
+   IL_0023: ldarg.0
+   IL_0024: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_0029: isinst Celeste.Level
+   IL_002e: dup
+   IL_002f: callvirt Microsoft.Xna.Framework.Rectangle Celeste.Level::get_TileBounds()
+   IL_0034: stloc.3
+   IL_0035: ldloca.s V_3
+   IL_0037: call System.Int32 Microsoft.Xna.Framework.Rectangle::get_Left()
+   IL_003c: pop
+   IL_003d: dup
+   IL_003e: callvirt Microsoft.Xna.Framework.Rectangle Celeste.Level::get_TileBounds()
+   IL_0043: stloc.3
+   IL_0044: ldloca.s V_3
+   IL_0046: call System.Int32 Microsoft.Xna.Framework.Rectangle::get_Top()
+   IL_004b: pop
+   IL_004c: dup
+   IL_004d: callvirt Microsoft.Xna.Framework.Rectangle Celeste.Level::get_TileBounds()
+   IL_0052: stloc.3
+   IL_0053: ldloca.s V_3
+   IL_0055: call System.Int32 Microsoft.Xna.Framework.Rectangle::get_Right()
+   IL_005a: pop
+   IL_005b: callvirt Microsoft.Xna.Framework.Rectangle Celeste.Level::get_TileBounds()
+   IL_0060: stloc.3
+   IL_0061: ldloca.s V_3
+   IL_0063: call System.Int32 Microsoft.Xna.Framework.Rectangle::get_Bottom()
+   IL_0068: pop
+   IL_0069: ldc.i4.4
+   IL_006a: newarr Microsoft.Xna.Framework.Point
+   IL_006f: dup
+   IL_0070: ldc.i4.0
+   IL_0071: ldc.i4.0
+   IL_0072: ldc.i4.m1
+   IL_0073: newobj System.Void Microsoft.Xna.Framework.Point::.ctor(System.Int32,System.Int32)
+   IL_0078: stelem.any Microsoft.Xna.Framework.Point
+   IL_007d: dup
+   IL_007e: ldc.i4.1
+   IL_007f: ldc.i4.0
+   IL_0080: ldc.i4.1
+   IL_0081: newobj System.Void Microsoft.Xna.Framework.Point::.ctor(System.Int32,System.Int32)
+   IL_0086: stelem.any Microsoft.Xna.Framework.Point
+   IL_008b: dup
+   IL_008c: ldc.i4.2
+   IL_008d: ldc.i4.m1
+   IL_008e: ldc.i4.0
+   IL_008f: newobj System.Void Microsoft.Xna.Framework.Point::.ctor(System.Int32,System.Int32)
+   IL_0094: stelem.any Microsoft.Xna.Framework.Point
+   IL_0099: dup
+   IL_009a: ldc.i4.3
+   IL_009b: ldc.i4.1
+   IL_009c: ldc.i4.0
+   IL_009d: newobj System.Void Microsoft.Xna.Framework.Point::.ctor(System.Int32,System.Int32)
+   IL_00a2: stelem.any Microsoft.Xna.Framework.Point
+   IL_00a7: stloc.0
+   IL_00a8: ldarg.0
+   IL_00a9: ldfld System.Collections.Generic.List`1<Celeste.Lightning> Celeste.LightningRenderer::list
+   IL_00ae: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.Lightning>::GetEnumerator()
+   IL_00b3: stloc.s V_4
+   IL_00b5: br IL_03a1
+   IL_00ba: ldloca.s V_4
+   IL_00bc: call T System.Collections.Generic.List`1/Enumerator<Celeste.Lightning>::get_Current()
+   IL_00c1: stloc.s V_5
+   IL_00c3: ldloc.s V_5
+   IL_00c5: callvirt System.Single Monocle.Entity::get_X()
+   IL_00ca: conv.i4
+   IL_00cb: ldc.i4.8
+   IL_00cc: div
+   IL_00cd: stloc.s V_6
+   IL_00cf: br IL_038c
+   IL_00d4: ldloc.s V_5
+   IL_00d6: callvirt System.Single Monocle.Entity::get_Y()
+   IL_00db: conv.i4
+   IL_00dc: ldc.i4.8
+   IL_00dd: div
+   IL_00de: stloc.s V_7
+   IL_00e0: br IL_0371
+   IL_00e5: ldloc.0
+   IL_00e6: stloc.s V_8
+   IL_00e8: ldc.i4.0
+   IL_00e9: stloc.s V_9
+   IL_00eb: br IL_0360
+   IL_00f0: ldloc.s V_8
+   IL_00f2: ldloc.s V_9
+   IL_00f4: ldelem.any Microsoft.Xna.Framework.Point
+   IL_00f9: stloc.s V_10
+   IL_00fb: ldloca.s V_11
+   IL_00fd: ldloc.s V_10
+   IL_00ff: ldfld System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_0104: neg
+   IL_0105: ldloc.s V_10
+   IL_0107: ldfld System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_010c: call System.Void Microsoft.Xna.Framework.Point::.ctor(System.Int32,System.Int32)
+   IL_0111: ldarg.0
+   IL_0112: ldloc.s V_6
+   IL_0114: ldloc.s V_10
+   IL_0116: ldfld System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_011b: add
+   IL_011c: ldloc.s V_7
+   IL_011e: ldloc.s V_10
+   IL_0120: ldfld System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_0125: add
+   IL_0126: callvirt System.Boolean Celeste.LightningRenderer::Inside(System.Int32,System.Int32)
+   IL_012b: brtrue IL_035a
+   IL_0130: ldarg.0
+   IL_0131: ldloc.s V_6
+   IL_0133: ldloc.s V_11
+   IL_0135: ldfld System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_013a: sub
+   IL_013b: ldloc.s V_7
+   IL_013d: ldloc.s V_11
+   IL_013f: ldfld System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_0144: sub
+   IL_0145: callvirt System.Boolean Celeste.LightningRenderer::Inside(System.Int32,System.Int32)
+   IL_014a: brfalse.s IL_017b
+   IL_014c: ldarg.0
+   IL_014d: ldloc.s V_6
+   IL_014f: ldloc.s V_10
+   IL_0151: ldfld System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_0156: add
+   IL_0157: ldloc.s V_11
+   IL_0159: ldfld System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_015e: sub
+   IL_015f: ldloc.s V_7
+   IL_0161: ldloc.s V_10
+   IL_0163: ldfld System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_0168: add
+   IL_0169: ldloc.s V_11
+   IL_016b: ldfld System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_0170: sub
+   IL_0171: callvirt System.Boolean Celeste.LightningRenderer::Inside(System.Int32,System.Int32)
+   IL_0176: brfalse IL_035a
+   IL_017b: ldloca.s V_12
+   IL_017d: ldloc.s V_6
+   IL_017f: ldloc.s V_7
+   IL_0181: call System.Void Microsoft.Xna.Framework.Point::.ctor(System.Int32,System.Int32)
+   IL_0186: ldloca.s V_13
+   IL_0188: ldloc.s V_6
+   IL_018a: ldloc.s V_11
+   IL_018c: ldfld System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_0191: add
+   IL_0192: ldloc.s V_7
+   IL_0194: ldloc.s V_11
+   IL_0196: ldfld System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_019b: add
+   IL_019c: call System.Void Microsoft.Xna.Framework.Point::.ctor(System.Int32,System.Int32)
+   IL_01a1: ldc.r4 4
+   IL_01a6: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single)
+   IL_01ab: ldloc.s V_10
+   IL_01ad: ldfld System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_01b2: ldloc.s V_11
+   IL_01b4: ldfld System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_01b9: sub
+   IL_01ba: conv.r4
+   IL_01bb: ldloc.s V_10
+   IL_01bd: ldfld System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_01c2: ldloc.s V_11
+   IL_01c4: ldfld System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_01c9: sub
+   IL_01ca: conv.r4
+   IL_01cb: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_01d0: ldc.r4 4
+   IL_01d5: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Multiply(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_01da: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_01df: stloc.s V_14
+   IL_01e1: ldc.i4.1
+   IL_01e2: stloc.s V_15
+   IL_01e4: br IL_029c
+   IL_01e9: ldloca.s V_13
+   IL_01eb: ldflda System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_01f0: dup
+   IL_01f1: ldind.i4
+   IL_01f2: ldloc.s V_11
+   IL_01f4: ldfld System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_01f9: add
+   IL_01fa: stind.i4
+   IL_01fb: ldloca.s V_13
+   IL_01fd: ldflda System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_0202: dup
+   IL_0203: ldind.i4
+   IL_0204: ldloc.s V_11
+   IL_0206: ldfld System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_020b: add
+   IL_020c: stind.i4
+   IL_020d: ldloc.s V_15
+   IL_020f: ldc.i4.1
+   IL_0210: add
+   IL_0211: stloc.s V_15
+   IL_0213: ldloc.s V_15
+   IL_0215: ldc.i4.8
+   IL_0216: ble IL_029c
+   IL_021b: ldloc.s V_12
+   IL_021d: ldfld System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_0222: conv.r4
+   IL_0223: ldloc.s V_12
+   IL_0225: ldfld System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_022a: conv.r4
+   IL_022b: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_0230: ldc.r4 8
+   IL_0235: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Multiply(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_023a: ldloc.s V_14
+   IL_023c: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0241: ldloc.s V_5
+   IL_0243: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_0248: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Subtraction(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_024d: stloc.1
+   IL_024e: ldloc.s V_13
+   IL_0250: ldfld System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_0255: conv.r4
+   IL_0256: ldloc.s V_13
+   IL_0258: ldfld System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_025d: conv.r4
+   IL_025e: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_0263: ldc.r4 8
+   IL_0268: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Multiply(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_026d: ldloc.s V_14
+   IL_026f: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0274: ldloc.s V_5
+   IL_0276: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_027b: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Subtraction(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0280: stloc.2
+   IL_0281: ldarg.0
+   IL_0282: ldfld System.Collections.Generic.List`1<Celeste.LightningRenderer/Edge> Celeste.LightningRenderer::edges
+   IL_0287: ldloc.s V_5
+   IL_0289: ldloc.1
+   IL_028a: ldloc.2
+   IL_028b: newobj System.Void Celeste.LightningRenderer/Edge::.ctor(Celeste.Lightning,Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0290: callvirt System.Void System.Collections.Generic.List`1<Celeste.LightningRenderer/Edge>::Add(T)
+   IL_0295: ldc.i4.0
+   IL_0296: stloc.s V_15
+   IL_0298: ldloc.s V_13
+   IL_029a: stloc.s V_12
+   IL_029c: ldarg.0
+   IL_029d: ldloc.s V_13
+   IL_029f: ldfld System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_02a4: ldloc.s V_13
+   IL_02a6: ldfld System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_02ab: callvirt System.Boolean Celeste.LightningRenderer::Inside(System.Int32,System.Int32)
+   IL_02b0: brfalse.s IL_02db
+   IL_02b2: ldarg.0
+   IL_02b3: ldloc.s V_13
+   IL_02b5: ldfld System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_02ba: ldloc.s V_10
+   IL_02bc: ldfld System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_02c1: add
+   IL_02c2: ldloc.s V_13
+   IL_02c4: ldfld System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_02c9: ldloc.s V_10
+   IL_02cb: ldfld System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_02d0: add
+   IL_02d1: callvirt System.Boolean Celeste.LightningRenderer::Inside(System.Int32,System.Int32)
+   IL_02d6: brfalse IL_01e9
+   IL_02db: ldloc.s V_15
+   IL_02dd: ldc.i4.0
+   IL_02de: ble.s IL_035a
+   IL_02e0: ldloc.s V_12
+   IL_02e2: ldfld System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_02e7: conv.r4
+   IL_02e8: ldloc.s V_12
+   IL_02ea: ldfld System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_02ef: conv.r4
+   IL_02f0: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_02f5: ldc.r4 8
+   IL_02fa: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Multiply(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_02ff: ldloc.s V_14
+   IL_0301: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0306: ldloc.s V_5
+   IL_0308: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_030d: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Subtraction(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0312: stloc.1
+   IL_0313: ldloc.s V_13
+   IL_0315: ldfld System.Int32 Microsoft.Xna.Framework.Point::X
+   IL_031a: conv.r4
+   IL_031b: ldloc.s V_13
+   IL_031d: ldfld System.Int32 Microsoft.Xna.Framework.Point::Y
+   IL_0322: conv.r4
+   IL_0323: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_0328: ldc.r4 8
+   IL_032d: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Multiply(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_0332: ldloc.s V_14
+   IL_0334: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0339: ldloc.s V_5
+   IL_033b: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_0340: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Subtraction(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0345: stloc.2
+   IL_0346: ldarg.0
+   IL_0347: ldfld System.Collections.Generic.List`1<Celeste.LightningRenderer/Edge> Celeste.LightningRenderer::edges
+   IL_034c: ldloc.s V_5
+   IL_034e: ldloc.1
+   IL_034f: ldloc.2
+   IL_0350: newobj System.Void Celeste.LightningRenderer/Edge::.ctor(Celeste.Lightning,Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0355: callvirt System.Void System.Collections.Generic.List`1<Celeste.LightningRenderer/Edge>::Add(T)
+   IL_035a: ldloc.s V_9
+   IL_035c: ldc.i4.1
+   IL_035d: add
+   IL_035e: stloc.s V_9
+   IL_0360: ldloc.s V_9
+   IL_0362: ldloc.s V_8
+   IL_0364: ldlen
+   IL_0365: conv.i4
+   IL_0366: blt IL_00f0
+   IL_036b: ldloc.s V_7
+   IL_036d: ldc.i4.1
+   IL_036e: add
+   IL_036f: stloc.s V_7
+   IL_0371: ldloc.s V_7
+   IL_0373: conv.r4
+   IL_0374: ldloc.s V_5
+   IL_0376: callvirt System.Single Monocle.Entity::get_Bottom()
+   IL_037b: ldc.r4 8
+   IL_0380: div
+   IL_0381: blt IL_00e5
+   IL_0386: ldloc.s V_6
+   IL_0388: ldc.i4.1
+   IL_0389: add
+   IL_038a: stloc.s V_6
+   IL_038c: ldloc.s V_6
+   IL_038e: conv.r4
+   IL_038f: ldloc.s V_5
+   IL_0391: callvirt System.Single Monocle.Entity::get_Right()
+   IL_0396: ldc.r4 8
+   IL_039b: div
+   IL_039c: blt IL_00d4
+   IL_03a1: ldloca.s V_4
+   IL_03a3: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.Lightning>::MoveNext()
+   IL_03a8: brtrue IL_00ba
+   IL_03ad: leave.s IL_03bd
+   IL_03af: ldloca.s V_4
+   IL_03b1: constrained. System.Collections.Generic.List`1/Enumerator<Celeste.Lightning>
+   IL_03b7: callvirt System.Void System.IDisposable::Dispose()
+   IL_03bc: endfinally
+   IL_03bd: ldarg.0
+   IL_03be: ldfld Microsoft.Xna.Framework.Graphics.VertexPositionColor[] Celeste.LightningRenderer::edgeVerts
+   IL_03c3: brtrue.s IL_03d5
+   IL_03c5: ldarg.0
+   IL_03c6: ldc.i4 1024
+   IL_03cb: newarr Microsoft.Xna.Framework.Graphics.VertexPositionColor
+   IL_03d0: stfld Microsoft.Xna.Framework.Graphics.VertexPositionColor[] Celeste.LightningRenderer::edgeVerts
+   IL_03d5: ret

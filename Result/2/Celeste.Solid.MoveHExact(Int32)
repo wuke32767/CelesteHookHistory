@@ -6,6 +6,7 @@ On{fe/ECbhJaJI}: {UNKNOWN_DETOUR: Priority: 0}[XaphanHelper::]Celeste.Mod.Xaphan
 On{BqLFbhPwxB4}: {UNKNOWN_DETOUR: Priority: 0}[PuzzleHelper::]Celeste.Mod.PuzzleHelper.PuzzleHelper.modSolidMoveHExact(orig_MoveHExact,Solid,Int32)
 On{uYTJZMdRLM8}: {UNKNOWN_DETOUR: Priority: 0}[BrokemiaHelper::]BrokemiaHelper.BrokemiaHelperModule.Solid_MoveHExact(orig_MoveHExact,Solid,Int32)
 On{qUnjpxXdORk}: {UNKNOWN_DETOUR: Priority: 0}[ChronoHelper::]Celeste.Mod.ChronoHelper.ChronoHelper.SolidAttachedMoveH(orig_MoveHExact,Solid,Int32)
+On{fFpo9zTQZMw}: [auspicioushelper::]Celeste.Mod.auspicioushelper.StaticmoverLock.SolidMove(orig_MoveHExact,Solid,Int32)
 On{Qu0ak0swj0E}: [WrenbowHelper::]Celeste.Mod.WrenbowHelper.DreamBlockLiftSpeedFix.Solid_MoveHExact(orig_MoveHExact,Solid,Int32)
 IL: {UNKNOWN_DETOUR: Priority: -1}[CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.FrictionlessPanel.Solid_MoveHExact(ILContext)
 IL: {UNKNOWN_DETOUR: Priority: -1}[CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
@@ -13,6 +14,7 @@ IL: {UNKNOWN_DETOUR: Priority: -1}[TeraHelper::]Celeste.Mod.TeraHelper.Entities.
 IL: {UNKNOWN_DETOUR: Priority: -1}[LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.BufferableClimbtrigger.DontMovePlayer(ILContext)
 IL: {UNKNOWN_DETOUR: Priority: -1}[LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.SolidBlockboostProtection.ComponentOnMove(ILContext)
 IL: {UNKNOWN_DETOUR: Priority: -1}[LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
+IL: [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
 IL: [EeveeHelper::]Celeste.Mod.EeveeHelper.MiscHooks.Solid_MoveHExact(ILContext)
 [V_0] System.Single
 [V_1] System.Single
@@ -39,6 +41,13 @@ IL: [EeveeHelper::]Celeste.Mod.EeveeHelper.MiscHooks.Solid_MoveHExact(ILContext)
    IL_0021: callvirt T Monocle.Tracker::GetEntity<Celeste.Player>()
    IL_0026: stloc.2
    IL_0027: ldloc.2
+ + IL_10002: brfalse IL_0099 @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10003: ldarg.0 @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10004: ldfld System.Boolean Monocle.Entity::Collidable @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10005: ldsfld System.Int32 Celeste.Mod.auspicioushelper.MovementLock::instances @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10006: ldc.i4 0 @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10007: ceq @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10008: or @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
    IL_0028: brfalse.s IL_0099
    IL_002a: ldsfld Monocle.VirtualIntegerAxis Celeste.Input::MoveX
    IL_002f: ldfld System.Int32 Monocle.VirtualIntegerAxis::Value
@@ -104,14 +113,14 @@ IL: [EeveeHelper::]Celeste.Mod.EeveeHelper.MiscHooks.Solid_MoveHExact(ILContext)
    IL_00ec: stloc.s V_4
    IL_00ee: ldloc.s V_4
    IL_00f0: ldfld System.Boolean Celeste.Actor::AllowPushing
- + IL_10002: ldarg.0 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
- + IL_10003: ldarg.1 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
- + IL_10004: ldloc V_4 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
- + IL_10005: ldc.i4 0 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
- + IL_10006: ldc.i4 0 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
- + IL_10007: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
+ + IL_10009: ldarg.0 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
+ + IL_1000a: ldarg.1 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
+ + IL_1000b: ldloc V_4 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
+ + IL_1000c: ldc.i4 0 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
+ + IL_1000d: ldc.i4 0 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
+ + IL_1000e: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
        => Invoke: [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController+<>c__DisplayClass11_0.<HookMoveHVExact>b__4(Boolean,Solid,Int32,Actor)
- + IL_10008: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal4<System.Boolean,System.Boolean,Celeste.Solid,System.Int32,Celeste.Actor>(T0,T1,T2,T3,MonoMod.Cil.FastDelegateInvokers/TypeVal4`5<TResult,T0,T1,T2,T3>) @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
+ + IL_1000f: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal4<System.Boolean,System.Boolean,Celeste.Solid,System.Int32,Celeste.Actor>(T0,T1,T2,T3,MonoMod.Cil.FastDelegateInvokers/TypeVal4`5<TResult,T0,T1,T2,T3>) @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
    IL_00f5: brfalse IL_01d0
    IL_00fa: ldloc.s V_4
    IL_00fc: ldfld System.Boolean Monocle.Entity::Collidable
@@ -121,14 +130,14 @@ IL: [EeveeHelper::]Celeste.Mod.EeveeHelper.MiscHooks.Solid_MoveHExact(ILContext)
    IL_0106: stfld System.Boolean Monocle.Entity::Collidable
    IL_010b: ldloc.s V_4
    IL_010d: ldfld System.Boolean Celeste.Actor::TreatNaive
- + IL_10009: ldarg.0 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
- + IL_1000a: ldarg.1 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
- + IL_1000b: ldloc V_4 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
- + IL_1000c: ldc.i4 0 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
- + IL_1000d: ldc.i4 0 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
- + IL_1000e: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
+ + IL_10010: ldarg.0 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
+ + IL_10011: ldarg.1 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
+ + IL_10012: ldloc V_4 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
+ + IL_10013: ldc.i4 0 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
+ + IL_10014: ldc.i4 0 @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
+ + IL_10015: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
        => Invoke: [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController+<>c__DisplayClass11_0.<HookMoveHVExact>b__7(Boolean,Solid,Int32,Actor)
- + IL_1000f: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal4<System.Boolean,System.Boolean,Celeste.Solid,System.Int32,Celeste.Actor>(T0,T1,T2,T3,MonoMod.Cil.FastDelegateInvokers/TypeVal4`5<TResult,T0,T1,T2,T3>) @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
+ + IL_10016: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal4<System.Boolean,System.Boolean,Celeste.Solid,System.Int32,Celeste.Actor>(T0,T1,T2,T3,MonoMod.Cil.FastDelegateInvokers/TypeVal4`5<TResult,T0,T1,T2,T3>) @ [LuckyHelper::]LuckyHelper.Entities.Misc.ActorPushedBehaviorController.SolidOnMoveHExact(ILContext)
    IL_0112: brtrue.s IL_0175
    IL_0114: ldarg.0
    IL_0115: ldloc.s V_4
@@ -166,22 +175,22 @@ IL: [EeveeHelper::]Celeste.Mod.EeveeHelper.MiscHooks.Solid_MoveHExact(ILContext)
    IL_0158: ldarg.0
    IL_0159: callvirt System.Boolean Celeste.Actor::MoveHExact(System.Int32,Celeste.Collision,Celeste.Solid)
    IL_015e: pop
- + IL_10010: ldsfld System.Boolean Celeste.Mod.EeveeHelper.Components.EntityContainerMover::LiftSpeedFix @ [EeveeHelper::]Celeste.Mod.EeveeHelper.MiscHooks.Solid_MoveHExact(ILContext)
- + IL_10011: brtrue IL_016c @ [EeveeHelper::]Celeste.Mod.EeveeHelper.MiscHooks.Solid_MoveHExact(ILContext)
+ + IL_10017: ldsfld System.Boolean Celeste.Mod.EeveeHelper.Components.EntityContainerMover::LiftSpeedFix @ [EeveeHelper::]Celeste.Mod.EeveeHelper.MiscHooks.Solid_MoveHExact(ILContext)
+ + IL_10018: brtrue IL_016c @ [EeveeHelper::]Celeste.Mod.EeveeHelper.MiscHooks.Solid_MoveHExact(ILContext)
    IL_015f: ldloc.s V_4
    IL_0161: ldarg.0
    IL_0162: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Platform::LiftSpeed
- + IL_10012: ldarg.0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
- + IL_10013: ldloc V_4 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
- + IL_10014: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
- + IL_10015: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
- + IL_10016: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
+ + IL_10019: ldarg.0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
+ + IL_1001a: ldloc V_4 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
+ + IL_1001b: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
+ + IL_1001c: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
+ + IL_1001d: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
        => Invoke: [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock+<>c.<Solid_MoveHExact>b__93_0(Vector2,Solid,Actor)
- + IL_10017: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal3<Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2,Celeste.Solid,Celeste.Actor>(T0,T1,T2,MonoMod.Cil.FastDelegateInvokers/TypeVal3`4<TResult,T0,T1,T2>) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
+ + IL_1001e: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal3<Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2,Celeste.Solid,Celeste.Actor>(T0,T1,T2,MonoMod.Cil.FastDelegateInvokers/TypeVal3`4<TResult,T0,T1,T2>) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
    IL_0167: callvirt System.Void Celeste.Actor::set_LiftSpeed(Microsoft.Xna.Framework.Vector2)
- + IL_10018: ldarg.0 @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraBlock.OnSolidMoveH(ILContext)
- + IL_10019: ldloc.s V_4 @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraBlock.OnSolidMoveH(ILContext)
- + IL_1001a: call System.Void Celeste.Mod.TeraHelper.Entities.TeraBlock::OnTeraSolidMove(Celeste.Solid,Celeste.Actor) @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraBlock.OnSolidMoveH(ILContext)
+ + IL_1001f: ldarg.0 @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraBlock.OnSolidMoveH(ILContext)
+ + IL_10020: ldloc.s V_4 @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraBlock.OnSolidMoveH(ILContext)
+ + IL_10021: call System.Void Celeste.Mod.TeraHelper.Entities.TeraBlock::OnTeraSolidMove(Celeste.Solid,Celeste.Actor) @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraBlock.OnSolidMoveH(ILContext)
    IL_016c: ldarg.0
    IL_016d: ldc.i4.1
    IL_016e: stfld System.Boolean Monocle.Entity::Collidable
@@ -189,14 +198,14 @@ IL: [EeveeHelper::]Celeste.Mod.EeveeHelper.MiscHooks.Solid_MoveHExact(ILContext)
    IL_0175: ldsfld System.Collections.Generic.HashSet`1<Celeste.Actor> Celeste.Solid::riders
    IL_017a: ldloc.s V_4
    IL_017c: callvirt System.Boolean System.Collections.Generic.HashSet`1<Celeste.Actor>::Contains(T)
- + IL_1001b: ldarg.0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.FrictionlessPanel.Solid_MoveHExact(ILContext)
- + IL_1001c: ldloc V_4 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.FrictionlessPanel.Solid_MoveHExact(ILContext)
- + IL_1001d: ldarg.1 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.FrictionlessPanel.Solid_MoveHExact(ILContext)
- + IL_1001e: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.FrictionlessPanel.Solid_MoveHExact(ILContext)
- + IL_1001f: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.FrictionlessPanel.Solid_MoveHExact(ILContext)
- + IL_10020: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.FrictionlessPanel.Solid_MoveHExact(ILContext)
+ + IL_10022: ldarg.0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.FrictionlessPanel.Solid_MoveHExact(ILContext)
+ + IL_10023: ldloc V_4 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.FrictionlessPanel.Solid_MoveHExact(ILContext)
+ + IL_10024: ldarg.1 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.FrictionlessPanel.Solid_MoveHExact(ILContext)
+ + IL_10025: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.FrictionlessPanel.Solid_MoveHExact(ILContext)
+ + IL_10026: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.FrictionlessPanel.Solid_MoveHExact(ILContext)
+ + IL_10027: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.FrictionlessPanel.Solid_MoveHExact(ILContext)
        => Invoke: [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.FrictionlessPanel+<>c.<Solid_MoveHExact>b__3_1(Boolean,Solid,Actor,Int32)
- + IL_10021: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal4<System.Boolean,System.Boolean,Celeste.Solid,Celeste.Actor,System.Int32>(T0,T1,T2,T3,MonoMod.Cil.FastDelegateInvokers/TypeVal4`5<TResult,T0,T1,T2,T3>) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.FrictionlessPanel.Solid_MoveHExact(ILContext)
+ + IL_10028: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal4<System.Boolean,System.Boolean,Celeste.Solid,Celeste.Actor,System.Int32>(T0,T1,T2,T3,MonoMod.Cil.FastDelegateInvokers/TypeVal4`5<TResult,T0,T1,T2,T3>) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.FrictionlessPanel.Solid_MoveHExact(ILContext)
    IL_0181: brfalse.s IL_01c7
    IL_0183: ldarg.0
    IL_0184: ldc.i4.0
@@ -217,22 +226,22 @@ IL: [EeveeHelper::]Celeste.Mod.EeveeHelper.MiscHooks.Solid_MoveHExact(ILContext)
    IL_01ac: ldnull
    IL_01ad: callvirt System.Boolean Celeste.Actor::MoveHExact(System.Int32,Celeste.Collision,Celeste.Solid)
    IL_01b2: pop
- + IL_10022: ldsfld System.Boolean Celeste.Mod.EeveeHelper.Components.EntityContainerMover::LiftSpeedFix @ [EeveeHelper::]Celeste.Mod.EeveeHelper.MiscHooks.Solid_MoveHExact(ILContext)
- + IL_10023: brtrue IL_01c0 @ [EeveeHelper::]Celeste.Mod.EeveeHelper.MiscHooks.Solid_MoveHExact(ILContext)
+ + IL_10029: ldsfld System.Boolean Celeste.Mod.EeveeHelper.Components.EntityContainerMover::LiftSpeedFix @ [EeveeHelper::]Celeste.Mod.EeveeHelper.MiscHooks.Solid_MoveHExact(ILContext)
+ + IL_1002a: brtrue IL_01c0 @ [EeveeHelper::]Celeste.Mod.EeveeHelper.MiscHooks.Solid_MoveHExact(ILContext)
    IL_01b3: ldloc.s V_4
    IL_01b5: ldarg.0
    IL_01b6: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Platform::LiftSpeed
- + IL_10024: ldarg.0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
- + IL_10025: ldloc V_4 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
- + IL_10026: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
- + IL_10027: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
- + IL_10028: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
+ + IL_1002b: ldarg.0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
+ + IL_1002c: ldloc V_4 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
+ + IL_1002d: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
+ + IL_1002e: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
+ + IL_1002f: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
        => Invoke: [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock+<>c.<Solid_MoveHExact>b__93_0(Vector2,Solid,Actor)
- + IL_10029: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal3<Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2,Celeste.Solid,Celeste.Actor>(T0,T1,T2,MonoMod.Cil.FastDelegateInvokers/TypeVal3`4<TResult,T0,T1,T2>) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
+ + IL_10030: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal3<Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2,Celeste.Solid,Celeste.Actor>(T0,T1,T2,MonoMod.Cil.FastDelegateInvokers/TypeVal3`4<TResult,T0,T1,T2>) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.MoveSwapBlock.Solid_MoveHExact(ILContext)
    IL_01bb: callvirt System.Void Celeste.Actor::set_LiftSpeed(Microsoft.Xna.Framework.Vector2)
- + IL_1002a: ldarg.0 @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraBlock.OnSolidMoveH(ILContext)
- + IL_1002b: ldloc.s V_4 @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraBlock.OnSolidMoveH(ILContext)
- + IL_1002c: call System.Void Celeste.Mod.TeraHelper.Entities.TeraBlock::OnTeraSolidMove(Celeste.Solid,Celeste.Actor) @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraBlock.OnSolidMoveH(ILContext)
+ + IL_10031: ldarg.0 @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraBlock.OnSolidMoveH(ILContext)
+ + IL_10032: ldloc.s V_4 @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraBlock.OnSolidMoveH(ILContext)
+ + IL_10033: call System.Void Celeste.Mod.TeraHelper.Entities.TeraBlock::OnTeraSolidMove(Celeste.Solid,Celeste.Actor) @ [TeraHelper::]Celeste.Mod.TeraHelper.Entities.TeraBlock.OnSolidMoveH(ILContext)
    IL_01c0: ldarg.0
    IL_01c1: ldc.i4.1
    IL_01c2: stfld System.Boolean Monocle.Entity::Collidable
@@ -249,8 +258,8 @@ IL: [EeveeHelper::]Celeste.Mod.EeveeHelper.MiscHooks.Solid_MoveHExact(ILContext)
    IL_01eb: endfinally
    IL_01ec: ldsfld System.Collections.Generic.HashSet`1<Celeste.Actor> Celeste.Solid::riders
    IL_01f1: callvirt System.Void System.Collections.Generic.HashSet`1<Celeste.Actor>::Clear()
- + IL_1002d: ldc.i4 0 @ [LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.BufferableClimbtrigger.DontMovePlayer(ILContext)
- + IL_1002e: call System.Void Celeste.Mod.LeniencyHelper.Tweaks.BufferableClimbtrigger::SetUseOrig(System.Boolean) @ [LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.BufferableClimbtrigger.DontMovePlayer(ILContext)
- + IL_1002f: ldarg.0 @ [LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.SolidBlockboostProtection.ComponentOnMove(ILContext)
- + IL_10030: call System.Void Celeste.Mod.LeniencyHelper.Tweaks.SolidBlockboostProtection::MoveDelegate(Monocle.Entity) @ [LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.SolidBlockboostProtection.ComponentOnMove(ILContext)
+ + IL_10034: ldc.i4 0 @ [LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.BufferableClimbtrigger.DontMovePlayer(ILContext)
+ + IL_10035: call System.Void Celeste.Mod.LeniencyHelper.Tweaks.BufferableClimbtrigger::SetUseOrig(System.Boolean) @ [LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.BufferableClimbtrigger.DontMovePlayer(ILContext)
+ + IL_10036: ldarg.0 @ [LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.SolidBlockboostProtection.ComponentOnMove(ILContext)
+ + IL_10037: call System.Void Celeste.Mod.LeniencyHelper.Tweaks.SolidBlockboostProtection::MoveDelegate(Monocle.Entity) @ [LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.SolidBlockboostProtection.ComponentOnMove(ILContext)
    IL_01f6: ret

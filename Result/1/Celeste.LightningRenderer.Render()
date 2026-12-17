@@ -1,4 +1,5 @@
 IL: {TAS Helper LightningRenderHelper: After: CelesteTAS}[TASHelper::]Celeste.Mod.TASHelper.Gameplay.Spinner.Render.LightningRenderHelper.LightningRenderer_Render(ILContext)
+IL: [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
 IL: [CelesteTAS-EverestInterop::]TAS.EverestInterop.SimplifiedGraphicsFeature.LightningRenderer_RenderIL(ILContext)
 [V_0] Monocle.Camera
 [V_1] System.Collections.Generic.List`1/Enumerator<Celeste.Lightning>
@@ -83,13 +84,15 @@ IL: [CelesteTAS-EverestInterop::]TAS.EverestInterop.SimplifiedGraphicsFeature.Li
    IL_00c4: callvirt System.Void System.IDisposable::Dispose()
    IL_00c9: endfinally
    IL_00ca: ldarg.0
+ + IL_10005: call System.Void Celeste.Mod.auspicioushelper.LightningW::RenderInsides(Celeste.LightningRenderer) @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10006: ldarg.0 @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
    IL_00cb: ldfld System.Collections.Generic.List`1<Celeste.LightningRenderer/Edge> Celeste.LightningRenderer::edges
    IL_00d0: callvirt System.Int32 System.Collections.Generic.List`1<Celeste.LightningRenderer/Edge>::get_Count()
    IL_00d5: ldc.i4.0
    IL_00d6: ble IL_027a
    IL_00db: ldarg.0
    IL_00dc: ldfld System.Boolean Celeste.LightningRenderer::DrawEdges
- + IL_10005: call System.Boolean TAS.EverestInterop.SimplifiedGraphicsFeature::<LightningRenderer_RenderIL>g__DrawEdges|36_5(System.Boolean) @ [CelesteTAS-EverestInterop::]TAS.EverestInterop.SimplifiedGraphicsFeature.LightningRenderer_RenderIL(ILContext)
+ + IL_10007: call System.Boolean TAS.EverestInterop.SimplifiedGraphicsFeature::<LightningRenderer_RenderIL>g__DrawEdges|36_5(System.Boolean) @ [CelesteTAS-EverestInterop::]TAS.EverestInterop.SimplifiedGraphicsFeature.LightningRenderer_RenderIL(ILContext)
    IL_00e1: brfalse IL_027a
    IL_00e6: ldc.i4.0
    IL_00e7: stloc.s V_5
