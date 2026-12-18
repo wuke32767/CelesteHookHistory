@@ -15,7 +15,7 @@ On{YPqUUdqfC2A}: [BufferVisualizer::]Celeste.Mod.TimingVisualizer.TimingVisualiz
 On{IujVCEDG8T8}: [SorbetHelper::]Celeste.Mod.SorbetHelper.Entities.DarknessTransparencyFixController.On_Level_Render(orig_Render,Level)
 On{POeBCnHj6fQ}: [SorbetHelper::]Celeste.Mod.SorbetHelper.Components.VisibleOverride.On_Level_Render(orig_Render,Level)
 On{T69VOfcFwcY}: [ModderToolkit::]Celeste.Mod.ModderToolkit.Tools.ToolManager.Mod_Level_Render(orig_Render,Level)
-On{FpV+RoM987M}: [Celeste3DEngine::]Celeste.Mod.Celeste3DEngine.RenderingHooks.ON_HUD_RenderHD(orig_Render,Level)
+On{Jeo+WhGbm6k}: [Celeste3DEngine::]Celeste.Mod.Celeste3DEngine.RenderingHooks.ON_Lever_Render(orig_Render,Level)
 On{0dF6uwXZ6zQ}: [Anonhelper::]Celeste.Mod.Anonhelper.InvisibleSeekerBarrier.Level_Render(orig_Render,Level)
 IL: {MaddieHelpingHand_AfterAll: Priority: 2147483647}[MaxHelpingHand::]Celeste.Mod.MaxHelpingHand.Effects.HdParallax.onLevelRender(ILContext)
 IL: {YaoiHelper: Priority: 0}[YaoiHelper::]Crackerberries.YaoiHelper.Handlers.SpecialBuffers.il_LevelRender_RenderToSpecialBuffers(ILContext)
@@ -537,17 +537,19 @@ IL: [CelesteTAS-EverestInterop::]TAS.EverestInterop.SimplifiedGraphicsFeature.Le
  + IL_1009b: call System.Void Celeste.Mod.DBBHelper.Mechanism.DBBEffectSourceManager::Redraw_Something_On_DefaultBuffer_Wrapper() @ [DBBHelper::]Celeste.Mod.DBBHelper.Mechanism.DBBEffectSourceManager.LoadLevelRenderHook(ILContext)
  + IL_1009c: ldarg.0 @ [FemtoHelper::]Celeste.Mod.FemtoHelper.PlutoniumText.PlutoniumTextRenderer.Level_Render(ILContext)
  + IL_1009d: call System.Void Celeste.Mod.FemtoHelper.PlutoniumText.PlutoniumTextRenderer::RenderHUD(Celeste.Level) @ [FemtoHelper::]Celeste.Mod.FemtoHelper.PlutoniumText.PlutoniumTextRenderer.Level_Render(ILContext)
- + IL_1009e: ldarg.0 @ [VidPlayer::]Celeste.Mod.VidPlayer.VidPlayerModule.ILLevelRenderPatches(ILContext)
- + IL_1009f: call System.Void Celeste.Mod.VidPlayer.GameplayHudRenderer::RenderForScene(Monocle.Scene) @ [VidPlayer::]Celeste.Mod.VidPlayer.VidPlayerModule.ILLevelRenderPatches(ILContext)
+ + IL_1009e: ldarg.0 @ [Celeste3DEngine::]Celeste.Mod.Celeste3DEngine.RenderingHooks.IL_Level_Render(ILContext)
+ + IL_1009f: call System.Void Celeste.Mod.Celeste3DEngine.RenderingHooks::Render3DHDForegroundAndOverlay(Celeste.Level) @ [Celeste3DEngine::]Celeste.Mod.Celeste3DEngine.RenderingHooks.IL_Level_Render(ILContext)
+ + IL_100a0: ldarg.0 @ [VidPlayer::]Celeste.Mod.VidPlayer.VidPlayerModule.ILLevelRenderPatches(ILContext)
+ + IL_100a1: call System.Void Celeste.Mod.VidPlayer.GameplayHudRenderer::RenderForScene(Monocle.Scene) @ [VidPlayer::]Celeste.Mod.VidPlayer.VidPlayerModule.ILLevelRenderPatches(ILContext)
    IL_0461: ldarg.0
    IL_0462: ldfld Celeste.Mod.UI.SubHudRenderer Celeste.Level::SubHudRenderer
    IL_0467: ldarg.0
    IL_0468: callvirt System.Void Monocle.Renderer::Render(Monocle.Scene)
- + IL_100a0: ldarg.0 @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.HiresLevelRenderer.ILLevelRender(ILContext)
- + IL_100a1: call System.Void Celeste.Mod.TASHelper.Gameplay.HiresLevelRenderer::MapToScreen(Celeste.Level) @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.HiresLevelRenderer.ILLevelRender(ILContext)
- + IL_100a2: ldloc V_10 @ [SorbetHelper::]Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController.IL_Level_Render(ILContext)
- + IL_100a3: ldloc V_11 @ [SorbetHelper::]Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController.IL_Level_Render(ILContext)
- + IL_100a4: call System.Void Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController::<IL_Level_Render>g__RenderBelowHud|28_11(Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController,System.Boolean) @ [SorbetHelper::]Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController.IL_Level_Render(ILContext)
+ + IL_100a2: ldarg.0 @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.HiresLevelRenderer.ILLevelRender(ILContext)
+ + IL_100a3: call System.Void Celeste.Mod.TASHelper.Gameplay.HiresLevelRenderer::MapToScreen(Celeste.Level) @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.HiresLevelRenderer.ILLevelRender(ILContext)
+ + IL_100a4: ldloc V_10 @ [SorbetHelper::]Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController.IL_Level_Render(ILContext)
+ + IL_100a5: ldloc V_11 @ [SorbetHelper::]Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController.IL_Level_Render(ILContext)
+ + IL_100a6: call System.Void Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController::<IL_Level_Render>g__RenderBelowHud|28_11(Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController,System.Boolean) @ [SorbetHelper::]Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController.IL_Level_Render(ILContext)
    IL_046d: ldarg.0
    IL_046e: ldfld System.Boolean Monocle.Scene::Paused
    IL_0473: brfalse.s IL_047d
@@ -563,31 +565,31 @@ IL: [CelesteTAS-EverestInterop::]TAS.EverestInterop.SimplifiedGraphicsFeature.Le
    IL_0494: brfalse.s IL_049e
    IL_0496: ldarg.0
    IL_0497: ldfld System.Boolean Celeste.Level::AllowHudHide
-   IL_049c: brtrue.s IL_100a5
+   IL_049c: brtrue.s IL_100a7
    IL_049e: ldarg.0
    IL_049f: ldfld Celeste.HudRenderer Celeste.Level::HudRenderer
    IL_04a4: ldarg.0
    IL_04a5: callvirt System.Void Monocle.Renderer::Render(Monocle.Scene)
- + IL_100a5: ldloc V_10 @ [SorbetHelper::]Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController.IL_Level_Render(ILContext)
- + IL_100a6: ldloc V_11 @ [SorbetHelper::]Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController.IL_Level_Render(ILContext)
- + IL_100a7: call System.Void Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController::<IL_Level_Render>g__RenderAboveHud|28_12(Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController,System.Boolean) @ [SorbetHelper::]Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController.IL_Level_Render(ILContext)
+ + IL_100a7: ldloc V_10 @ [SorbetHelper::]Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController.IL_Level_Render(ILContext)
+ + IL_100a8: ldloc V_11 @ [SorbetHelper::]Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController.IL_Level_Render(ILContext)
+ + IL_100a9: call System.Void Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController::<IL_Level_Render>g__RenderAboveHud|28_12(Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController,System.Boolean) @ [SorbetHelper::]Celeste.Mod.SorbetHelper.Entities.StylegroundDepthController.IL_Level_Render(ILContext)
    IL_04aa: ldarg.0
    IL_04ab: ldfld Celeste.ScreenWipe Celeste.Level::Wipe
- + IL_100a8: call Celeste.ScreenWipe TAS.EverestInterop.SimplifiedGraphicsFeature::SimplifiedScreenWipe(Celeste.ScreenWipe) @ [CelesteTAS-EverestInterop::]TAS.EverestInterop.SimplifiedGraphicsFeature.LevelOnRender(ILContext)
-   IL_04b0: brfalse.s IL_100ac
- + IL_100a9: call Celeste.Mod.AssortedAccessibility.AssortedAccessibilityModuleSettings Celeste.Mod.AssortedAccessibility.AssortedAccessibilityModule::get_Settings() @ [AssortedAccessibility::]Celeste.Mod.AssortedAccessibility.AssortedAccessibilityModule.LevelOnRender(ILContext)
- + IL_100aa: callvirt System.Boolean Celeste.Mod.AssortedAccessibility.AssortedAccessibilityModuleSettings::get_DisableScreenWipes() @ [AssortedAccessibility::]Celeste.Mod.AssortedAccessibility.AssortedAccessibilityModule.LevelOnRender(ILContext)
- + IL_100ab: brtrue IL_100ac @ [AssortedAccessibility::]Celeste.Mod.AssortedAccessibility.AssortedAccessibilityModule.LevelOnRender(ILContext)
+ + IL_100aa: call Celeste.ScreenWipe TAS.EverestInterop.SimplifiedGraphicsFeature::SimplifiedScreenWipe(Celeste.ScreenWipe) @ [CelesteTAS-EverestInterop::]TAS.EverestInterop.SimplifiedGraphicsFeature.LevelOnRender(ILContext)
+   IL_04b0: brfalse.s IL_100ae
+ + IL_100ab: call Celeste.Mod.AssortedAccessibility.AssortedAccessibilityModuleSettings Celeste.Mod.AssortedAccessibility.AssortedAccessibilityModule::get_Settings() @ [AssortedAccessibility::]Celeste.Mod.AssortedAccessibility.AssortedAccessibilityModule.LevelOnRender(ILContext)
+ + IL_100ac: callvirt System.Boolean Celeste.Mod.AssortedAccessibility.AssortedAccessibilityModuleSettings::get_DisableScreenWipes() @ [AssortedAccessibility::]Celeste.Mod.AssortedAccessibility.AssortedAccessibilityModule.LevelOnRender(ILContext)
+ + IL_100ad: brtrue IL_100ae @ [AssortedAccessibility::]Celeste.Mod.AssortedAccessibility.AssortedAccessibilityModule.LevelOnRender(ILContext)
    IL_04b2: ldarg.0
    IL_04b3: ldfld Celeste.ScreenWipe Celeste.Level::Wipe
    IL_04b8: ldarg.0
    IL_04b9: callvirt System.Void Monocle.Renderer::Render(Monocle.Scene)
- + IL_100ac: ldarg.0 @ [VivHelper::]VivHelper.Module__Extensions__Etc.TeleportV2Hooks.Level_Render(ILContext)
- + IL_100ad: ldc.i4 0 @ [VivHelper::]VivHelper.Module__Extensions__Etc.TeleportV2Hooks.Level_Render(ILContext)
- + IL_100ae: ldc.i4 0 @ [VivHelper::]VivHelper.Module__Extensions__Etc.TeleportV2Hooks.Level_Render(ILContext)
- + IL_100af: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [VivHelper::]VivHelper.Module__Extensions__Etc.TeleportV2Hooks.Level_Render(ILContext)
+ + IL_100ae: ldarg.0 @ [VivHelper::]VivHelper.Module__Extensions__Etc.TeleportV2Hooks.Level_Render(ILContext)
+ + IL_100af: ldc.i4 0 @ [VivHelper::]VivHelper.Module__Extensions__Etc.TeleportV2Hooks.Level_Render(ILContext)
+ + IL_100b0: ldc.i4 0 @ [VivHelper::]VivHelper.Module__Extensions__Etc.TeleportV2Hooks.Level_Render(ILContext)
+ + IL_100b1: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [VivHelper::]VivHelper.Module__Extensions__Etc.TeleportV2Hooks.Level_Render(ILContext)
        => Invoke: [VivHelper::]VivHelper.Module__Extensions__Etc.TeleportV2Hooks+<>c.<Level_Render>b__6_0(Level)
- + IL_100b0: call System.Void MonoMod.Cil.FastDelegateInvokers::InvokeVoidVal1<Celeste.Level>(T0,MonoMod.Cil.FastDelegateInvokers/VoidVal1`1<T0>) @ [VivHelper::]VivHelper.Module__Extensions__Etc.TeleportV2Hooks.Level_Render(ILContext)
+ + IL_100b2: call System.Void MonoMod.Cil.FastDelegateInvokers::InvokeVoidVal1<Celeste.Level>(T0,MonoMod.Cil.FastDelegateInvokers/VoidVal1`1<T0>) @ [VivHelper::]VivHelper.Module__Extensions__Etc.TeleportV2Hooks.Level_Render(ILContext)
    IL_04be: ldarg.0
    IL_04bf: ldfld Celeste.HiresSnow Celeste.Level::HiresSnow
    IL_04c4: brfalse.s IL_04d2
