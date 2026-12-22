@@ -1,4 +1,5 @@
 IL: {MaddieHelpingHand_Default: }[MaxHelpingHand::]Celeste.Mod.MaxHelpingHand.Module.GuiStrawberryReskin.modStrawberrySkin(ILContext)
+IL: [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CustomChapterPanel.DrawCheckpointMixin(ILContext)
 IL: [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomization.OuiChapterPanel_orig_DrawCheckpoint(ILContext)
 [V_0] Monocle.MTexture
 [V_1] System.Single
@@ -23,10 +24,13 @@ IL: [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomizatio
    IL_0007: ldarg.2
    IL_0008: ldfld System.String Celeste.OuiChapterPanel/Option::CheckpointLevelName
    IL_000d: callvirt Monocle.MTexture Celeste.OuiChapterPanel::GetCheckpointPreview(Celeste.AreaKey,System.String)
+ + IL_10000: ldarg.2 @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CustomChapterPanel.DrawCheckpointMixin(ILContext)
+ + IL_10001: ldarg.0 @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CustomChapterPanel.DrawCheckpointMixin(ILContext)
+ + IL_10002: call Monocle.MTexture Celeste.Mod.ReallyBigHelper.CustomChapterPanel::PolaroidCustomPolaroid(Monocle.MTexture,Celeste.OuiChapterPanel/Option,Celeste.OuiChapterPanel) @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CustomChapterPanel.DrawCheckpointMixin(ILContext)
    IL_0012: stloc.0
    IL_0013: ldsfld Monocle.Atlas Celeste.MTN::Checkpoints
    IL_0018: ldstr "polaroid"
- + IL_10000: call System.String Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomization::ModifyPolaroidPath(System.String) @ [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomization.OuiChapterPanel_orig_DrawCheckpoint(ILContext)
+ + IL_10003: call System.String Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomization::ModifyPolaroidPath(System.String) @ [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomization.OuiChapterPanel_orig_DrawCheckpoint(ILContext)
    IL_001d: callvirt Monocle.MTexture Monocle.Atlas::get_Item(System.String)
    IL_0022: ldarg.2
    IL_0023: ldfld System.Single Celeste.OuiChapterPanel/Option::CheckpointRotation
@@ -54,7 +58,7 @@ IL: [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomizatio
    IL_006d: callvirt System.Void Monocle.MTexture::DrawCentered(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Color,System.Single,System.Single)
    IL_0072: ldsfld Monocle.Atlas Celeste.GFX::Gui
    IL_0077: ldstr "collectables/strawberry"
- + IL_10001: call System.String Celeste.Mod.MaxHelpingHand.Module.GuiStrawberryReskin::replaceStrawberrySprite(System.String) @ [MaxHelpingHand::]Celeste.Mod.MaxHelpingHand.Module.GuiStrawberryReskin.modStrawberrySkin(ILContext)
+ + IL_10004: call System.String Celeste.Mod.MaxHelpingHand.Module.GuiStrawberryReskin::replaceStrawberrySprite(System.String) @ [MaxHelpingHand::]Celeste.Mod.MaxHelpingHand.Module.GuiStrawberryReskin.modStrawberrySkin(ILContext)
    IL_007c: callvirt Monocle.MTexture Monocle.Atlas::get_Item(System.String)
    IL_0081: stloc.3
    IL_0082: ldloc.0
@@ -110,6 +114,8 @@ IL: [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomizatio
    IL_0127: brtrue.s IL_0138
    IL_0129: ldsfld Celeste.SaveData Celeste.SaveData::Instance
    IL_012e: ldfld System.Boolean Celeste.SaveData::DebugMode
+ + IL_10005: ldarg.0 @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CustomChapterPanel.DrawCheckpointMixin(ILContext)
+ + IL_10006: call System.Boolean Celeste.Mod.ReallyBigHelper.CustomChapterPanel::ShowChapterAnyways(System.Boolean,Celeste.OuiChapterPanel) @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CustomChapterPanel.DrawCheckpointMixin(ILContext)
    IL_0133: brfalse IL_035d
    IL_0138: ldloca.s V_6
    IL_013a: ldc.r4 300
@@ -209,6 +215,11 @@ IL: [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomizatio
    IL_0240: ldloc.1
    IL_0241: ldc.r4 1
    IL_0246: call Microsoft.Xna.Framework.Vector2 Monocle.Calc::AngleToVector(System.Single,System.Single)
+ + IL_10007: ldarg.2 @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CustomChapterPanel.DrawCheckpointMixin(ILContext)
+ + IL_10008: ldarg.0 @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CustomChapterPanel.DrawCheckpointMixin(ILContext)
+ + IL_10009: ldloca V_7 @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CustomChapterPanel.DrawCheckpointMixin(ILContext)
+ + IL_1000a: ldloca V_8 @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CustomChapterPanel.DrawCheckpointMixin(ILContext)
+ + IL_1000b: call System.Void Celeste.Mod.ReallyBigHelper.CustomChapterPanel::PolaroidReplaceBerries(Celeste.OuiChapterPanel/Option,Celeste.OuiChapterPanel,System.Int32&,System.Boolean[]&) @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CustomChapterPanel.DrawCheckpointMixin(ILContext)
    IL_024b: stloc.s V_9
    IL_024d: ldloc.s V_6
    IL_024f: ldloc.s V_9

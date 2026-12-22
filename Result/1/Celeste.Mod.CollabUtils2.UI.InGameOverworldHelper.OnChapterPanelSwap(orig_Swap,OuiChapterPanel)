@@ -1,0 +1,97 @@
+IL: [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CollabUtilsCompat.swapHookMethod(ILContext)
+[V_0] System.String
+[V_1] System.String
+ + IL_10000: ldarg.1 @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CollabUtilsCompat.swapHookMethod(ILContext)
+ + IL_10001: call System.Boolean Celeste.Mod.ReallyBigHelper.CollabUtilsCompat::shouldSwapOverride(Celeste.OuiChapterPanel) @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CollabUtilsCompat.swapHookMethod(ILContext)
+ + IL_10002: brfalse IL_0000 @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CollabUtilsCompat.swapHookMethod(ILContext)
+ + IL_10003: ret @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CollabUtilsCompat.swapHookMethod(ILContext)
+   IL_0000: ldarg.1
+   IL_0001: call System.Boolean Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper::ShouldModChapterPanelSwap(Celeste.OuiChapterPanel)
+   IL_0006: brfalse.s IL_0010
+   IL_0008: ldarg.1
+   IL_0009: ldfld System.Boolean Celeste.OuiChapterPanel::selectingMode
+   IL_000e: brtrue.s IL_0018
+   IL_0010: ldarg.0
+   IL_0011: ldarg.1
+   IL_0012: callvirt System.Void On.Celeste.OuiChapterPanel/orig_Swap::Invoke(Celeste.OuiChapterPanel)
+   IL_0017: ret
+   IL_0018: ldarg.1
+   IL_0019: call System.Boolean Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper::gymSubmenuSelected(Celeste.OuiChapterPanel)
+   IL_001e: brfalse.s IL_0043
+   IL_0020: ldsfld System.Collections.Generic.Dictionary`2<System.String,Celeste.Mod.CollabUtils2.CollabMapDataProcessor/GymLevelInfo> Celeste.Mod.CollabUtils2.CollabMapDataProcessor::GymLevels
+   IL_0025: ldsfld Celeste.AreaData Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper::collabInGameForcedArea
+   IL_002a: ldfld System.String Celeste.AreaData::SID
+   IL_002f: callvirt TValue System.Collections.Generic.Dictionary`2<System.String,Celeste.Mod.CollabUtils2.CollabMapDataProcessor/GymLevelInfo>::get_Item(TKey)
+   IL_0034: ldfld System.String[] Celeste.Mod.CollabUtils2.CollabMapDataProcessor/GymLevelInfo::Tech
+   IL_0039: stsfld System.String[] Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper::activeGymTech
+   IL_003e: br IL_0133
+   IL_0043: ldsfld Celeste.AreaData Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper::collabInGameForcedArea
+   IL_0048: ldfld System.String Celeste.AreaData::Name
+   IL_004d: stloc.0
+   IL_004e: ldloc.0
+   IL_004f: ldarg.1
+   IL_0050: ldflda Celeste.AreaKey Celeste.OuiChapterPanel::Area
+   IL_0055: ldfld Celeste.AreaMode Celeste.AreaKey::Mode
+   IL_005a: call System.String Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper::AreaModeToSuffix(Celeste.AreaMode)
+   IL_005f: call System.String System.String::Concat(System.String,System.String)
+   IL_0064: stloc.1
+   IL_0065: ldloc.1
+   IL_0066: ldstr "_collabcredits"
+   IL_006b: call System.String System.String::Concat(System.String,System.String)
+   IL_0070: ldnull
+   IL_0071: call System.Boolean Celeste.Dialog::Has(System.String,Celeste.Language)
+   IL_0076: brtrue.s IL_0085
+   IL_0078: ldloc.0
+   IL_0079: ldstr "_collabcredits"
+   IL_007e: call System.String System.String::Concat(System.String,System.String)
+   IL_0083: br.s IL_0090
+   IL_0085: ldloc.1
+   IL_0086: ldstr "_collabcredits"
+   IL_008b: call System.String System.String::Concat(System.String,System.String)
+   IL_0090: ldnull
+   IL_0091: call System.String Celeste.Dialog::Get(System.String,Celeste.Language)
+   IL_0096: ldstr "{break}"
+   IL_009b: ldstr "{n}"
+   IL_00a0: callvirt System.String System.String::Replace(System.String,System.String)
+   IL_00a5: ldc.i4 2147483647
+   IL_00aa: ldc.i4 2147483647
+   IL_00af: ldc.r4 1
+   IL_00b4: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::get_Black()
+   IL_00b9: newobj System.Void System.Nullable`1<Microsoft.Xna.Framework.Color>::.ctor(T)
+   IL_00be: ldnull
+   IL_00bf: call Celeste.FancyText/Text Celeste.FancyText::Parse(System.String,System.Int32,System.Int32,System.Single,System.Nullable`1<Microsoft.Xna.Framework.Color>,Celeste.Language)
+   IL_00c4: stsfld Celeste.FancyText/Text Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper::panelCollabCredits
+   IL_00c9: ldloc.1
+   IL_00ca: ldstr "_collabcreditstags"
+   IL_00cf: call System.String System.String::Concat(System.String,System.String)
+   IL_00d4: ldnull
+   IL_00d5: call System.Boolean Celeste.Dialog::Has(System.String,Celeste.Language)
+   IL_00da: brfalse.s IL_00f9
+   IL_00dc: ldloc.1
+   IL_00dd: ldstr "_collabcreditstags"
+   IL_00e2: call System.String System.String::Concat(System.String,System.String)
+   IL_00e7: ldnull
+   IL_00e8: call System.String Celeste.Dialog::Get(System.String,Celeste.Language)
+   IL_00ed: call System.Collections.Generic.List`1<Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper/CreditsTag> Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper/CreditsTag::Parse(System.String)
+   IL_00f2: stsfld System.Collections.Generic.List`1<Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper/CreditsTag> Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper::panelCollabCreditsTags
+   IL_00f7: br.s IL_0133
+   IL_00f9: ldloc.0
+   IL_00fa: ldstr "_collabcreditstags"
+   IL_00ff: call System.String System.String::Concat(System.String,System.String)
+   IL_0104: ldnull
+   IL_0105: call System.Boolean Celeste.Dialog::Has(System.String,Celeste.Language)
+   IL_010a: brfalse.s IL_0129
+   IL_010c: ldloc.0
+   IL_010d: ldstr "_collabcreditstags"
+   IL_0112: call System.String System.String::Concat(System.String,System.String)
+   IL_0117: ldnull
+   IL_0118: call System.String Celeste.Dialog::Get(System.String,Celeste.Language)
+   IL_011d: call System.Collections.Generic.List`1<Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper/CreditsTag> Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper/CreditsTag::Parse(System.String)
+   IL_0122: stsfld System.Collections.Generic.List`1<Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper/CreditsTag> Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper::panelCollabCreditsTags
+   IL_0127: br.s IL_0133
+   IL_0129: newobj System.Void System.Collections.Generic.List`1<Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper/CreditsTag>::.ctor()
+   IL_012e: stsfld System.Collections.Generic.List`1<Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper/CreditsTag> Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper::panelCollabCreditsTags
+   IL_0133: ldarg.0
+   IL_0134: ldarg.1
+   IL_0135: callvirt System.Void On.Celeste.OuiChapterPanel/orig_Swap::Invoke(Celeste.OuiChapterPanel)
+   IL_013a: ret

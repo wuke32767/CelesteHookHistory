@@ -4,6 +4,7 @@ On{jy1dfnsPEfo}: {UNKNOWN_DETOUR: Priority: 0}[CollabUtils2::]Celeste.Mod.Collab
 On{DaCoYOr5fPc}: {UNKNOWN_DETOUR: Priority: 0}[AltSidesHelper::]AltSidesHelper.AltSidesHelperModule.CustomiseChapterPanel(orig_Reset,OuiChapterPanel)
 On{Fjs0jAcmv0U}: {MaddieHelpingHand_Default: }[MaxHelpingHand::]Celeste.Mod.MaxHelpingHand.Module.CustomChapterNumber.onChapterPanelReset(orig_Reset,OuiChapterPanel)
 On{b5eEcyDfw/M}: [AurorasHelper::]Celeste.Mod.AurorasHelper.AurorasHelperModule.OuiChapterPanel_Reset(orig_Reset,OuiChapterPanel)
+IL: {UNKNOWN_DETOUR: Priority: -1}[ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CustomChapterPanel.ResetMixin(ILContext)
 IL: [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomization.OuiChapterPanel_Reset(ILContext)
 [V_0] System.Boolean
 [V_1] System.Nullable`1<System.Boolean>
@@ -61,6 +62,9 @@ IL: [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomizatio
    IL_00b9: callvirt System.Int32 Celeste.OuiChapterPanel::GetModeHeight()
    IL_00be: conv.r4
    IL_00bf: stfld System.Single Celeste.OuiChapterPanel::height
+ + IL_10000: ldarg.0 @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CustomChapterPanel.ResetMixin(ILContext)
+ + IL_10001: call System.Boolean Celeste.Mod.ReallyBigHelper.CustomChapterPanel::InitPanel(Celeste.OuiChapterPanel) @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CustomChapterPanel.ResetMixin(ILContext)
+ + IL_10002: brtrue IL_0251 @ [ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.CustomChapterPanel.ResetMixin(ILContext)
    IL_00c4: ldarg.0
    IL_00c5: ldfld System.Collections.Generic.List`1<Celeste.OuiChapterPanel/Option> Celeste.OuiChapterPanel::modes
    IL_00ca: callvirt System.Void System.Collections.Generic.List`1<Celeste.OuiChapterPanel/Option>::Clear()
@@ -143,9 +147,9 @@ IL: [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomizatio
    IL_01bd: call System.String Celeste.OuiChapterPanel::_ModMenuTexture(System.String)
    IL_01c2: callvirt Monocle.MTexture Monocle.Atlas::get_Item(System.String)
    IL_01c7: stfld Monocle.MTexture Celeste.OuiChapterPanel/Option::Icon
- + IL_10000: dup @ [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomization.OuiChapterPanel_Reset(ILContext)
- + IL_10001: ldarg.0 @ [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomization.OuiChapterPanel_Reset(ILContext)
- + IL_10002: call System.Void Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomization::ModifyPlayOptionBgColor(Celeste.OuiChapterPanel/Option,Celeste.OuiChapterPanel) @ [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomization.OuiChapterPanel_Reset(ILContext)
+ + IL_10003: dup @ [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomization.OuiChapterPanel_Reset(ILContext)
+ + IL_10004: ldarg.0 @ [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomization.OuiChapterPanel_Reset(ILContext)
+ + IL_10005: call System.Void Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomization::ModifyPlayOptionBgColor(Celeste.OuiChapterPanel/Option,Celeste.OuiChapterPanel) @ [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Misc.ChapterPanelCustomization.OuiChapterPanel_Reset(ILContext)
    IL_01cc: dup
    IL_01cd: ldstr "A"
    IL_01d2: stfld System.String Celeste.OuiChapterPanel/Option::ID
