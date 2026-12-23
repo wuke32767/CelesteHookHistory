@@ -49,26 +49,36 @@
    IL_008e: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::get_White()
    IL_0093: stfld Microsoft.Xna.Framework.Color Monocle.GraphicsComponent::Color
    IL_0098: ldarg.0
-   IL_0099: ldc.r4 1
-   IL_009e: stfld System.Single Celeste.Mod.CommunalHelper.Entities.MoveBlockDebris::alpha
-   IL_00a3: ldarg.0
-   IL_00a4: ldc.i4.0
-   IL_00a5: stfld System.Boolean Celeste.Mod.CommunalHelper.Entities.MoveBlockDebris::firstHit
-   IL_00aa: ldarg.0
-   IL_00ab: ldsfld System.Random Monocle.Calc::Random
-   IL_00b0: ldc.r4 3.4906585
-   IL_00b5: ldc.r4 10.471975
-   IL_00ba: call System.Single Monocle.Calc::Range(System.Random,System.Single,System.Single)
-   IL_00bf: ldsfld System.Random Monocle.Calc::Random
-   IL_00c4: ldc.i4.1
-   IL_00c5: ldc.i4.m1
-   IL_00c6: call T Monocle.Calc::Choose<System.Int32>(System.Random,T,T)
-   IL_00cb: conv.r4
-   IL_00cc: mul
-   IL_00cd: stfld System.Single Celeste.Mod.CommunalHelper.Entities.MoveBlockDebris::spin
-   IL_00d2: ldarg.0
-   IL_00d3: stloc.0
-   IL_00d4: br.s IL_00d6
-   IL_00d6: ldloc.0
+   IL_0099: ldfld System.Action`1<Monocle.Image> Celeste.Mod.CommunalHelper.Entities.MoveBlockDebris::OnUpdateSprite
+   IL_009e: dup
+   IL_009f: brtrue.s IL_00a4
+   IL_00a1: pop
+   IL_00a2: br.s IL_00b0
+   IL_00a4: ldarg.0
+   IL_00a5: ldfld Monocle.Image Celeste.Mod.CommunalHelper.Entities.MoveBlockDebris::Sprite
+   IL_00aa: callvirt System.Void System.Action`1<Monocle.Image>::Invoke(T)
+   IL_00af: nop
+   IL_00b0: ldarg.0
+   IL_00b1: ldc.r4 1
+   IL_00b6: stfld System.Single Celeste.Mod.CommunalHelper.Entities.MoveBlockDebris::alpha
+   IL_00bb: ldarg.0
+   IL_00bc: ldc.i4.0
+   IL_00bd: stfld System.Boolean Celeste.Mod.CommunalHelper.Entities.MoveBlockDebris::firstHit
+   IL_00c2: ldarg.0
+   IL_00c3: ldsfld System.Random Monocle.Calc::Random
+   IL_00c8: ldc.r4 3.4906585
+   IL_00cd: ldc.r4 10.471975
+   IL_00d2: call System.Single Monocle.Calc::Range(System.Random,System.Single,System.Single)
+   IL_00d7: ldsfld System.Random Monocle.Calc::Random
+   IL_00dc: ldc.i4.1
+   IL_00dd: ldc.i4.m1
+   IL_00de: call T Monocle.Calc::Choose<System.Int32>(System.Random,T,T)
+   IL_00e3: conv.r4
+   IL_00e4: mul
+   IL_00e5: stfld System.Single Celeste.Mod.CommunalHelper.Entities.MoveBlockDebris::spin
+   IL_00ea: ldarg.0
+   IL_00eb: stloc.0
+   IL_00ec: br.s IL_00ee
+   IL_00ee: ldloc.0
  + IL_10002: call System.Void TAS.Gameplay.DesyncFix.SeededRandomness/DebrisHandler::<Init>g__PopRandom|4_1() @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
-   IL_00d7: ret
+   IL_00ef: ret

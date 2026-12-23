@@ -189,7 +189,7 @@
  + IL_10001: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
  + IL_10002: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
  + IL_10003: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
-       => Invoke: [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash+<>c.<CheckState>b__57_0(Player)
+       => Invoke: [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash+<>c.<CheckState>b__60_0(Player)
  + IL_10004: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal1<System.Boolean,Celeste.Player>(T0,MonoMod.Cil.FastDelegateInvokers/TypeVal1`2<TResult,T0>) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
  + IL_10005: brtrue IL_10007 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
    IL_0231: ldfld Monocle.StateMachine Celeste.Player::StateMachine
@@ -408,6 +408,8 @@
    IL_0495: ldarg.0
    IL_0496: ldc.i4.0
    IL_0497: stfld System.Boolean Celeste.Player::dreamJump
+ + IL_10008: ldarg.0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+ + IL_10009: call System.Void Celeste.Mod.CommunalHelper.Components.DreamTunnelInteraction::ResetDreamJumpActivation(Celeste.Player) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
    IL_049c: ldarg.0
    IL_049d: ldc.r4 0.1
    IL_04a2: stfld System.Single Celeste.Player::jumpGraceTimer
@@ -1117,13 +1119,13 @@
    IL_0d45: ldc.i4.0
    IL_0d46: callvirt System.Void Celeste.Player::set_Ducking(System.Boolean)
    IL_0d4b: ldarg.0
- + IL_10008: dup @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
- + IL_10009: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
- + IL_1000a: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
- + IL_1000b: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
-       => Invoke: [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash+<>c.<CheckState>b__57_0(Player)
- + IL_1000c: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal1<System.Boolean,Celeste.Player>(T0,MonoMod.Cil.FastDelegateInvokers/TypeVal1`2<TResult,T0>) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
- + IL_1000d: brtrue IL_1000f @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+ + IL_1000a: dup @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+ + IL_1000b: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+ + IL_1000c: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+ + IL_1000d: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+       => Invoke: [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash+<>c.<CheckState>b__60_0(Player)
+ + IL_1000e: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal1<System.Boolean,Celeste.Player>(T0,MonoMod.Cil.FastDelegateInvokers/TypeVal1`2<TResult,T0>) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+ + IL_1000f: brtrue IL_10011 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
    IL_0d4c: ldfld Monocle.StateMachine Celeste.Player::StateMachine
    IL_0d51: callvirt System.Int32 Monocle.StateMachine::get_State()
    IL_0d56: ldc.i4.s 9
@@ -1144,16 +1146,16 @@
    IL_0d81: ldnull
    IL_0d82: call System.Boolean Celeste.Actor::MoveH(System.Single,Celeste.Collision,Celeste.Solid)
    IL_0d87: pop
- + IL_1000e: br IL_0d88 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
- + IL_1000f: pop @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+ + IL_10010: br IL_0d88 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+ + IL_10011: pop @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
    IL_0d88: ldarg.0
- + IL_10010: dup @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
- + IL_10011: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
- + IL_10012: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
- + IL_10013: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
-       => Invoke: [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash+<>c.<CheckState>b__57_0(Player)
- + IL_10014: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal1<System.Boolean,Celeste.Player>(T0,MonoMod.Cil.FastDelegateInvokers/TypeVal1`2<TResult,T0>) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
- + IL_10015: brtrue IL_10017 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+ + IL_10012: dup @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+ + IL_10013: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+ + IL_10014: ldc.i4 0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+ + IL_10015: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+       => Invoke: [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash+<>c.<CheckState>b__60_0(Player)
+ + IL_10016: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal1<System.Boolean,Celeste.Player>(T0,MonoMod.Cil.FastDelegateInvokers/TypeVal1`2<TResult,T0>) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+ + IL_10017: brtrue IL_10019 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
    IL_0d89: ldfld Monocle.StateMachine Celeste.Player::StateMachine
    IL_0d8e: callvirt System.Int32 Monocle.StateMachine::get_State()
    IL_0d93: ldc.i4.s 9
@@ -1174,8 +1176,8 @@
    IL_0dbe: ldnull
    IL_0dbf: call System.Boolean Celeste.Actor::MoveV(System.Single,Celeste.Collision,Celeste.Solid)
    IL_0dc4: pop
- + IL_10016: br IL_0dc5 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
- + IL_10017: pop @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+ + IL_10018: br IL_0dc5 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
+ + IL_10019: pop @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_orig_Update(ILContext)
    IL_0dc5: ldarg.0
    IL_0dc6: ldfld Monocle.StateMachine Celeste.Player::StateMachine
    IL_0dcb: callvirt System.Int32 Monocle.StateMachine::get_State()

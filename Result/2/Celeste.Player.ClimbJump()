@@ -1,4 +1,4 @@
-On{uF2TPaxnGBs}: {CommunalHelper: Priority: 2147483647, Before: *}[CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.AeroBlockCharged.Player_ClimbJump(orig_ClimbJump,Player)
+On{8BuSsqjmGDU}: {CommunalHelper: Priority: 2147483647, Before: *}[CommunalHelper::]Celeste.Mod.CommunalHelper.Entities.AeroBlockCharged.Player_ClimbJump(orig_ClimbJump,Player)
 On{885BmF+dIiA}: {UNKNOWN_DETOUR: Priority: 0}[ProgHelper::]Celeste.Mod.ProgHelper.PlayerExtensions.Player_ClimbJump(orig_ClimbJump,Player)
 On{wLJafYQVt0Q}: {UNKNOWN_DETOUR: Priority: 0}[LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.RetainSpeedCornerboost.RetainSpeedOnClimbJump(orig_ClimbJump,Player)
 On{oCd7o6kU57A}: {UNKNOWN_DETOUR: Priority: 0}[LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.DirectionalReleaseProtection.ClimbJumpDirBuffer(orig_ClimbJump,Player)
@@ -30,6 +30,7 @@ On{q01ZpxwS1Wg}: [TilesetActionHelper::]Celeste.Mod.TilesetActionHelper.TilesetA
 On{g/RlPvIwO7o}: [FlaglinesAndSuch::]FlaglinesAndSuch.Class1.Player_ClimbJump(orig_ClimbJump,Player)
 On{VgR0OB5vsE8}: [CelesteButtplug::]Celeste.Mod.CelesteButtplug.Events.OnClimbJump(orig_ClimbJump,Player)
 On{Cx8dY3Gq/G0}: [BounceHelper::]Celeste.Mod.BounceHelper.BounceHelperModule.modClimbJump(orig_ClimbJump,Player)
+IL: {UNKNOWN_DETOUR: Priority: -1}[CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_ClimbJump(ILContext)
 IL: {UNKNOWN_DETOUR: Priority: -1}[LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.RefillDashInCoyote.CancelRefillOnJump(ILContext)
 IL: {UNKNOWN_DETOUR: Priority: -1}[LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.WallCoyoteFrames.ConsumeOnWJ(ILContext)
 IL: {ExtendedVariantMode_Default: }[ExtendedVariantMode::]ExtendedVariants.Variants.ClimbJumpStaminaCost.onPlayerClimbJump(ILContext)
@@ -68,14 +69,16 @@ IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Jumping.GetClimbjum
    IL_0033: ldarg.0
    IL_0034: ldc.i4.0
    IL_0035: stfld System.Boolean Celeste.Player::dreamJump
- + IL_10007: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Jumping.GetClimbjumpSpeedInRetention.patch_Player_ClimbJump(ILContext)
- + IL_10008: call System.Void Celeste.Mod.GooberHelper.Options.Physics.Jumping.GetClimbjumpSpeedInRetention::setSpeedToRetention(Celeste.Player) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Jumping.GetClimbjumpSpeedInRetention.patch_Player_ClimbJump(ILContext)
+ + IL_10007: ldarg.0 @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_ClimbJump(ILContext)
+ + IL_10008: call System.Void Celeste.Mod.CommunalHelper.Components.DreamTunnelInteraction::ResetDreamJumpActivation(Celeste.Player) @ [CommunalHelper::]Celeste.Mod.CommunalHelper.DashStates.DreamTunnelDash.Player_ClimbJump(ILContext)
+ + IL_10009: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Jumping.GetClimbjumpSpeedInRetention.patch_Player_ClimbJump(ILContext)
+ + IL_1000a: call System.Void Celeste.Mod.GooberHelper.Options.Physics.Jumping.GetClimbjumpSpeedInRetention::setSpeedToRetention(Celeste.Player) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Jumping.GetClimbjumpSpeedInRetention.patch_Player_ClimbJump(ILContext)
    IL_003a: ldarg.0
    IL_003b: ldc.i4.0
    IL_003c: ldc.i4.0
    IL_003d: callvirt System.Void Celeste.Player::Jump(System.Boolean,System.Boolean)
- + IL_10009: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Jumping.GetClimbjumpSpeedInRetention.patch_Player_ClimbJump(ILContext)
- + IL_1000a: call System.Void Celeste.Mod.GooberHelper.Options.Physics.Jumping.GetClimbjumpSpeedInRetention::setRetentionToSpeed(Celeste.Player) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Jumping.GetClimbjumpSpeedInRetention.patch_Player_ClimbJump(ILContext)
+ + IL_1000b: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Jumping.GetClimbjumpSpeedInRetention.patch_Player_ClimbJump(ILContext)
+ + IL_1000c: call System.Void Celeste.Mod.GooberHelper.Options.Physics.Jumping.GetClimbjumpSpeedInRetention::setRetentionToSpeed(Celeste.Player) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Jumping.GetClimbjumpSpeedInRetention.patch_Player_ClimbJump(ILContext)
    IL_0042: ldarg.0
    IL_0043: ldfld System.Int32 Celeste.Player::moveX
    IL_0048: brtrue.s IL_0062
@@ -83,13 +86,13 @@ IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Jumping.GetClimbjum
    IL_004b: ldarg.0
    IL_004c: ldfld Celeste.Facings Celeste.Player::Facing
    IL_0051: neg
- + IL_1000b: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Moving.WallboostDirectionIsOppositeSpeed.patch_Player_ClimbJump(ILContext)
- + IL_1000c: call System.Int32 Celeste.Mod.GooberHelper.Options.Physics.Moving.WallboostDirectionIsOppositeSpeed::overrideWallBoostDir(System.Int32,Celeste.Player) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Moving.WallboostDirectionIsOppositeSpeed.patch_Player_ClimbJump(ILContext)
+ + IL_1000d: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Moving.WallboostDirectionIsOppositeSpeed.patch_Player_ClimbJump(ILContext)
+ + IL_1000e: call System.Int32 Celeste.Mod.GooberHelper.Options.Physics.Moving.WallboostDirectionIsOppositeSpeed::overrideWallBoostDir(System.Int32,Celeste.Player) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Moving.WallboostDirectionIsOppositeSpeed.patch_Player_ClimbJump(ILContext)
    IL_0052: stfld System.Int32 Celeste.Player::wallBoostDir
    IL_0057: ldarg.0
    IL_0058: ldc.r4 0.2
- + IL_1000d: ldarg.0 @ [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Entities.WallboostLeniencyController.PlayerOnClimbJump(ILContext)
- + IL_1000e: call System.Single Celeste.Mod.HamburgerHelper.Entities.WallboostLeniencyController::<PlayerOnClimbJump>g__ModWallboostTimer|6_3(System.Single,Celeste.Player) @ [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Entities.WallboostLeniencyController.PlayerOnClimbJump(ILContext)
+ + IL_1000f: ldarg.0 @ [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Entities.WallboostLeniencyController.PlayerOnClimbJump(ILContext)
+ + IL_10010: call System.Single Celeste.Mod.HamburgerHelper.Entities.WallboostLeniencyController::<PlayerOnClimbJump>g__ModWallboostTimer|6_3(System.Single,Celeste.Player) @ [HamburgerHelper::]Celeste.Mod.HamburgerHelper.Entities.WallboostLeniencyController.PlayerOnClimbJump(ILContext)
    IL_005d: stfld System.Single Celeste.Player::wallBoostTimer
    IL_0062: ldc.i4.m1
    IL_0063: stloc.0
@@ -139,8 +142,8 @@ IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Jumping.GetClimbjum
    IL_00e9: ldloc.0
    IL_00ea: callvirt Monocle.ParticleType Celeste.Player::DustParticleFromSurfaceIndex(System.Int32)
    IL_00ef: call System.Void Celeste.Dust::Burst(Microsoft.Xna.Framework.Vector2,System.Single,System.Int32,Monocle.ParticleType)
- + IL_1000f: ldarg.0 @ [LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.WallCoyoteFrames.ConsumeOnWJ(ILContext)
- + IL_10010: call System.Void Celeste.Mod.LeniencyHelper.Tweaks.WallCoyoteFrames::ConsumeCoyoteTime(Celeste.Player) @ [LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.WallCoyoteFrames.ConsumeOnWJ(ILContext)
+ + IL_10011: ldarg.0 @ [LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.WallCoyoteFrames.ConsumeOnWJ(ILContext)
+ + IL_10012: call System.Void Celeste.Mod.LeniencyHelper.Tweaks.WallCoyoteFrames::ConsumeCoyoteTime(Celeste.Player) @ [LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.WallCoyoteFrames.ConsumeOnWJ(ILContext)
    IL_00f4: ret
    IL_00f5: ldarg.0
    IL_00f6: ldstr "event:/char/madeline/jump_climb_left"
@@ -160,6 +163,6 @@ IL: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Jumping.GetClimbjum
    IL_0128: ldloc.0
    IL_0129: callvirt Monocle.ParticleType Celeste.Player::DustParticleFromSurfaceIndex(System.Int32)
    IL_012e: call System.Void Celeste.Dust::Burst(Microsoft.Xna.Framework.Vector2,System.Single,System.Int32,Monocle.ParticleType)
- + IL_10011: ldarg.0 @ [LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.WallCoyoteFrames.ConsumeOnWJ(ILContext)
- + IL_10012: call System.Void Celeste.Mod.LeniencyHelper.Tweaks.WallCoyoteFrames::ConsumeCoyoteTime(Celeste.Player) @ [LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.WallCoyoteFrames.ConsumeOnWJ(ILContext)
+ + IL_10013: ldarg.0 @ [LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.WallCoyoteFrames.ConsumeOnWJ(ILContext)
+ + IL_10014: call System.Void Celeste.Mod.LeniencyHelper.Tweaks.WallCoyoteFrames::ConsumeCoyoteTime(Celeste.Player) @ [LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.WallCoyoteFrames.ConsumeOnWJ(ILContext)
    IL_0133: ret
