@@ -1,3 +1,4 @@
+IL: {UNKNOWN_DETOUR: Priority: -1}[LylyraHelper::]Celeste.Mod.LylyraHelper.Entities.RotateSpinnerReverser.PatchRotateSpinner(ILContext)
 IL: [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<ILHook>b__0(ILContext)
         [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass6_0.<ILHook>b__0(ILContext)
 [V_0] Microsoft.Xna.Framework.Rectangle
@@ -8,6 +9,7 @@ IL: [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<IL
    IL_000c: brfalse IL_0091
    IL_0011: ldarg.0
    IL_0012: callvirt System.Boolean Celeste.RotateSpinner::get_Clockwise()
+ + IL_10000: call System.Boolean Celeste.Mod.LylyraHelper.Entities.RotateSpinnerReverser::Reverse(System.Boolean) @ [LylyraHelper::]Celeste.Mod.LylyraHelper.Entities.RotateSpinnerReverser.PatchRotateSpinner(ILContext)
    IL_0017: brfalse.s IL_0045
    IL_0019: ldarg.0
    IL_001a: ldarg.0
@@ -50,7 +52,7 @@ IL: [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<IL
    IL_008c: stfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
    IL_0091: ldarg.0
    IL_0092: ldfld System.Boolean Celeste.RotateSpinner::fallOutOfScreen
-   IL_0097: brfalse.s IL_10000
+   IL_0097: brfalse.s IL_10001
    IL_0099: ldarg.0
    IL_009a: ldflda Microsoft.Xna.Framework.Vector2 Celeste.RotateSpinner::center
    IL_009f: ldflda System.Single Microsoft.Xna.Framework.Vector2::Y
@@ -73,13 +75,13 @@ IL: [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<IL
    IL_00d1: ldc.i4.s 32
    IL_00d3: add
    IL_00d4: conv.r4
-   IL_00d5: ble.un.s IL_10000
+   IL_00d5: ble.un.s IL_10001
    IL_00d7: ldarg.0
    IL_00d8: call System.Void Monocle.Entity::RemoveSelf()
- + IL_10000: ldarg.0 @ [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<ILHook>b__0(ILContext)
- + IL_10001: ldc.i4 0 @ [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<ILHook>b__0(ILContext)
+ + IL_10001: ldarg.0 @ [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<ILHook>b__0(ILContext)
  + IL_10002: ldc.i4 0 @ [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<ILHook>b__0(ILContext)
- + IL_10003: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<ILHook>b__0(ILContext)
+ + IL_10003: ldc.i4 0 @ [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<ILHook>b__0(ILContext)
+ + IL_10004: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<ILHook>b__0(ILContext)
        => Invoke: [TASHelper::]Celeste.Mod.TASHelper.Gameplay.MovingEntityTrack+<>c.<Initialize>b__0_2(RotateSpinner)
- + IL_10004: call System.Void MonoMod.Cil.FastDelegateInvokers::InvokeVoidVal1<Celeste.RotateSpinner>(T0,MonoMod.Cil.FastDelegateInvokers/VoidVal1`1<T0>) @ [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<ILHook>b__0(ILContext)
+ + IL_10005: call System.Void MonoMod.Cil.FastDelegateInvokers::InvokeVoidVal1<Celeste.RotateSpinner>(T0,MonoMod.Cil.FastDelegateInvokers/VoidVal1`1<T0>) @ [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<ILHook>b__0(ILContext)
    IL_00dd: ret
