@@ -1,4 +1,5 @@
-IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.DialogCommands.BreakTextBoxCommand.SkipAddNewPage(ILContext)
+IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnAddNewLine(ILContext)
+IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.Commands.BreakTextBoxCommand.SkipAddNewPage(ILContext)
    IL_0000: ldarg.0
    IL_0001: callvirt System.Void Celeste.FancyText::CalcLineWidth()
    IL_0006: ldarg.0
@@ -17,9 +18,9 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.DialogCommands.BreakT
    IL_002b: ldc.i4.1
    IL_002c: add
    IL_002d: stfld System.Int32 Celeste.FancyText/Text::Lines
- + IL_10000: ldarg.0 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.DialogCommands.BreakTextBoxCommand.SkipAddNewPage(ILContext)
- + IL_10001: call System.Boolean Celeste.Mod.MintChocolateHelper.DialogCommands.BreakTextBoxCommand::ShouldSkipAddNewPage(Celeste.FancyText) @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.DialogCommands.BreakTextBoxCommand.SkipAddNewPage(ILContext)
- + IL_10002: brtrue IL_007e @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.DialogCommands.BreakTextBoxCommand.SkipAddNewPage(ILContext)
+ + IL_10000: ldarg.0 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.Commands.BreakTextBoxCommand.SkipAddNewPage(ILContext)
+ + IL_10001: call System.Boolean Celeste.Mod.MintChocolateHelper.CustomDialogCommands.Commands.BreakTextBoxCommand::ShouldSkipAddNewPage(Celeste.FancyText) @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.Commands.BreakTextBoxCommand.SkipAddNewPage(ILContext)
+ + IL_10002: brtrue IL_007e @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.Commands.BreakTextBoxCommand.SkipAddNewPage(ILContext)
    IL_0032: ldarg.0
    IL_0033: ldfld System.Int32 Celeste.FancyText::currentLine
    IL_0038: ldarg.0
@@ -41,12 +42,18 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.DialogCommands.BreakT
    IL_0061: ldarg.0
    IL_0062: ldc.i4.0
    IL_0063: stfld System.Int32 Celeste.FancyText::currentLine
+ + IL_10003: ldarg.0 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnAddNewLine(ILContext)
+ + IL_10004: ldc.i4 6 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnAddNewLine(ILContext)
+ + IL_10005: call System.Void Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks::ParseNode(Celeste.FancyText,Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomCommandTrigger/NodeTypes) @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnAddNewLine(ILContext)
    IL_0068: ldarg.0
    IL_0069: ldfld Celeste.FancyText/Text Celeste.FancyText::group
    IL_006e: ldfld System.Collections.Generic.List`1<Celeste.FancyText/Node> Celeste.FancyText/Text::Nodes
    IL_0073: newobj System.Void Celeste.FancyText/NewPage::.ctor()
    IL_0078: callvirt System.Void System.Collections.Generic.List`1<Celeste.FancyText/Node>::Add(T)
    IL_007d: ret
+ + IL_10006: ldarg.0 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnAddNewLine(ILContext)
+ + IL_10007: ldc.i4 5 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnAddNewLine(ILContext)
+ + IL_10008: call System.Void Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks::ParseNode(Celeste.FancyText,Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomCommandTrigger/NodeTypes) @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnAddNewLine(ILContext)
    IL_007e: ldarg.0
    IL_007f: ldfld Celeste.FancyText/Text Celeste.FancyText::group
    IL_0084: ldfld System.Collections.Generic.List`1<Celeste.FancyText/Node> Celeste.FancyText/Text::Nodes

@@ -4,7 +4,7 @@ IL: {Bitsbolts.Components.FancyTextExt::ILFancyTextParse: Priority: -1}[libbitsb
 IL: {UNKNOWN_DETOUR: Priority: -1}[FemtoHelper::]Celeste.Mod.FemtoHelper.CustomFancyText.ObfuscatedFancyText.ParseObfuscatedCommandHook(ILContext)
 IL: {UNKNOWN_DETOUR: Priority: -1}[PrismaticHelper::]PrismaticHelper.Cutscenes.ParserHooks.ParsePhTriggers(ILContext)
 IL: {UNKNOWN_DETOUR: Priority: -1}[SkinModHelperPlus::]Celeste.Mod.SkinModHelper.SomePatches.ilFancyTextParse(ILContext)
-IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCommands.ParseCommands(ILContext)
+IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
 [V_0] System.String[]
 [V_1] System.String[]
 [V_2] System.Int32
@@ -135,6 +135,9 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCo
    IL_00d3: ldloca.s V_9
    IL_00d5: call System.Boolean System.Single::TryParse(System.String,System.Globalization.NumberStyles,System.IFormatProvider,System.Single&)
    IL_00da: brfalse.s IL_00fe
+ + IL_10000: ldarg.0 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
+ + IL_10001: ldc.i4 3 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
+ + IL_10002: call System.Void Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks::ParseNode(Celeste.FancyText,Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomCommandTrigger/NodeTypes) @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
    IL_00dc: ldarg.0
    IL_00dd: ldfld Celeste.FancyText/Text Celeste.FancyText::group
    IL_00e2: ldfld System.Collections.Generic.List`1<Celeste.FancyText/Node> Celeste.FancyText/Text::Nodes
@@ -243,10 +246,9 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCo
    IL_0226: ldarg.0
    IL_0227: ldc.r4 0
    IL_022c: stfld System.Single Celeste.FancyText::currentPosition
- + IL_10000: ldarg.0 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCommands.ParseCommands(ILContext)
- + IL_10001: ldloc V_7 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCommands.ParseCommands(ILContext)
- + IL_10002: ldloc V_8 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCommands.ParseCommands(ILContext)
- + IL_10003: call System.Void Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCommands::ParseNewPage(Celeste.FancyText,System.String,System.Collections.Generic.List`1<System.String>) @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCommands.ParseCommands(ILContext)
+ + IL_10003: ldarg.0 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
+ + IL_10004: ldc.i4 6 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
+ + IL_10005: call System.Void Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks::ParseNode(Celeste.FancyText,Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomCommandTrigger/NodeTypes) @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
    IL_0231: ldarg.0
    IL_0232: ldfld Celeste.FancyText/Text Celeste.FancyText::group
    IL_0237: ldfld System.Collections.Generic.List`1<Celeste.FancyText/Node> Celeste.FancyText/Text::Nodes
@@ -287,14 +289,14 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCo
    IL_02b0: stfld System.Single Celeste.FancyText::currentDelay
    IL_02b5: br IL_08f1
    IL_02ba: ldloc.s V_7
- + IL_10004: dup @ [libbitsbolts::]Bitsbolts.Components.FancyTextExt.ILFancyTextParse(ILContext)
- + IL_10005: ldarg.0 @ [libbitsbolts::]Bitsbolts.Components.FancyTextExt.ILFancyTextParse(ILContext)
- + IL_10006: ldloc.s V_8 @ [libbitsbolts::]Bitsbolts.Components.FancyTextExt.ILFancyTextParse(ILContext)
- + IL_10007: call System.Void Bitsbolts.Components.FancyTextExt::OnFancyTextParseParam(System.String,Celeste.FancyText,System.Collections.Generic.List`1<System.String>) @ [libbitsbolts::]Bitsbolts.Components.FancyTextExt.ILFancyTextParse(ILContext)
- + IL_10008: ldarg.0 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCommands.ParseCommands(ILContext)
- + IL_10009: ldloc V_7 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCommands.ParseCommands(ILContext)
- + IL_1000a: ldloc V_8 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCommands.ParseCommands(ILContext)
- + IL_1000b: call System.Void Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCommands::AddTriggers(Celeste.FancyText,System.String,System.Collections.Generic.List`1<System.String>) @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCommands.ParseCommands(ILContext)
+ + IL_10006: dup @ [libbitsbolts::]Bitsbolts.Components.FancyTextExt.ILFancyTextParse(ILContext)
+ + IL_10007: ldarg.0 @ [libbitsbolts::]Bitsbolts.Components.FancyTextExt.ILFancyTextParse(ILContext)
+ + IL_10008: ldloc.s V_8 @ [libbitsbolts::]Bitsbolts.Components.FancyTextExt.ILFancyTextParse(ILContext)
+ + IL_10009: call System.Void Bitsbolts.Components.FancyTextExt::OnFancyTextParseParam(System.String,Celeste.FancyText,System.Collections.Generic.List`1<System.String>) @ [libbitsbolts::]Bitsbolts.Components.FancyTextExt.ILFancyTextParse(ILContext)
+ + IL_1000a: ldarg.0 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
+ + IL_1000b: ldloc V_7 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
+ + IL_1000c: ldloc V_8 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
+ + IL_1000d: call System.Void Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks::AddTriggers(Celeste.FancyText,System.String,System.Collections.Generic.List`1<System.String>) @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
    IL_02bc: ldstr "/>>"
    IL_02c1: callvirt System.Boolean System.String::Equals(System.String)
    IL_02c6: brfalse.s IL_02d8
@@ -313,6 +315,9 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCo
    IL_02ef: ldloca.s V_12
    IL_02f1: call System.Boolean System.Enum::TryParse<Celeste.FancyText/Anchors>(System.String,System.Boolean,TEnum&)
    IL_02f6: brfalse IL_08f1
+ + IL_1000e: ldarg.0 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
+ + IL_1000f: ldc.i4 7 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
+ + IL_10010: call System.Void Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks::ParseNode(Celeste.FancyText,Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomCommandTrigger/NodeTypes) @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
    IL_02fb: ldarg.0
    IL_02fc: ldfld Celeste.FancyText/Text Celeste.FancyText::group
    IL_0301: ldfld System.Collections.Generic.List`1<Celeste.FancyText/Node> Celeste.FancyText/Text::Nodes
@@ -348,6 +353,9 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCo
    IL_036a: ldstr "none"
    IL_036f: callvirt System.Boolean System.String::Equals(System.String)
    IL_0374: brfalse.s IL_0394
+ + IL_10011: ldarg.0 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
+ + IL_10012: ldc.i4 2 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
+ + IL_10013: call System.Void Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks::ParseNode(Celeste.FancyText,Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomCommandTrigger/NodeTypes) @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
    IL_0376: newobj System.Void Celeste.FancyText/Portrait::.ctor()
    IL_037b: stloc.s V_13
    IL_037d: ldarg.0
@@ -374,6 +382,9 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCo
    IL_03be: ldelem.ref
    IL_03bf: stloc.s V_13
    IL_03c1: br IL_0498
+ + IL_10014: ldarg.0 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
+ + IL_10015: ldc.i4 2 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
+ + IL_10016: call System.Void Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks::ParseNode(Celeste.FancyText,Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomCommandTrigger/NodeTypes) @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
    IL_03c6: newobj System.Void Celeste.FancyText/Portrait::.ctor()
    IL_03cb: stloc.s V_13
    IL_03cd: ldloc.s V_8
@@ -428,7 +439,7 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCo
    IL_0466: brtrue.s IL_0473
    IL_0468: ldloc.s V_13
    IL_046a: ldloc.s V_15
- + IL_1000c: call System.String Celeste.Mod.SkinModHelper.SomePatches::_findPortraitSkin(System.String) @ [SkinModHelperPlus::]Celeste.Mod.SkinModHelper.SomePatches.ilFancyTextParse(ILContext)
+ + IL_10017: call System.String Celeste.Mod.SkinModHelper.SomePatches::_findPortraitSkin(System.String) @ [SkinModHelperPlus::]Celeste.Mod.SkinModHelper.SomePatches.ilFancyTextParse(ILContext)
    IL_046c: stfld System.String Celeste.FancyText/Portrait::Sprite
    IL_0471: br.s IL_047c
    IL_0473: ldloc.s V_13
@@ -593,6 +604,9 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCo
    IL_066e: ldloc.s V_22
    IL_0670: ldc.i4.0
    IL_0671: blt IL_08f1
+ + IL_10018: ldarg.0 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
+ + IL_10019: ldc.i4 4 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
+ + IL_1001a: call System.Void Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks::ParseNode(Celeste.FancyText,Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomCommandTrigger/NodeTypes) @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FancyTextOnParse(ILContext)
    IL_0676: ldarg.0
    IL_0677: ldfld Celeste.FancyText/Text Celeste.FancyText::group
    IL_067c: ldfld System.Collections.Generic.List`1<Celeste.FancyText/Node> Celeste.FancyText/Text::Nodes
@@ -693,7 +707,7 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCo
    IL_07be: ldloc.s V_7
    IL_07c0: ldstr "s"
    IL_07c5: callvirt System.Boolean System.String::Equals(System.String)
-   IL_07ca: brfalse.s IL_1000d
+   IL_07ca: brfalse.s IL_1001b
    IL_07cc: ldc.i4.1
    IL_07cd: stloc.s V_25
    IL_07cf: ldloc.s V_8
@@ -716,20 +730,20 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Extras.CustomDialogCo
    IL_07f5: add
    IL_07f6: stfld System.Single Celeste.FancyText::currentPosition
    IL_07fb: br IL_08f1
- + IL_1000d: ldarg.0 @ [FemtoHelper::]Celeste.Mod.FemtoHelper.CustomFancyText.ObfuscatedFancyText.ParseObfuscatedCommandHook(ILContext)
- + IL_1000e: ldloc V_7 @ [FemtoHelper::]Celeste.Mod.FemtoHelper.CustomFancyText.ObfuscatedFancyText.ParseObfuscatedCommandHook(ILContext)
- + IL_1000f: ldloc V_8 @ [FemtoHelper::]Celeste.Mod.FemtoHelper.CustomFancyText.ObfuscatedFancyText.ParseObfuscatedCommandHook(ILContext)
- + IL_10010: call System.Boolean Celeste.Mod.FemtoHelper.CustomFancyText.ObfuscatedFancyText::TryMatchObfuscatedCommand(Celeste.FancyText,System.String,System.Collections.Generic.List`1<System.String>) @ [FemtoHelper::]Celeste.Mod.FemtoHelper.CustomFancyText.ObfuscatedFancyText.ParseObfuscatedCommandHook(ILContext)
- + IL_10011: brtrue IL_08f1 @ [FemtoHelper::]Celeste.Mod.FemtoHelper.CustomFancyText.ObfuscatedFancyText.ParseObfuscatedCommandHook(ILContext)
+ + IL_1001b: ldarg.0 @ [FemtoHelper::]Celeste.Mod.FemtoHelper.CustomFancyText.ObfuscatedFancyText.ParseObfuscatedCommandHook(ILContext)
+ + IL_1001c: ldloc V_7 @ [FemtoHelper::]Celeste.Mod.FemtoHelper.CustomFancyText.ObfuscatedFancyText.ParseObfuscatedCommandHook(ILContext)
+ + IL_1001d: ldloc V_8 @ [FemtoHelper::]Celeste.Mod.FemtoHelper.CustomFancyText.ObfuscatedFancyText.ParseObfuscatedCommandHook(ILContext)
+ + IL_1001e: call System.Boolean Celeste.Mod.FemtoHelper.CustomFancyText.ObfuscatedFancyText::TryMatchObfuscatedCommand(Celeste.FancyText,System.String,System.Collections.Generic.List`1<System.String>) @ [FemtoHelper::]Celeste.Mod.FemtoHelper.CustomFancyText.ObfuscatedFancyText.ParseObfuscatedCommandHook(ILContext)
+ + IL_1001f: brtrue IL_08f1 @ [FemtoHelper::]Celeste.Mod.FemtoHelper.CustomFancyText.ObfuscatedFancyText.ParseObfuscatedCommandHook(ILContext)
    IL_0800: ldloc.s V_7
- + IL_10012: ldarg.0 @ [PrismaticHelper::]PrismaticHelper.Cutscenes.ParserHooks.ParsePhTriggers(ILContext)
- + IL_10013: ldloc.s V_7 @ [PrismaticHelper::]PrismaticHelper.Cutscenes.ParserHooks.ParsePhTriggers(ILContext)
- + IL_10014: ldloc.s V_8 @ [PrismaticHelper::]PrismaticHelper.Cutscenes.ParserHooks.ParsePhTriggers(ILContext)
- + IL_10015: ldc.i4 0 @ [PrismaticHelper::]PrismaticHelper.Cutscenes.ParserHooks.ParsePhTriggers(ILContext)
- + IL_10016: ldc.i4 0 @ [PrismaticHelper::]PrismaticHelper.Cutscenes.ParserHooks.ParsePhTriggers(ILContext)
- + IL_10017: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [PrismaticHelper::]PrismaticHelper.Cutscenes.ParserHooks.ParsePhTriggers(ILContext)
+ + IL_10020: ldarg.0 @ [PrismaticHelper::]PrismaticHelper.Cutscenes.ParserHooks.ParsePhTriggers(ILContext)
+ + IL_10021: ldloc.s V_7 @ [PrismaticHelper::]PrismaticHelper.Cutscenes.ParserHooks.ParsePhTriggers(ILContext)
+ + IL_10022: ldloc.s V_8 @ [PrismaticHelper::]PrismaticHelper.Cutscenes.ParserHooks.ParsePhTriggers(ILContext)
+ + IL_10023: ldc.i4 0 @ [PrismaticHelper::]PrismaticHelper.Cutscenes.ParserHooks.ParsePhTriggers(ILContext)
+ + IL_10024: ldc.i4 0 @ [PrismaticHelper::]PrismaticHelper.Cutscenes.ParserHooks.ParsePhTriggers(ILContext)
+ + IL_10025: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [PrismaticHelper::]PrismaticHelper.Cutscenes.ParserHooks.ParsePhTriggers(ILContext)
        => Invoke: [PrismaticHelper::]PrismaticHelper.Cutscenes.ParserHooks+<>c.<ParsePhTriggers>b__6_0(FancyText,String,List`1)
- + IL_10018: call System.Void MonoMod.Cil.FastDelegateInvokers::InvokeVoidVal3<Celeste.FancyText,System.String,System.Collections.Generic.List`1<System.String>>(T0,T1,T2,MonoMod.Cil.FastDelegateInvokers/VoidVal3`3<T0,T1,T2>) @ [PrismaticHelper::]PrismaticHelper.Cutscenes.ParserHooks.ParsePhTriggers(ILContext)
+ + IL_10026: call System.Void MonoMod.Cil.FastDelegateInvokers::InvokeVoidVal3<Celeste.FancyText,System.String,System.Collections.Generic.List`1<System.String>>(T0,T1,T2,MonoMod.Cil.FastDelegateInvokers/VoidVal3`3<T0,T1,T2>) @ [PrismaticHelper::]PrismaticHelper.Cutscenes.ParserHooks.ParsePhTriggers(ILContext)
    IL_0802: ldstr "savedata"
    IL_0807: callvirt System.Boolean System.String::Equals(System.String)
    IL_080c: brfalse IL_08f1

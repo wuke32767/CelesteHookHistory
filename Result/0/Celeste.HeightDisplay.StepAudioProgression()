@@ -1,0 +1,46 @@
+On{oS9w/M07EEk}: [BreadHelper::]Celeste.Mod.BreadHelper.Entities.SummitTransitionMusicController.NoAudioProgression(orig_StepAudioProgression,HeightDisplay)
+[V_0] Celeste.Session
+[V_1] System.Int32
+   IL_0000: ldarg.0
+   IL_0001: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_0006: isinst Celeste.Level
+   IL_000b: ldfld Celeste.Session Celeste.Level::Session
+   IL_0010: stloc.0
+   IL_0011: ldarg.0
+   IL_0012: ldfld System.Boolean Celeste.HeightDisplay::setAudioProgression
+   IL_0017: brtrue.s IL_0077
+   IL_0019: ldarg.0
+   IL_001a: ldfld System.Int32 Celeste.HeightDisplay::index
+   IL_001f: ldc.i4.0
+   IL_0020: blt.s IL_0077
+   IL_0022: ldloc.0
+   IL_0023: ldflda Celeste.AreaKey Celeste.Session::Area
+   IL_0028: ldfld Celeste.AreaMode Celeste.AreaKey::Mode
+   IL_002d: brtrue.s IL_0077
+   IL_002f: ldarg.0
+   IL_0030: ldc.i4.1
+   IL_0031: stfld System.Boolean Celeste.HeightDisplay::setAudioProgression
+   IL_0036: ldarg.0
+   IL_0037: ldfld System.Int32 Celeste.HeightDisplay::index
+   IL_003c: ldc.i4.1
+   IL_003d: add
+   IL_003e: stloc.1
+   IL_003f: ldloc.1
+   IL_0040: ldc.i4.5
+   IL_0041: bgt.s IL_0056
+   IL_0043: ldloc.0
+   IL_0044: ldfld Celeste.AudioState Celeste.Session::Audio
+   IL_0049: ldfld Celeste.AudioTrackState Celeste.AudioState::Music
+   IL_004e: ldloc.1
+   IL_004f: callvirt System.Void Celeste.AudioTrackState::set_Progress(System.Int32)
+   IL_0054: br.s IL_006b
+   IL_0056: ldloc.0
+   IL_0057: ldfld Celeste.AudioState Celeste.Session::Audio
+   IL_005c: ldfld Celeste.AudioTrackState Celeste.AudioState::Music
+   IL_0061: ldstr "event:/music/lvl7/final_ascent"
+   IL_0066: callvirt System.Void Celeste.AudioTrackState::set_Event(System.String)
+   IL_006b: ldloc.0
+   IL_006c: ldfld Celeste.AudioState Celeste.Session::Audio
+   IL_0071: ldc.i4.0
+   IL_0072: callvirt System.Void Celeste.AudioState::Apply(System.Boolean)
+   IL_0077: ret
