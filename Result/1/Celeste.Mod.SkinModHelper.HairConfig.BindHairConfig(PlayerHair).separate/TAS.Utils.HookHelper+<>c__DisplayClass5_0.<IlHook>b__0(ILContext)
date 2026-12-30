@@ -1,0 +1,208 @@
+[V_0] Celeste.Mod.SkinModHelper.HairConfig
+[V_1] System.String
+[V_2] System.Boolean
+[V_3] System.String
+[V_4] System.Boolean
+[V_5] System.Boolean
+[V_6] System.Boolean
+[V_7] Celeste.Mod.ModAsset
+[V_8] System.Collections.Generic.List`1<Monocle.MTexture>
+[V_9] System.Collections.Generic.List`1<Monocle.MTexture>
+[V_10] System.Boolean
+[V_11] System.Boolean
+[V_12] Celeste.Mod.SkinModHelper.HairConfig
+   IL_0000: nop
+   IL_0001: ldarg.0
+   IL_0002: ldfld Celeste.PlayerSprite Celeste.PlayerHair::Sprite
+ + IL_10000: call Monocle.Sprite TAS.Gameplay.DesyncFix.SkinModFix::<Initialize>g__CorrectVisualSprite|9_8(Monocle.Sprite) @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
+   IL_0007: ldloca.s V_1
+   IL_0009: call System.Boolean Celeste.Mod.SkinModHelper.PlayerSkinSystem::OldConfigCheck(Celeste.PlayerSprite,System.String&)
+   IL_000e: stloc.2
+   IL_000f: ldloc.2
+   IL_0010: brfalse IL_0107
+   IL_0015: nop
+   IL_0016: newobj System.Void Celeste.Mod.SkinModHelper.HairConfig::.ctor()
+   IL_001b: stloc.0
+   IL_001c: ldloc.0
+   IL_001d: ldarg.0
+   IL_001e: stfld Celeste.PlayerHair Celeste.Mod.SkinModHelper.HairConfig::attached
+   IL_0023: ldloc.0
+   IL_0024: ldarg.0
+   IL_0025: ldfld Celeste.PlayerSprite Celeste.PlayerHair::Sprite
+ + IL_10001: call Monocle.Sprite TAS.Gameplay.DesyncFix.SkinModFix::<Initialize>g__CorrectVisualSprite|9_8(Monocle.Sprite) @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
+   IL_002a: call System.String Celeste.Mod.SkinModHelper.SkinsSystem::getAnimationRootPath(System.Object)
+   IL_002f: stfld System.String Celeste.Mod.SkinModHelper.HairConfig::SourcePath
+   IL_0034: ldsfld System.Collections.Generic.Dictionary`2<System.String,Celeste.Mod.SkinModHelper.SkinModHelperConfig> Celeste.Mod.SkinModHelper.SkinsSystem::OtherskinConfigs
+   IL_0039: ldloc.1
+   IL_003a: callvirt TValue System.Collections.Generic.Dictionary`2<System.String,Celeste.Mod.SkinModHelper.SkinModHelperConfig>::get_Item(TKey)
+   IL_003f: callvirt System.String Celeste.Mod.SkinModHelper.SkinModHelperConfig::get_OtherSprite_ExPath()
+   IL_0044: ldstr "/characters/player/"
+   IL_0049: call System.String System.String::Concat(System.String,System.String)
+   IL_004e: stloc.3
+   IL_004f: ldsfld Monocle.Atlas Celeste.GFX::Game
+   IL_0054: ldloc.3
+   IL_0055: ldstr "bangs"
+   IL_005a: call System.String System.String::Concat(System.String,System.String)
+   IL_005f: callvirt System.Boolean Monocle.Atlas::HasAtlasSubtextures(System.String)
+   IL_0064: stloc.s V_4
+   IL_0066: ldloc.s V_4
+   IL_0068: brfalse.s IL_0087
+   IL_006a: nop
+   IL_006b: ldloc.0
+   IL_006c: ldsfld Monocle.Atlas Celeste.GFX::Game
+   IL_0071: ldloc.3
+   IL_0072: ldstr "bangs"
+   IL_0077: call System.String System.String::Concat(System.String,System.String)
+   IL_007c: callvirt System.Collections.Generic.List`1<Monocle.MTexture> Monocle.Atlas::GetAtlasSubtextures(System.String)
+   IL_0081: stfld System.Collections.Generic.List`1<Monocle.MTexture> Celeste.Mod.SkinModHelper.HairConfig::new_bangs
+   IL_0086: nop
+   IL_0087: ldsfld Monocle.Atlas Celeste.GFX::Game
+   IL_008c: ldloc.3
+   IL_008d: ldstr "hair"
+   IL_0092: call System.String System.String::Concat(System.String,System.String)
+   IL_0097: callvirt System.Boolean Monocle.Atlas::HasAtlasSubtextures(System.String)
+   IL_009c: stloc.s V_5
+   IL_009e: ldloc.s V_5
+   IL_00a0: brfalse.s IL_00bd
+   IL_00a2: ldloc.0
+   IL_00a3: ldsfld Monocle.Atlas Celeste.GFX::Game
+   IL_00a8: ldloc.3
+   IL_00a9: ldstr "hair"
+   IL_00ae: call System.String System.String::Concat(System.String,System.String)
+   IL_00b3: callvirt System.Collections.Generic.List`1<Monocle.MTexture> Monocle.Atlas::GetAtlasSubtextures(System.String)
+   IL_00b8: stfld System.Collections.Generic.List`1<Monocle.MTexture> Celeste.Mod.SkinModHelper.HairConfig::new_hairs
+   IL_00bd: ldarg.0
+   IL_00be: callvirt Monocle.Entity Monocle.Component::get_Entity()
+   IL_00c3: isinst Celeste.Player
+   IL_00c8: ldnull
+   IL_00c9: cgt.un
+   IL_00cb: stloc.s V_6
+   IL_00cd: ldloc.s V_6
+   IL_00cf: brfalse.s IL_0101
+   IL_00d1: nop
+   IL_00d2: ldloc.0
+   IL_00d3: ldsfld System.Collections.Generic.Dictionary`2<System.String,Celeste.Mod.SkinModHelper.SkinModHelperOldConfig> Celeste.Mod.SkinModHelper.SkinsSystem::OtherskinOldConfig
+   IL_00d8: ldloc.1
+   IL_00d9: callvirt TValue System.Collections.Generic.Dictionary`2<System.String,Celeste.Mod.SkinModHelper.SkinModHelperOldConfig>::get_Item(TKey)
+   IL_00de: callvirt System.Collections.Generic.List`1<Celeste.Mod.SkinModHelper.SkinModHelperOldConfig/HairColor> Celeste.Mod.SkinModHelper.SkinModHelperOldConfig::get_HairColors()
+   IL_00e3: dup
+   IL_00e4: brtrue.s IL_00ec
+   IL_00e6: pop
+   IL_00e7: newobj System.Void System.Collections.Generic.List`1<Celeste.Mod.SkinModHelper.SkinModHelperOldConfig/HairColor>::.ctor()
+   IL_00ec: stfld System.Collections.Generic.List`1<Celeste.Mod.SkinModHelper.SkinModHelperOldConfig/HairColor> Celeste.Mod.SkinModHelper.HairConfig::oldHairColors
+   IL_00f1: ldloc.0
+   IL_00f2: ldc.i4.0
+   IL_00f3: callvirt System.Void Celeste.Mod.SkinModHelper.HairConfig::set_HairFlash(System.Boolean)
+   IL_00f8: nop
+   IL_00f9: ldloc.0
+   IL_00fa: callvirt System.Void Celeste.Mod.SkinModHelper.HairConfig::Old_BuildHairColors()
+   IL_00ff: nop
+   IL_0100: nop
+   IL_0101: nop
+   IL_0102: br IL_01cb
+   IL_0107: nop
+   IL_0108: ldarg.0
+   IL_0109: ldfld Celeste.PlayerSprite Celeste.PlayerHair::Sprite
+ + IL_10002: call Monocle.Sprite TAS.Gameplay.DesyncFix.SkinModFix::<Initialize>g__CorrectVisualSprite|9_8(Monocle.Sprite) @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
+   IL_010e: ldstr "skinConfig/HairConfig"
+   IL_0113: call Celeste.Mod.ModAsset Celeste.Mod.SkinModHelper.SkinsSystem::GetAssetOnSprite<Celeste.Mod.AssetTypeYaml>(Monocle.Image,System.String)
+   IL_0118: stloc.s V_7
+   IL_011a: ldloc.s V_7
+   IL_011c: call T Celeste.Mod.SkinModHelper.SkinsSystem::AssetIntoConfig<Celeste.Mod.SkinModHelper.HairConfig>(Celeste.Mod.ModAsset)
+   IL_0121: dup
+   IL_0122: brtrue.s IL_012a
+   IL_0124: pop
+   IL_0125: newobj System.Void Celeste.Mod.SkinModHelper.HairConfig::.ctor()
+   IL_012a: stloc.0
+   IL_012b: ldloc.0
+   IL_012c: ldloc.s V_7
+   IL_012e: stfld Celeste.Mod.ModAsset Celeste.Mod.SkinModHelper.HairConfig::Source
+   IL_0133: ldloc.0
+   IL_0134: ldarg.0
+   IL_0135: stfld Celeste.PlayerHair Celeste.Mod.SkinModHelper.HairConfig::attached
+   IL_013a: ldloc.0
+   IL_013b: ldarg.0
+   IL_013c: ldfld Celeste.PlayerSprite Celeste.PlayerHair::Sprite
+ + IL_10003: call Monocle.Sprite TAS.Gameplay.DesyncFix.SkinModFix::<Initialize>g__CorrectVisualSprite|9_8(Monocle.Sprite) @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
+   IL_0141: call System.String Celeste.Mod.SkinModHelper.SkinsSystem::getAnimationRootPath(System.Object)
+   IL_0146: stfld System.String Celeste.Mod.SkinModHelper.HairConfig::SourcePath
+   IL_014b: ldarg.0
+   IL_014c: ldfld Celeste.PlayerSprite Celeste.PlayerHair::Sprite
+ + IL_10004: call Monocle.Sprite TAS.Gameplay.DesyncFix.SkinModFix::<Initialize>g__CorrectVisualSprite|9_8(Monocle.Sprite) @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
+   IL_0151: ldstr "bangs"
+   IL_0156: ldloca.s V_8
+   IL_0158: call System.Boolean Celeste.Mod.SkinModHelper.SkinsSystem::GetTexturesOnSprite(Monocle.Image,System.String,System.Collections.Generic.List`1<Monocle.MTexture>&)
+   IL_015d: brfalse.s IL_0178
+   IL_015f: ldloc.s V_8
+   IL_0161: ldc.i4.0
+   IL_0162: callvirt T System.Collections.Generic.List`1<Monocle.MTexture>::get_Item(System.Int32)
+   IL_0167: callvirt System.String System.Object::ToString()
+   IL_016c: ldstr "characters/player/bangs00"
+   IL_0171: call System.Boolean System.String::op_Inequality(System.String,System.String)
+   IL_0176: br.s IL_0179
+   IL_0178: ldc.i4.0
+   IL_0179: stloc.s V_10
+   IL_017b: ldloc.s V_10
+   IL_017d: brfalse.s IL_0187
+   IL_017f: ldloc.0
+   IL_0180: ldloc.s V_8
+   IL_0182: stfld System.Collections.Generic.List`1<Monocle.MTexture> Celeste.Mod.SkinModHelper.HairConfig::new_bangs
+   IL_0187: ldarg.0
+   IL_0188: ldfld Celeste.PlayerSprite Celeste.PlayerHair::Sprite
+ + IL_10005: call Monocle.Sprite TAS.Gameplay.DesyncFix.SkinModFix::<Initialize>g__CorrectVisualSprite|9_8(Monocle.Sprite) @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
+   IL_018d: ldstr "hair"
+   IL_0192: ldloca.s V_9
+   IL_0194: call System.Boolean Celeste.Mod.SkinModHelper.SkinsSystem::GetTexturesOnSprite(Monocle.Image,System.String,System.Collections.Generic.List`1<Monocle.MTexture>&)
+   IL_0199: brfalse.s IL_01b4
+   IL_019b: ldloc.s V_9
+   IL_019d: ldc.i4.0
+   IL_019e: callvirt T System.Collections.Generic.List`1<Monocle.MTexture>::get_Item(System.Int32)
+   IL_01a3: callvirt System.String System.Object::ToString()
+   IL_01a8: ldstr "characters/player/hair00"
+   IL_01ad: call System.Boolean System.String::op_Inequality(System.String,System.String)
+   IL_01b2: br.s IL_01b5
+   IL_01b4: ldc.i4.0
+   IL_01b5: stloc.s V_11
+   IL_01b7: ldloc.s V_11
+   IL_01b9: brfalse.s IL_01c3
+   IL_01bb: ldloc.0
+   IL_01bc: ldloc.s V_9
+   IL_01be: stfld System.Collections.Generic.List`1<Monocle.MTexture> Celeste.Mod.SkinModHelper.HairConfig::new_hairs
+   IL_01c3: ldloc.0
+   IL_01c4: callvirt System.Void Celeste.Mod.SkinModHelper.HairConfig::InitAttrsWithDashes()
+   IL_01c9: nop
+   IL_01ca: nop
+   IL_01cb: ldarg.0
+   IL_01cc: ldloc.0
+   IL_01cd: callvirt System.String Celeste.Mod.SkinModHelper.HairConfig::get_OutlineColor()
+   IL_01d2: call System.Boolean Celeste.Mod.SkinModHelper.SkinsSystem::RGBA_IsMatch(System.String)
+   IL_01d7: brtrue.s IL_01e0
+   IL_01d9: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::get_Black()
+   IL_01de: br.s IL_01eb
+   IL_01e0: ldloc.0
+   IL_01e1: callvirt System.String Celeste.Mod.SkinModHelper.HairConfig::get_OutlineColor()
+   IL_01e6: call Microsoft.Xna.Framework.Color Monocle.Calc::HexToColorWithAlpha(System.String)
+   IL_01eb: stfld Microsoft.Xna.Framework.Color Celeste.PlayerHair::Border
+   IL_01f0: ldloc.0
+   IL_01f1: ldarg.0
+   IL_01f2: callvirt Monocle.Entity Monocle.Component::get_Entity()
+   IL_01f7: ldarg.0
+   IL_01f8: ldfld Celeste.PlayerSprite Celeste.PlayerHair::Sprite
+ + IL_10006: call Monocle.Sprite TAS.Gameplay.DesyncFix.SkinModFix::<Initialize>g__CorrectVisualSprite|9_8(Monocle.Sprite) @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
+   IL_01fd: call System.Nullable`1<System.Int32> Celeste.Mod.SkinModHelper.PlayerSkinSystem::GetDashCount(Monocle.Entity,Celeste.PlayerSprite)
+   IL_0202: stfld System.Nullable`1<System.Int32> Celeste.Mod.SkinModHelper.HairConfig::lastDashes
+   IL_0207: ldloc.0
+   IL_0208: ldarg.0
+   IL_0209: ldfld Celeste.PlayerSprite Celeste.PlayerHair::Sprite
+ + IL_10007: call Monocle.Sprite TAS.Gameplay.DesyncFix.SkinModFix::<Initialize>g__CorrectVisualSprite|9_8(Monocle.Sprite) @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
+   IL_020e: stfld Celeste.PlayerSprite Celeste.Mod.SkinModHelper.HairConfig::LastCheckedSprite
+   IL_0213: ldsfld System.Runtime.CompilerServices.ConditionalWeakTable`2<Celeste.PlayerHair,Celeste.Mod.SkinModHelper.HairConfig> Celeste.Mod.SkinModHelper.HairConfig::_Instance
+   IL_0218: ldarg.0
+   IL_0219: ldloc.0
+   IL_021a: callvirt System.Void System.Runtime.CompilerServices.ConditionalWeakTable`2<Celeste.PlayerHair,Celeste.Mod.SkinModHelper.HairConfig>::AddOrUpdate(TKey,TValue)
+   IL_021f: nop
+   IL_0220: ldloc.0
+   IL_0221: stloc.s V_12
+   IL_0223: br.s IL_0225
+   IL_0225: ldloc.s V_12
+   IL_0227: ret

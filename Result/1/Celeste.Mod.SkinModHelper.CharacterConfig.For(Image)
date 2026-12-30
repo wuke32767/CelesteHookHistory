@@ -1,17 +1,18 @@
 IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
         [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass6_0.<IlHook>b__0(ILContext)
 [V_0] Celeste.Mod.SkinModHelper.CharacterConfig
-[V_1] System.Boolean
-[V_2] Monocle.Sprite
-[V_3] System.Boolean
-[V_4] System.Collections.Generic.List`1<System.Object>
-[V_5] System.String
-[V_6] System.Boolean
+[V_1] Monocle.Entity
+[V_2] System.Boolean
+[V_3] Monocle.Sprite
+[V_4] System.Boolean
+[V_5] System.Collections.Generic.List`1<System.Object>
+[V_6] System.String
 [V_7] System.Boolean
-[V_8] Monocle.Sprite
-[V_9] System.Boolean
+[V_8] System.Boolean
+[V_9] Monocle.Sprite
 [V_10] System.Boolean
-[V_11] Celeste.Mod.SkinModHelper.CharacterConfig
+[V_11] System.Boolean
+[V_12] Celeste.Mod.SkinModHelper.CharacterConfig
  + IL_10000: ldarg target @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
  + IL_10001: call Monocle.Sprite TAS.Gameplay.DesyncFix.SkinModFix::<Initialize>g__CorrectVisualSprite|9_8(Monocle.Sprite) @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
  + IL_10002: starg target @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
@@ -22,15 +23,15 @@ IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHo
    IL_0009: callvirt System.Boolean System.Runtime.CompilerServices.ConditionalWeakTable`2<Monocle.Image,Celeste.Mod.SkinModHelper.CharacterConfig>::TryGetValue(TKey,TValue&)
    IL_000e: ldc.i4.0
    IL_000f: ceq
-   IL_0011: stloc.1
-   IL_0012: ldloc.1
+   IL_0011: stloc.2
+   IL_0012: ldloc.2
    IL_0013: brfalse.s IL_0020
    IL_0015: nop
    IL_0016: ldarg.0
    IL_0017: call Celeste.Mod.SkinModHelper.CharacterConfig Celeste.Mod.SkinModHelper.CharacterConfig::BindCharacterConfig(Monocle.Image)
    IL_001c: stloc.0
    IL_001d: nop
-   IL_001e: br.s IL_0088
+   IL_001e: br.s IL_008a
    IL_0020: ldloc.0
    IL_0021: ldfld Monocle.MTexture Celeste.Mod.SkinModHelper.CharacterConfig::LastCheckedTexture
    IL_0026: ldarg.0
@@ -38,12 +39,12 @@ IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHo
    IL_002c: beq.s IL_004d
    IL_002e: ldarg.0
    IL_002f: isinst Monocle.Sprite
-   IL_0034: stloc.2
-   IL_0035: ldloc.2
+   IL_0034: stloc.3
+   IL_0035: ldloc.3
    IL_0036: brfalse.s IL_004a
    IL_0038: ldsfld System.Runtime.CompilerServices.ConditionalWeakTable`2<Monocle.Sprite,System.Collections.Generic.List`1<System.Object>> Celeste.Mod.SkinModHelper.SkinsSystem::SpriteDataCache
-   IL_003d: ldloc.2
-   IL_003e: ldloca.s V_4
+   IL_003d: ldloc.3
+   IL_003e: ldloca.s V_5
    IL_0040: callvirt System.Boolean System.Runtime.CompilerServices.ConditionalWeakTable`2<Monocle.Sprite,System.Collections.Generic.List`1<System.Object>>::TryGetValue(TKey,TValue&)
    IL_0045: ldc.i4.0
    IL_0046: ceq
@@ -51,90 +52,92 @@ IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHo
    IL_004a: ldc.i4.1
    IL_004b: br.s IL_004e
    IL_004d: ldc.i4.0
-   IL_004e: stloc.3
-   IL_004f: ldloc.3
-   IL_0050: brfalse.s IL_0088
-   IL_0052: nop
-   IL_0053: ldarg.0
-   IL_0054: call System.String Celeste.Mod.SkinModHelper.SkinsSystem::getAnimationRootPath(System.Object)
-   IL_0059: stloc.s V_5
-   IL_005b: ldloc.0
-   IL_005c: ldfld System.String Celeste.Mod.SkinModHelper.CharacterConfig::SourcePath
-   IL_0061: ldloc.s V_5
-   IL_0063: call System.Boolean System.String::op_Equality(System.String,System.String)
-   IL_0068: stloc.s V_6
-   IL_006a: ldloc.s V_6
-   IL_006c: brfalse.s IL_007e
-   IL_006e: nop
-   IL_006f: ldloc.0
-   IL_0070: ldarg.0
-   IL_0071: ldfld Monocle.MTexture Monocle.Image::Texture
-   IL_0076: stfld Monocle.MTexture Celeste.Mod.SkinModHelper.CharacterConfig::LastCheckedTexture
-   IL_007b: nop
-   IL_007c: br.s IL_0087
-   IL_007e: nop
-   IL_007f: ldarg.0
-   IL_0080: call Celeste.Mod.SkinModHelper.CharacterConfig Celeste.Mod.SkinModHelper.CharacterConfig::BindCharacterConfig(Monocle.Image)
-   IL_0085: stloc.0
-   IL_0086: nop
-   IL_0087: nop
-   IL_0088: ldarg.0
-   IL_0089: callvirt Monocle.Entity Monocle.Component::get_Entity()
-   IL_008e: ldloc.0
-   IL_008f: ldfld Monocle.Entity Celeste.Mod.SkinModHelper.CharacterConfig::lastEntity
-   IL_0094: ceq
-   IL_0096: ldc.i4.0
-   IL_0097: ceq
-   IL_0099: stloc.s V_7
-   IL_009b: ldloc.s V_7
-   IL_009d: brfalse.s IL_0107
-   IL_009f: nop
-   IL_00a0: ldloc.0
-   IL_00a1: ldarg.0
-   IL_00a2: callvirt Monocle.Entity Monocle.Component::get_Entity()
-   IL_00a7: stfld Monocle.Entity Celeste.Mod.SkinModHelper.CharacterConfig::lastEntity
-   IL_00ac: ldarg.0
-   IL_00ad: isinst Monocle.Sprite
-   IL_00b2: stloc.s V_8
-   IL_00b4: ldloc.s V_8
-   IL_00b6: brfalse.s IL_00d0
-   IL_00b8: ldloc.s V_8
-   IL_00ba: ldarg.0
-   IL_00bb: callvirt Monocle.Entity Monocle.Component::get_Entity()
-   IL_00c0: dup
-   IL_00c1: brtrue.s IL_00c7
-   IL_00c3: pop
-   IL_00c4: ldnull
-   IL_00c5: br.s IL_00cc
-   IL_00c7: callvirt T Monocle.Entity::Get<Monocle.Sprite>()
-   IL_00cc: ceq
-   IL_00ce: br.s IL_00d1
-   IL_00d0: ldc.i4.0
-   IL_00d1: stloc.s V_9
-   IL_00d3: ldloc.s V_9
-   IL_00d5: brfalse.s IL_00de
-   IL_00d7: ldloc.0
-   IL_00d8: callvirt System.Void Celeste.Mod.SkinModHelper.CharacterConfig::ParticleModifyRefresh()
-   IL_00dd: nop
-   IL_00de: ldloc.0
-   IL_00df: callvirt System.Collections.Generic.List`1<Celeste.Mod.SkinModHelper.CharacterConfig/Tweak> Celeste.Mod.SkinModHelper.CharacterConfig::get_EntityTweaks()
-   IL_00e4: ldnull
-   IL_00e5: cgt.un
-   IL_00e7: stloc.s V_10
-   IL_00e9: ldloc.s V_10
-   IL_00eb: brfalse.s IL_0106
-   IL_00ed: ldloc.0
-   IL_00ee: ldarg.0
-   IL_00ef: callvirt Monocle.Entity Monocle.Component::get_Entity()
-   IL_00f4: ldloc.0
-   IL_00f5: callvirt System.Collections.Generic.List`1<Celeste.Mod.SkinModHelper.CharacterConfig/Tweak> Celeste.Mod.SkinModHelper.CharacterConfig::get_EntityTweaks()
-   IL_00fa: ldloc.0
-   IL_00fb: ldfld System.Boolean Celeste.Mod.SkinModHelper.CharacterConfig::TweaksTEST
-   IL_0100: callvirt System.Void Celeste.Mod.SkinModHelper.CharacterConfig::ValuesTweak(System.Object,System.Collections.Generic.List`1<Celeste.Mod.SkinModHelper.CharacterConfig/Tweak>,System.Boolean)
-   IL_0105: nop
-   IL_0106: nop
-   IL_0107: ldloc.0
-   IL_0108: stloc.s V_11
-   IL_010a: br.s IL_010c
-   IL_010c: ldloc.s V_11
-   IL_010e: ret
+   IL_004e: stloc.s V_4
+   IL_0050: ldloc.s V_4
+   IL_0052: brfalse.s IL_008a
+   IL_0054: nop
+   IL_0055: ldarg.0
+   IL_0056: call System.String Celeste.Mod.SkinModHelper.SkinsSystem::getAnimationRootPath(System.Object)
+   IL_005b: stloc.s V_6
+   IL_005d: ldloc.0
+   IL_005e: ldfld System.String Celeste.Mod.SkinModHelper.CharacterConfig::SourcePath
+   IL_0063: ldloc.s V_6
+   IL_0065: call System.Boolean System.String::op_Equality(System.String,System.String)
+   IL_006a: stloc.s V_7
+   IL_006c: ldloc.s V_7
+   IL_006e: brfalse.s IL_0080
+   IL_0070: nop
+   IL_0071: ldloc.0
+   IL_0072: ldarg.0
+   IL_0073: ldfld Monocle.MTexture Monocle.Image::Texture
+   IL_0078: stfld Monocle.MTexture Celeste.Mod.SkinModHelper.CharacterConfig::LastCheckedTexture
+   IL_007d: nop
+   IL_007e: br.s IL_0089
+   IL_0080: nop
+   IL_0081: ldarg.0
+   IL_0082: call Celeste.Mod.SkinModHelper.CharacterConfig Celeste.Mod.SkinModHelper.CharacterConfig::BindCharacterConfig(Monocle.Image)
+   IL_0087: stloc.0
+   IL_0088: nop
+   IL_0089: nop
+   IL_008a: ldarg.0
+   IL_008b: callvirt Monocle.Entity Monocle.Component::get_Entity()
+   IL_0090: stloc.1
+   IL_0091: ldloc.1
+   IL_0092: brfalse.s IL_00a2
+   IL_0094: ldloc.0
+   IL_0095: ldfld Monocle.Entity Celeste.Mod.SkinModHelper.CharacterConfig::lastEntity
+   IL_009a: ldloc.1
+   IL_009b: ceq
+   IL_009d: ldc.i4.0
+   IL_009e: ceq
+   IL_00a0: br.s IL_00a3
+   IL_00a2: ldc.i4.0
+   IL_00a3: stloc.s V_8
+   IL_00a5: ldloc.s V_8
+   IL_00a7: brfalse.s IL_00ff
+   IL_00a9: nop
+   IL_00aa: ldloc.0
+   IL_00ab: ldloc.1
+   IL_00ac: stfld Monocle.Entity Celeste.Mod.SkinModHelper.CharacterConfig::lastEntity
+   IL_00b1: ldarg.0
+   IL_00b2: isinst Monocle.Sprite
+   IL_00b7: stloc.s V_9
+   IL_00b9: ldloc.s V_9
+   IL_00bb: brfalse.s IL_00c9
+   IL_00bd: ldloc.s V_9
+   IL_00bf: ldloc.1
+   IL_00c0: callvirt T Monocle.Entity::Get<Monocle.Sprite>()
+   IL_00c5: ceq
+   IL_00c7: br.s IL_00ca
+   IL_00c9: ldc.i4.0
+   IL_00ca: stloc.s V_10
+   IL_00cc: ldloc.s V_10
+   IL_00ce: brfalse.s IL_00fe
+   IL_00d0: nop
+   IL_00d1: ldloc.0
+   IL_00d2: callvirt System.Void Celeste.Mod.SkinModHelper.CharacterConfig::ParticleModifyRefresh()
+   IL_00d7: nop
+   IL_00d8: ldloc.0
+   IL_00d9: callvirt System.Collections.Generic.List`1<Celeste.Mod.SkinModHelper.CharacterConfig/Tweak> Celeste.Mod.SkinModHelper.CharacterConfig::get_EntityTweaks()
+   IL_00de: ldnull
+   IL_00df: cgt.un
+   IL_00e1: stloc.s V_11
+   IL_00e3: ldloc.s V_11
+   IL_00e5: brfalse.s IL_00fd
+   IL_00e7: nop
+   IL_00e8: ldloc.0
+   IL_00e9: ldloc.1
+   IL_00ea: ldloc.0
+   IL_00eb: callvirt System.Collections.Generic.List`1<Celeste.Mod.SkinModHelper.CharacterConfig/Tweak> Celeste.Mod.SkinModHelper.CharacterConfig::get_EntityTweaks()
+   IL_00f0: ldloc.0
+   IL_00f1: ldfld System.Boolean Celeste.Mod.SkinModHelper.CharacterConfig::TweaksTEST
+   IL_00f6: callvirt System.Void Celeste.Mod.SkinModHelper.CharacterConfig::ValuesTweak(System.Object,System.Collections.Generic.List`1<Celeste.Mod.SkinModHelper.CharacterConfig/Tweak>,System.Boolean)
+   IL_00fb: nop
+   IL_00fc: nop
+   IL_00fd: nop
+   IL_00fe: nop
+   IL_00ff: ldloc.0
+   IL_0100: stloc.s V_12
+   IL_0102: br.s IL_0104
+   IL_0104: ldloc.s V_12
+   IL_0106: ret
