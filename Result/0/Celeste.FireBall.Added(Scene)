@@ -1,0 +1,86 @@
+IL: [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<ILHook>b__0(ILContext)
+        [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass6_0.<ILHook>b__0(ILContext)
+[V_0] System.Int32
+   IL_0000: ldarg.0
+   IL_0001: ldarg.1
+   IL_0002: call System.Void Monocle.Entity::Added(Monocle.Scene)
+   IL_0007: ldarg.0
+   IL_0008: ldarg.0
+   IL_0009: call !!0 Monocle.Entity::SceneAs<Celeste.Level>()
+   IL_000e: callvirt Celeste.Session/CoreModes Celeste.Level::get_CoreMode()
+   IL_0013: ldc.i4.2
+   IL_0014: beq.s IL_001e
+   IL_0016: ldarg.0
+   IL_0017: ldfld System.Boolean Celeste.FireBall::notCoreMode
+   IL_001c: br.s IL_001f
+   IL_001e: ldc.i4.1
+   IL_001f: stfld System.Boolean Celeste.FireBall::iceMode
+   IL_0024: ldarg.0
+   IL_0025: ldarg.0
+   IL_0026: ldfld System.Boolean Celeste.FireBall::iceMode
+   IL_002b: ldc.i4.0
+   IL_002c: ceq
+   IL_002e: conv.r4
+   IL_002f: stfld System.Single Celeste.FireBall::speedMult
+   IL_0034: ldarg.0
+   IL_0035: ldfld Monocle.Sprite Celeste.FireBall::sprite
+   IL_003a: ldarg.0
+   IL_003b: ldfld System.Boolean Celeste.FireBall::iceMode
+   IL_0040: brtrue.s IL_0049
+   IL_0042: ldstr "hot"
+   IL_0047: br.s IL_004e
+   IL_0049: ldstr "ice"
+   IL_004e: ldc.i4.0
+   IL_004f: ldc.i4.1
+   IL_0050: callvirt System.Void Monocle.Sprite::Play(System.String,System.Boolean,System.Boolean)
+   IL_0055: ldarg.0
+   IL_0056: ldfld System.Int32 Celeste.FireBall::index
+   IL_005b: brtrue.s IL_009d
+   IL_005d: ldc.i4.1
+   IL_005e: stloc.0
+   IL_005f: br.s IL_0094
+   IL_0061: ldarg.0
+   IL_0062: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_0067: ldarg.0
+   IL_0068: ldfld Microsoft.Xna.Framework.Vector2[] Celeste.FireBall::nodes
+   IL_006d: ldarg.0
+   IL_006e: ldfld System.Int32 Celeste.FireBall::amount
+   IL_0073: ldloc.0
+   IL_0074: ldarg.0
+   IL_0075: ldfld System.Single Celeste.FireBall::offset
+   IL_007a: ldarg.0
+   IL_007b: ldfld System.Single Celeste.FireBall::mult
+   IL_0080: ldarg.0
+   IL_0081: ldfld System.Boolean Celeste.FireBall::notCoreMode
+   IL_0086: newobj System.Void Celeste.FireBall::.ctor(Microsoft.Xna.Framework.Vector2[],System.Int32,System.Int32,System.Single,System.Single,System.Boolean)
+   IL_008b: callvirt System.Void Monocle.Scene::Add(Monocle.Entity)
+   IL_0090: ldloc.0
+   IL_0091: ldc.i4.1
+   IL_0092: add
+   IL_0093: stloc.0
+   IL_0094: ldloc.0
+   IL_0095: ldarg.0
+   IL_0096: ldfld System.Int32 Celeste.FireBall::amount
+   IL_009b: blt.s IL_0061
+   IL_009d: ldarg.0
+   IL_009e: ldfld Celeste.SoundSource Celeste.FireBall::trackSfx
+   IL_00a3: brfalse.s IL_10000
+   IL_00a5: ldarg.0
+   IL_00a6: ldfld System.Boolean Celeste.FireBall::iceMode
+   IL_00ab: brtrue.s IL_10000
+   IL_00ad: ldarg.0
+   IL_00ae: callvirt System.Void Celeste.FireBall::PositionTrackSfx()
+   IL_00b3: ldarg.0
+   IL_00b4: ldfld Celeste.SoundSource Celeste.FireBall::trackSfx
+   IL_00b9: ldstr "event:/env/local/09_core/fireballs_idle"
+   IL_00be: ldnull
+   IL_00bf: ldc.r4 0
+   IL_00c4: callvirt Celeste.SoundSource Celeste.SoundSource::Play(System.String,System.String,System.Single)
+   IL_00c9: pop
+ + IL_10000: ldarg.0 @ [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<ILHook>b__0(ILContext)
+ + IL_10001: ldc.i4 0 @ [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<ILHook>b__0(ILContext)
+ + IL_10002: ldc.i4 0 @ [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<ILHook>b__0(ILContext)
+ + IL_10003: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<ILHook>b__0(ILContext)
+       => Invoke: [TASHelper::]Celeste.Mod.TASHelper.Gameplay.MovingEntityTrack+<>c.<Initialize>b__0_0(FireBall)
+ + IL_10004: call System.Void MonoMod.Cil.FastDelegateInvokers::InvokeVoidVal1<Celeste.FireBall>(T0,MonoMod.Cil.FastDelegateInvokers/VoidVal1`1<T0>) @ [TASHelper::]Celeste.Mod.TASHelper.Utils.HookHelper+<>c__DisplayClass5_0.<ILHook>b__0(ILContext)
+   IL_00ca: ret

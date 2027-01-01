@@ -1,0 +1,94 @@
+[V_0] Microsoft.Xna.Framework.Vector2
+[V_1] Microsoft.Xna.Framework.Vector2
+[V_2] Microsoft.Xna.Framework.Vector2
+[V_3] System.Single
+   IL_0000: ldarg.0
+   IL_0001: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_0006: isinst Celeste.Level
+   IL_000b: ldfld Monocle.Camera Celeste.Level::Camera
+   IL_0010: callvirt Microsoft.Xna.Framework.Vector2 Monocle.Camera::get_Position()
+   IL_0015: stloc.0
+   IL_0016: ldarg.0
+   IL_0017: ldfld Celeste.SoundSource Celeste.WaterFall::loopingSfx
+   IL_001c: ldflda Microsoft.Xna.Framework.Vector2 Celeste.SoundSource::Position
+   IL_0021: ldloc.0
+   IL_0022: ldfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_0027: ldc.r4 90
+   IL_002c: add
+   IL_002d: ldarg.0
+   IL_002e: call System.Single Monocle.Entity::get_Y()
+   IL_0033: ldarg.0
+   IL_0034: ldfld System.Single Celeste.WaterFall::height
+   IL_0039: call System.Single Monocle.Calc::Clamp(System.Single,System.Single,System.Single)
+   IL_003e: stfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_0043: ldarg.0
+   IL_0044: ldfld Celeste.Water Celeste.WaterFall::water
+   IL_0049: brfalse.s IL_0094
+   IL_004b: ldarg.0
+   IL_004c: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_0051: ldc.r4 0.3
+   IL_0056: callvirt System.Boolean Monocle.Scene::OnInterval(System.Single)
+   IL_005b: brfalse.s IL_0094
+   IL_005d: ldarg.0
+   IL_005e: ldfld Celeste.Water Celeste.WaterFall::water
+   IL_0063: ldfld Celeste.Water/Surface Celeste.Water::TopSurface
+   IL_0068: dup
+   IL_0069: brtrue.s IL_006e
+   IL_006b: pop
+   IL_006c: br.s IL_0094
+   IL_006e: ldarg.0
+   IL_006f: call System.Single Monocle.Entity::get_X()
+   IL_0074: ldc.r4 4
+   IL_0079: add
+   IL_007a: ldarg.0
+   IL_007b: ldfld Celeste.Water Celeste.WaterFall::water
+   IL_0080: callvirt System.Single Monocle.Entity::get_Y()
+   IL_0085: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_008a: ldc.r4 0.75
+ + IL_10000: stloc V_3 @ [ExtendedVariantMode::]ExtendedVariants.Variants.EverythingIsUnderwater.addNullChecksToWaterTopSurface(ILContext)
+ + IL_10001: stloc V_2 @ [ExtendedVariantMode::]ExtendedVariants.Variants.EverythingIsUnderwater.addNullChecksToWaterTopSurface(ILContext)
+ + IL_10002: dup @ [ExtendedVariantMode::]ExtendedVariants.Variants.EverythingIsUnderwater.addNullChecksToWaterTopSurface(ILContext)
+ + IL_10003: ldnull @ [ExtendedVariantMode::]ExtendedVariants.Variants.EverythingIsUnderwater.addNullChecksToWaterTopSurface(ILContext)
+ + IL_10004: beq IL_10008 @ [ExtendedVariantMode::]ExtendedVariants.Variants.EverythingIsUnderwater.addNullChecksToWaterTopSurface(ILContext)
+ + IL_10005: ldloc V_2 @ [ExtendedVariantMode::]ExtendedVariants.Variants.EverythingIsUnderwater.addNullChecksToWaterTopSurface(ILContext)
+ + IL_10006: ldloc V_3 @ [ExtendedVariantMode::]ExtendedVariants.Variants.EverythingIsUnderwater.addNullChecksToWaterTopSurface(ILContext)
+   IL_008f: callvirt System.Void Celeste.Water/Surface::DoRipple(Microsoft.Xna.Framework.Vector2,System.Single)
+ + IL_10007: br IL_0094 @ [ExtendedVariantMode::]ExtendedVariants.Variants.EverythingIsUnderwater.addNullChecksToWaterTopSurface(ILContext)
+ + IL_10008: pop @ [ExtendedVariantMode::]ExtendedVariants.Variants.EverythingIsUnderwater.addNullChecksToWaterTopSurface(ILContext)
+   IL_0094: ldarg.0
+   IL_0095: ldfld Celeste.Water Celeste.WaterFall::water
+   IL_009a: brtrue.s IL_00a4
+   IL_009c: ldarg.0
+   IL_009d: ldfld Celeste.Solid Celeste.WaterFall::solid
+   IL_00a2: brfalse.s IL_0109
+   IL_00a4: ldloca.s V_1
+   IL_00a6: ldarg.0
+   IL_00a7: call System.Single Monocle.Entity::get_X()
+   IL_00ac: ldc.r4 4
+   IL_00b1: add
+   IL_00b2: ldarg.0
+   IL_00b3: call System.Single Monocle.Entity::get_Y()
+   IL_00b8: ldarg.0
+   IL_00b9: ldfld System.Single Celeste.WaterFall::height
+   IL_00be: add
+   IL_00bf: ldc.r4 2
+   IL_00c4: add
+   IL_00c5: call System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_00ca: ldarg.0
+   IL_00cb: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_00d0: isinst Celeste.Level
+   IL_00d5: ldfld Monocle.ParticleSystem Celeste.Level::ParticlesFG
+   IL_00da: ldsfld Monocle.ParticleType Celeste.Water::P_Splash
+   IL_00df: ldc.i4.1
+   IL_00e0: ldloc.1
+   IL_00e1: ldc.r4 8
+   IL_00e6: ldc.r4 2
+   IL_00eb: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_00f0: ldc.r4 0
+   IL_00f5: ldc.r4 -1
+   IL_00fa: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_00ff: call System.Single Monocle.Calc::Angle(Microsoft.Xna.Framework.Vector2)
+   IL_0104: callvirt System.Void Monocle.ParticleSystem::Emit(Monocle.ParticleType,System.Int32,Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_0109: ldarg.0
+   IL_010a: call System.Void Monocle.Entity::Update()
+   IL_010f: ret

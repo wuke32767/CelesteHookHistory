@@ -1,0 +1,51 @@
+On{PQjZdmhS+AI}: {UNKNOWN_DETOUR: Priority: 0}[FrostTempleHelper::]FrostHelper.Entities.WallBouncePresentation.WallbounceTutorialMachine.WaveDashTutorialMachine_OnInteract(orig_OnInteract,WaveDashTutorialMachine,Player)
+[V_0] Celeste.Level
+[V_1] Monocle.Coroutine
+   IL_0000: ldarg.0
+   IL_0001: ldfld System.Boolean Celeste.WaveDashTutorialMachine::inCutscene
+   IL_0006: brtrue IL_0089
+   IL_000b: ldarg.0
+   IL_000c: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_0011: isinst Celeste.Level
+   IL_0016: stloc.0
+   IL_0017: ldarg.0
+   IL_0018: ldflda FMOD.Studio.EventInstance Celeste.WaveDashTutorialMachine::usingSfx
+   IL_001d: call System.Boolean FMOD.Studio.EventInstance::isValid()
+   IL_0022: brfalse.s IL_0045
+   IL_0024: ldarg.0
+   IL_0025: ldfld FMOD.Studio.EventInstance Celeste.WaveDashTutorialMachine::usingSfx
+   IL_002a: ldstr "end"
+   IL_002f: ldc.r4 1
+   IL_0034: call System.Void Celeste.Audio::SetParameter(FMOD.Studio.EventInstance,System.String,System.Single)
+   IL_0039: ldarg.0
+   IL_003a: ldfld FMOD.Studio.EventInstance Celeste.WaveDashTutorialMachine::usingSfx
+   IL_003f: ldc.i4.1
+   IL_0040: call System.Void Celeste.Audio::Stop(FMOD.Studio.EventInstance,System.Boolean)
+   IL_0045: ldarg.0
+   IL_0046: ldc.i4.1
+   IL_0047: stfld System.Boolean Celeste.WaveDashTutorialMachine::inCutscene
+   IL_004c: ldarg.0
+   IL_004d: ldloc.0
+   IL_004e: ldfld System.Single Celeste.Level::ZoomTarget
+   IL_0053: stfld System.Single Celeste.WaveDashTutorialMachine::interactStartZoom
+   IL_0058: ldloc.0
+   IL_0059: ldarg.0
+   IL_005a: ldftn System.Void Celeste.WaveDashTutorialMachine::SkipInteraction(Celeste.Level)
+   IL_0060: newobj System.Void System.Action`1<Celeste.Level>::.ctor(System.Object,System.IntPtr)
+   IL_0065: ldc.i4.1
+   IL_0066: ldc.i4.0
+   IL_0067: ldc.i4.0
+   IL_0068: callvirt System.Void Celeste.Level::StartCutscene(System.Action`1<Celeste.Level>,System.Boolean,System.Boolean,System.Boolean)
+   IL_006d: ldarg.0
+   IL_006e: ldarg.0
+   IL_006f: ldarg.0
+   IL_0070: ldarg.1
+   IL_0071: callvirt System.Collections.IEnumerator Celeste.WaveDashTutorialMachine::InteractRoutine(Celeste.Player)
+   IL_0076: ldc.i4.1
+   IL_0077: newobj System.Void Monocle.Coroutine::.ctor(System.Collections.IEnumerator,System.Boolean)
+   IL_007c: dup
+   IL_007d: stloc.1
+   IL_007e: stfld Monocle.Coroutine Celeste.WaveDashTutorialMachine::routine
+   IL_0083: ldloc.1
+   IL_0084: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_0089: ret

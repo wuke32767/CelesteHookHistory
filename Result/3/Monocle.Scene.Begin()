@@ -1,0 +1,34 @@
+On{myM5vXes12w}: {UNKNOWN_DETOUR: Priority: 0}[MotionSmoothing::]Celeste.Mod.MotionSmoothing.MotionSmoothingModule.SceneBeginHook(orig_Begin,Scene)
+On{SeUtEelwmBk}: {UNKNOWN_DETOUR: Priority: 0}[MotionSmoothing::]Celeste.Mod.MotionSmoothing.MotionSmoothingInputHandler.SceneBeginHook(orig_Begin,Scene)
+On{ebGJrqo0kqk}: {UNKNOWN_DETOUR: Priority: 0}[SpeedrunTool::]Celeste.Mod.SpeedrunTool.DeathStatistics.DeathStatisticsManager.SceneOnBegin(orig_Begin,Scene)
+On{HRZ13oOe0t0}: {UNKNOWN_DETOUR: Priority: 0}[SpeedrunTool::]Celeste.Mod.SpeedrunTool.SaveLoad.SaveSlotsManager.HandleSwitchScene(orig_Begin,Scene)
+On{7rPSqGhnuMY}: {UNKNOWN_DETOUR: Priority: 0}[SpeedrunTool::]Celeste.Mod.SpeedrunTool.SaveLoad.SaveLoadAction.WarmUpOnFirstLevel(orig_Begin,Scene)
+On{XVzf35gb8a8}: {UNKNOWN_DETOUR: Priority: 0}[HighFrameRateMod::]Celeste.Mod.HighFrameRateMod.HighFrameRateModule.SceneOnBegin(orig_Begin,Scene)
+On{vNOwVrIoK5o}: {UNKNOWN_DETOUR: Priority: 0}[ConditionHelper::]Celeste.Mod.ConditionHelper.ConditionWatcher.Scene_Begin(orig_Begin,Scene)
+On{VBBUgybMbd8}: [izumisQOL::]Celeste.Mod.izumisQOL.UI.Indicator.OnSceneBegin(orig_Begin,Scene)
+IL: {BetterFreezeFrames: Priority: -2147483648, After: *}[BetterFreezeFrames::]Celeste.Mod.BetterFreezeFrames.BetterFreezeFramesModule.Scene_Begin(ILContext)
+[V_0] System.Collections.Generic.IEnumerator`1<Monocle.Entity>
+ + IL_10000: ldc.r4 0 @ [BetterFreezeFrames::]Celeste.Mod.BetterFreezeFrames.BetterFreezeFramesModule.Scene_Begin(ILContext)
+ + IL_10001: stsfld System.Single Celeste.Mod.BetterFreezeFrames.BetterFreezeFramesModule::ExtraTimeActive @ [BetterFreezeFrames::]Celeste.Mod.BetterFreezeFrames.BetterFreezeFramesModule.Scene_Begin(ILContext)
+   IL_0000: ldarg.0
+   IL_0001: ldc.i4.1
+   IL_0002: callvirt System.Void Monocle.Scene::set_Focused(System.Boolean)
+   IL_0007: ldarg.0
+   IL_0008: callvirt Monocle.EntityList Monocle.Scene::get_Entities()
+   IL_000d: callvirt System.Collections.Generic.IEnumerator`1<Monocle.Entity> Monocle.EntityList::GetEnumerator()
+   IL_0012: stloc.0
+   IL_0013: br.s IL_0021
+   IL_0015: ldloc.0
+   IL_0016: callvirt !0 System.Collections.Generic.IEnumerator`1<Monocle.Entity>::get_Current()
+   IL_001b: ldarg.0
+   IL_001c: callvirt System.Void Monocle.Entity::SceneBegin(Monocle.Scene)
+   IL_0021: ldloc.0
+   IL_0022: callvirt System.Boolean System.Collections.IEnumerator::MoveNext()
+   IL_0027: brtrue.s IL_0015
+   IL_0029: leave.s IL_0035
+   IL_002b: ldloc.0
+   IL_002c: brfalse.s IL_0034
+   IL_002e: ldloc.0
+   IL_002f: callvirt System.Void System.IDisposable::Dispose()
+   IL_0034: endfinally
+   IL_0035: ret

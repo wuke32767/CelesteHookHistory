@@ -1,0 +1,150 @@
+[V_0] System.Collections.Generic.Dictionary`2<System.Char,System.Xml.XmlElement>
+[V_1] System.Collections.IEnumerator
+[V_2] System.Xml.XmlElement
+[V_3] System.Char
+[V_4] Monocle.Tileset
+[V_5] Celeste.Autotiler/TerrainType
+[V_6] System.Char
+[V_7] System.String[]
+[V_8] System.Int32
+[V_9] System.String
+[V_10] System.IDisposable
+   IL_0000: ldarg.0
+   IL_0001: newobj System.Void System.Collections.Generic.List`1<Microsoft.Xna.Framework.Rectangle>::.ctor()
+   IL_0006: stfld System.Collections.Generic.List`1<Microsoft.Xna.Framework.Rectangle> Celeste.Autotiler::LevelBounds
+   IL_000b: ldarg.0
+   IL_000c: newobj System.Void System.Collections.Generic.Dictionary`2<System.Char,Celeste.Autotiler/TerrainType>::.ctor()
+   IL_0011: stfld System.Collections.Generic.Dictionary`2<System.Char,Celeste.Autotiler/TerrainType> Celeste.Autotiler::lookup
+   IL_0016: ldarg.0
+   IL_0017: ldc.i4.s 9
+   IL_0019: newarr System.Byte
+   IL_001e: stfld System.Byte[] Celeste.Autotiler::adjacent
+   IL_0023: ldarg.0
+   IL_0024: call System.Void System.Object::.ctor()
+   IL_0029: newobj System.Void System.Collections.Generic.Dictionary`2<System.Char,System.Xml.XmlElement>::.ctor()
+   IL_002e: stloc.0
+   IL_002f: ldarg.1
+   IL_0030: call System.Xml.XmlDocument Monocle.Calc::LoadContentXML(System.String)
+   IL_0035: ldstr "Tileset"
+   IL_003a: callvirt System.Xml.XmlNodeList System.Xml.XmlDocument::GetElementsByTagName(System.String)
+   IL_003f: callvirt System.Collections.IEnumerator System.Xml.XmlNodeList::GetEnumerator()
+   IL_0044: stloc.1
+   IL_0045: br IL_0159
+   IL_004a: ldloc.1
+   IL_004b: callvirt System.Object System.Collections.IEnumerator::get_Current()
+   IL_0050: castclass System.Xml.XmlElement
+   IL_0055: stloc.2
+   IL_0056: ldloc.2
+   IL_0057: ldstr "id"
+   IL_005c: call System.Char Monocle.Calc::AttrChar(System.Xml.XmlElement,System.String)
+   IL_0061: stloc.3
+   IL_0062: ldarg.0
+   IL_0063: ldloc.3
+   IL_0064: ldarg.1
+   IL_0065: callvirt System.Void Celeste.Autotiler::ThrowOnDuplicateId(System.Char,System.String)
+   IL_006a: ldsfld Monocle.Atlas Celeste.GFX::Game
+   IL_006f: ldstr "tilesets/"
+   IL_0074: ldloc.2
+   IL_0075: ldstr "path"
+   IL_007a: call System.String Monocle.Calc::Attr(System.Xml.XmlElement,System.String)
+   IL_007f: call System.String System.String::Concat(System.String,System.String)
+   IL_0084: callvirt Monocle.MTexture Monocle.Atlas::get_Item(System.String)
+   IL_0089: ldc.i4.8
+   IL_008a: ldc.i4.8
+   IL_008b: newobj System.Void Monocle.Tileset::.ctor(Monocle.MTexture,System.Int32,System.Int32)
+   IL_0090: stloc.s V_4
+   IL_0092: ldloc.3
+   IL_0093: newobj System.Void Celeste.Autotiler/TerrainType::.ctor(System.Char)
+   IL_0098: stloc.s V_5
+ + IL_10000: ldloc.2 @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10001: call System.Void Celeste.Mod.auspicioushelper.PartialTiles::HookBefore(System.Xml.XmlElement) @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+   IL_009a: ldarg.0
+   IL_009b: ldloc.s V_5
+   IL_009d: ldloc.s V_4
+   IL_009f: ldloc.2
+   IL_00a0: callvirt System.Void Celeste.Autotiler::ReadInto(Celeste.Autotiler/TerrainType,Monocle.Tileset,System.Xml.XmlElement)
+   IL_00a5: ldloc.2
+   IL_00a6: ldstr "copy"
+   IL_00ab: call System.Boolean Monocle.Calc::HasAttr(System.Xml.XmlElement,System.String)
+   IL_00b0: brfalse.s IL_00e8
+   IL_00b2: ldloc.2
+   IL_00b3: ldstr "copy"
+   IL_00b8: call System.Char Monocle.Calc::AttrChar(System.Xml.XmlElement,System.String)
+   IL_00bd: stloc.s V_6
+   IL_00bf: ldloc.0
+   IL_00c0: ldloc.s V_6
+   IL_00c2: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.Char,System.Xml.XmlElement>::ContainsKey(!0)
+   IL_00c7: brfalse.s IL_00dd
+   IL_00c9: ldarg.0
+   IL_00ca: ldloc.s V_5
+   IL_00cc: ldloc.s V_4
+   IL_00ce: ldloc.0
+   IL_00cf: ldloc.s V_6
+   IL_00d1: callvirt !1 System.Collections.Generic.Dictionary`2<System.Char,System.Xml.XmlElement>::get_Item(!0)
+   IL_00d6: callvirt System.Void Celeste.Autotiler::ReadInto(Celeste.Autotiler/TerrainType,Monocle.Tileset,System.Xml.XmlElement)
+   IL_00db: br.s IL_00e8
+   IL_00dd: ldstr "Copied tilesets must be defined before the tilesets that copy them!"
+   IL_00e2: newobj System.Void System.Exception::.ctor(System.String)
+   IL_00e7: throw
+   IL_00e8: ldloc.2
+   IL_00e9: ldstr "ignores"
+   IL_00ee: call System.Boolean Monocle.Calc::HasAttr(System.Xml.XmlElement,System.String)
+   IL_00f3: brfalse.s IL_0143
+   IL_00f5: ldloc.2
+   IL_00f6: ldstr "ignores"
+   IL_00fb: call System.String Monocle.Calc::Attr(System.Xml.XmlElement,System.String)
+   IL_0100: ldc.i4.s 44
+   IL_0102: ldc.i4.0
+   IL_0103: callvirt System.String[] System.String::Split(System.Char,System.StringSplitOptions)
+   IL_0108: stloc.s V_7
+   IL_010a: ldc.i4.0
+   IL_010b: stloc.s V_8
+   IL_010d: br.s IL_013b
+   IL_010f: ldloc.s V_7
+   IL_0111: ldloc.s V_8
+   IL_0113: ldelem.ref
+   IL_0114: stloc.s V_9
+   IL_0116: ldloc.s V_9
+   IL_0118: callvirt System.Int32 System.String::get_Length()
+   IL_011d: ldc.i4.0
+   IL_011e: ble.s IL_0135
+   IL_0120: ldloc.s V_5
+   IL_0122: ldfld System.Collections.Generic.HashSet`1<System.Char> Celeste.Autotiler/TerrainType::Ignores
+   IL_0127: ldloc.s V_9
+   IL_0129: ldc.i4.0
+   IL_012a: callvirt System.Char System.String::get_Chars(System.Int32)
+   IL_012f: callvirt System.Boolean System.Collections.Generic.HashSet`1<System.Char>::Add(!0)
+   IL_0134: pop
+   IL_0135: ldloc.s V_8
+   IL_0137: ldc.i4.1
+   IL_0138: add
+   IL_0139: stloc.s V_8
+   IL_013b: ldloc.s V_8
+   IL_013d: ldloc.s V_7
+   IL_013f: ldlen
+   IL_0140: conv.i4
+   IL_0141: blt.s IL_010f
+   IL_0143: ldloc.0
+   IL_0144: ldloc.3
+   IL_0145: ldloc.2
+   IL_0146: callvirt System.Void System.Collections.Generic.Dictionary`2<System.Char,System.Xml.XmlElement>::Add(!0,!1)
+   IL_014b: ldarg.0
+   IL_014c: ldfld System.Collections.Generic.Dictionary`2<System.Char,Celeste.Autotiler/TerrainType> Celeste.Autotiler::lookup
+   IL_0151: ldloc.3
+   IL_0152: ldloc.s V_5
+   IL_0154: callvirt System.Void System.Collections.Generic.Dictionary`2<System.Char,Celeste.Autotiler/TerrainType>::Add(!0,!1)
+ + IL_10002: ldloc V_5 @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+ + IL_10003: call System.Void Celeste.Mod.auspicioushelper.PartialTiles::HookAfter(Celeste.Autotiler/TerrainType) @ [auspicioushelper::]Celeste.Mod.auspicioushelper.Util+<>c__DisplayClass92_0.<applyILHook>b__0(ILContext)
+   IL_0159: ldloc.1
+   IL_015a: callvirt System.Boolean System.Collections.IEnumerator::MoveNext()
+   IL_015f: brtrue IL_004a
+   IL_0164: leave.s IL_017a
+   IL_0166: ldloc.1
+   IL_0167: isinst System.IDisposable
+   IL_016c: stloc.s V_10
+   IL_016e: ldloc.s V_10
+   IL_0170: brfalse.s IL_0179
+   IL_0172: ldloc.s V_10
+   IL_0174: callvirt System.Void System.IDisposable::Dispose()
+   IL_0179: endfinally
+   IL_017a: ret

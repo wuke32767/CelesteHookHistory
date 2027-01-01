@@ -1,0 +1,117 @@
+On{NYnRznb0aUE}: [TASHelper::]Celeste.Mod.TASHelper.Utils.CommandUtils.CommandUtils.OnBuildCommandsList(orig_BuildCommandsList,Commands)
+[V_0] System.Type[]
+[V_1] System.Int32
+[V_2] System.Reflection.MethodInfo[]
+[V_3] System.Int32
+[V_4] System.Reflection.MethodInfo
+[V_5] System.Reflection.MethodInfo
+[V_6] System.Collections.Generic.Dictionary`2/Enumerator<System.String,Monocle.Commands/CommandInfo>
+[V_7] System.Collections.Generic.KeyValuePair`2<System.String,Monocle.Commands/CommandInfo>
+   IL_0000: ldsfld System.Boolean Celeste.Celeste::IS_CONSOLE
+   IL_0005: brfalse.s IL_0008
+   IL_0007: ret
+   IL_0008: call System.Reflection.Assembly System.Reflection.Assembly::GetCallingAssembly()
+   IL_000d: callvirt System.Type[] System.Reflection.Assembly::GetTypes()
+   IL_0012: stloc.0
+   IL_0013: ldc.i4.0
+   IL_0014: stloc.1
+   IL_0015: br.s IL_0041
+   IL_0017: ldloc.0
+   IL_0018: ldloc.1
+   IL_0019: ldelem.ref
+   IL_001a: ldc.i4.s 56
+   IL_001c: callvirt System.Reflection.MethodInfo[] System.Type::GetMethods(System.Reflection.BindingFlags)
+   IL_0021: stloc.2
+   IL_0022: ldc.i4.0
+   IL_0023: stloc.3
+   IL_0024: br.s IL_0037
+   IL_0026: ldloc.2
+   IL_0027: ldloc.3
+   IL_0028: ldelem.ref
+   IL_0029: stloc.s V_4
+   IL_002b: ldarg.0
+   IL_002c: ldloc.s V_4
+   IL_002e: callvirt System.Void Monocle.Commands::ProcessMethod(System.Reflection.MethodInfo)
+   IL_0033: ldloc.3
+   IL_0034: ldc.i4.1
+   IL_0035: add
+   IL_0036: stloc.3
+   IL_0037: ldloc.3
+   IL_0038: ldloc.2
+   IL_0039: ldlen
+   IL_003a: conv.i4
+   IL_003b: blt.s IL_0026
+   IL_003d: ldloc.1
+   IL_003e: ldc.i4.1
+   IL_003f: add
+   IL_0040: stloc.1
+   IL_0041: ldloc.1
+   IL_0042: ldloc.0
+   IL_0043: ldlen
+   IL_0044: conv.i4
+   IL_0045: blt.s IL_0017
+   IL_0047: call System.Reflection.Assembly Celeste.Mod.Helpers.FakeAssembly::GetFakeEntryAssembly()
+   IL_004c: callvirt System.Type[] System.Reflection.Assembly::GetTypes()
+   IL_0051: stloc.0
+   IL_0052: ldc.i4.0
+   IL_0053: stloc.1
+   IL_0054: br.s IL_0080
+   IL_0056: ldloc.0
+   IL_0057: ldloc.1
+   IL_0058: ldelem.ref
+   IL_0059: ldc.i4.s 56
+   IL_005b: callvirt System.Reflection.MethodInfo[] System.Type::GetMethods(System.Reflection.BindingFlags)
+   IL_0060: stloc.2
+   IL_0061: ldc.i4.0
+   IL_0062: stloc.3
+   IL_0063: br.s IL_0076
+   IL_0065: ldloc.2
+   IL_0066: ldloc.3
+   IL_0067: ldelem.ref
+   IL_0068: stloc.s V_5
+   IL_006a: ldarg.0
+   IL_006b: ldloc.s V_5
+   IL_006d: callvirt System.Void Monocle.Commands::ProcessMethod(System.Reflection.MethodInfo)
+   IL_0072: ldloc.3
+   IL_0073: ldc.i4.1
+   IL_0074: add
+   IL_0075: stloc.3
+   IL_0076: ldloc.3
+   IL_0077: ldloc.2
+   IL_0078: ldlen
+   IL_0079: conv.i4
+   IL_007a: blt.s IL_0065
+   IL_007c: ldloc.1
+   IL_007d: ldc.i4.1
+   IL_007e: add
+   IL_007f: stloc.1
+   IL_0080: ldloc.1
+   IL_0081: ldloc.0
+   IL_0082: ldlen
+   IL_0083: conv.i4
+   IL_0084: blt.s IL_0056
+   IL_0086: ldarg.0
+   IL_0087: ldfld System.Collections.Generic.Dictionary`2<System.String,Monocle.Commands/CommandInfo> Monocle.Commands::commands
+   IL_008c: callvirt System.Collections.Generic.Dictionary`2/Enumerator<!0,!1> System.Collections.Generic.Dictionary`2<System.String,Monocle.Commands/CommandInfo>::GetEnumerator()
+   IL_0091: stloc.s V_6
+   IL_0093: br.s IL_00b0
+   IL_0095: ldloca.s V_6
+   IL_0097: call System.Collections.Generic.KeyValuePair`2<!0,!1> System.Collections.Generic.Dictionary`2/Enumerator<System.String,Monocle.Commands/CommandInfo>::get_Current()
+   IL_009c: stloc.s V_7
+   IL_009e: ldarg.0
+   IL_009f: ldfld System.Collections.Generic.List`1<System.String> Monocle.Commands::sorted
+   IL_00a4: ldloca.s V_7
+   IL_00a6: call !0 System.Collections.Generic.KeyValuePair`2<System.String,Monocle.Commands/CommandInfo>::get_Key()
+   IL_00ab: callvirt System.Void System.Collections.Generic.List`1<System.String>::Add(!0)
+   IL_00b0: ldloca.s V_6
+   IL_00b2: call System.Boolean System.Collections.Generic.Dictionary`2/Enumerator<System.String,Monocle.Commands/CommandInfo>::MoveNext()
+   IL_00b7: brtrue.s IL_0095
+   IL_00b9: leave.s IL_00c9
+   IL_00bb: ldloca.s V_6
+   IL_00bd: constrained. System.Collections.Generic.Dictionary`2/Enumerator<System.String,Monocle.Commands/CommandInfo>
+   IL_00c3: callvirt System.Void System.IDisposable::Dispose()
+   IL_00c8: endfinally
+   IL_00c9: ldarg.0
+   IL_00ca: ldfld System.Collections.Generic.List`1<System.String> Monocle.Commands::sorted
+   IL_00cf: callvirt System.Void System.Collections.Generic.List`1<System.String>::Sort()
+   IL_00d4: ret

@@ -1,0 +1,264 @@
+On{uqwxQsYuNqk}: {UNKNOWN_DETOUR: Priority: 0}[XaphanHelper::]Celeste.Mod.XaphanHelper.XaphanModule.modOuiChapterSelectUpdate(orig_Update,OuiChapterSelect)
+On{QqphxiXAbpo}: {UNKNOWN_DETOUR: Priority: 0}[ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.ReallyBigHelperModule.onChapterSelect(orig_Update,OuiChapterSelect)
+On{n0yFRnhKNws}: {UNKNOWN_DETOUR: Priority: 0}[HardcoreMode::]Celeste.Mod.HardcoreMode.HMModule.On_OuiChapterSelect_Update(orig_Update,OuiChapterSelect)
+On{DMzcJ5droFo}: {UNKNOWN_DETOUR: Priority: 0}[AchievementHelper::]Celeste.Mod.AchievementHelper.AchievementHelperModule.OuiChapterSelect_Update(orig_Update,OuiChapterSelect)
+[V_0] Microsoft.Xna.Framework.Input.KeyboardState
+[V_1] System.Int32
+[V_2] System.Int32
+[V_3] System.Int32
+   IL_0000: ldarg.0
+   IL_0001: ldfld Microsoft.Xna.Framework.Input.KeyboardState Celeste.OuiChapterSelect::_keys
+   IL_0006: pop
+   IL_0007: call Microsoft.Xna.Framework.Input.KeyboardState Microsoft.Xna.Framework.Input.Keyboard::GetState()
+   IL_000c: stloc.0
+   IL_000d: ldarg.0
+   IL_000e: ldloc.0
+   IL_000f: stfld Microsoft.Xna.Framework.Input.KeyboardState Celeste.OuiChapterSelect::_keys
+   IL_0014: ldarg.0
+   IL_0015: ldfld System.Boolean Celeste.Oui::Focused
+   IL_001a: brfalse IL_00da
+   IL_001f: ldarg.0
+   IL_0020: ldfld System.Boolean Celeste.OuiChapterSelect::disableInput
+   IL_0025: brtrue IL_00da
+   IL_002a: ldarg.0
+   IL_002b: ldfld System.Boolean Celeste.OuiChapterSelect::display
+   IL_0030: brfalse IL_00da
+   IL_0035: ldsfld Monocle.VirtualButton Celeste.Input::Pause
+   IL_003a: callvirt System.Boolean Monocle.VirtualButton::get_Pressed()
+   IL_003f: brtrue.s IL_004d
+   IL_0041: ldsfld Monocle.VirtualButton Celeste.Input::ESC
+   IL_0046: callvirt System.Boolean Monocle.VirtualButton::get_Pressed()
+   IL_004b: brfalse.s IL_008b
+   IL_004d: ldarg.0
+   IL_004e: call Celeste.Overworld Celeste.Oui::get_Overworld()
+   IL_0053: ldfld Celeste.Maddy3D Celeste.Overworld::Maddy
+   IL_0058: ldc.i4.1
+   IL_0059: callvirt System.Void Celeste.Maddy3D::Hide(System.Boolean)
+   IL_005e: ldstr "event:/ui/main/button_select"
+   IL_0063: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String)
+   IL_0068: pop
+   IL_0069: ldstr "event:/ui/main/whoosh_large_in"
+   IL_006e: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String)
+   IL_0073: pop
+   IL_0074: ldarg.0
+   IL_0075: call Celeste.Overworld Celeste.Oui::get_Overworld()
+   IL_007a: callvirt !!0 Celeste.Overworld::Goto<Celeste.Mod.UI.OuiMapList>()
+   IL_007f: ldarg.0
+   IL_0080: ldfld System.Collections.Generic.List`1<Celeste.OuiChapterSelectIcon> Celeste.OuiChapterSelect::icons
+   IL_0085: stfld System.Collections.Generic.List`1<Celeste.OuiChapterSelectIcon> Celeste.Mod.UI.OuiMapList::OuiIcons
+   IL_008a: ret
+   IL_008b: call Celeste.Mod.Core.CoreModuleSettings Celeste.Mod.Core.CoreModule::get_Settings()
+   IL_0090: callvirt Celeste.Mod.ButtonBinding Celeste.Mod.Core.CoreModuleSettings::get_MenuSearch()
+   IL_0095: callvirt System.Boolean Celeste.Mod.ButtonBinding::get_Pressed()
+   IL_009a: brfalse.s IL_00da
+   IL_009c: ldarg.0
+   IL_009d: call Celeste.Overworld Celeste.Oui::get_Overworld()
+   IL_00a2: ldfld Celeste.Maddy3D Celeste.Overworld::Maddy
+   IL_00a7: ldc.i4.1
+   IL_00a8: callvirt System.Void Celeste.Maddy3D::Hide(System.Boolean)
+   IL_00ad: ldstr "event:/ui/main/button_select"
+   IL_00b2: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String)
+   IL_00b7: pop
+   IL_00b8: ldstr "event:/ui/main/whoosh_large_in"
+   IL_00bd: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String)
+   IL_00c2: pop
+   IL_00c3: ldarg.0
+   IL_00c4: call Celeste.Overworld Celeste.Oui::get_Overworld()
+   IL_00c9: callvirt !!0 Celeste.Overworld::Goto<Celeste.Mod.UI.OuiMapSearch>()
+   IL_00ce: ldarg.0
+   IL_00cf: ldfld System.Collections.Generic.List`1<Celeste.OuiChapterSelectIcon> Celeste.OuiChapterSelect::icons
+   IL_00d4: stfld System.Collections.Generic.List`1<Celeste.OuiChapterSelectIcon> Celeste.Mod.UI.OuiMapSearch::OuiIcons
+   IL_00d9: ret
+   IL_00da: ldarg.0
+   IL_00db: ldfld System.Boolean Celeste.Oui::Focused
+   IL_00e0: brfalse IL_0240
+   IL_00e5: ldarg.0
+   IL_00e6: ldfld System.Boolean Celeste.OuiChapterSelect::display
+   IL_00eb: brfalse IL_0240
+   IL_00f0: ldarg.0
+   IL_00f1: ldfld System.Boolean Celeste.OuiChapterSelect::disableInput
+   IL_00f6: brtrue IL_0240
+   IL_00fb: ldarg.0
+   IL_00fc: ldfld System.Single Celeste.OuiChapterSelect::inputDelay
+   IL_0101: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_0106: bgt.un IL_0240
+   IL_010b: ldsfld Monocle.VirtualButton Celeste.Input::MenuUp
+   IL_0110: callvirt System.Boolean Monocle.VirtualButton::get_Pressed()
+   IL_0115: brfalse.s IL_013f
+   IL_0117: ldstr "event:/ui/world_map/chapter/pane_contract"
+   IL_011c: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String)
+   IL_0121: pop
+   IL_0122: ldstr "event:/ui/world_map/icon/roll_left"
+   IL_0127: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String)
+   IL_012c: pop
+   IL_012d: ldarg.0
+   IL_012e: call Celeste.Overworld Celeste.Oui::get_Overworld()
+   IL_0133: callvirt !!0 Celeste.Overworld::Goto<Celeste.Mod.UI.OuiHelper_ChapterSelect_LevelSet>()
+   IL_0138: ldc.i4.m1
+   IL_0139: stfld System.Int32 Celeste.Mod.UI.OuiHelper_ChapterSelect_LevelSet::Direction
+   IL_013e: ret
+   IL_013f: ldsfld Monocle.VirtualButton Celeste.Input::MenuDown
+   IL_0144: callvirt System.Boolean Monocle.VirtualButton::get_Pressed()
+   IL_0149: brfalse.s IL_0173
+   IL_014b: ldstr "event:/ui/world_map/chapter/pane_expand"
+   IL_0150: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String)
+   IL_0155: pop
+   IL_0156: ldstr "event:/ui/world_map/icon/roll_right"
+   IL_015b: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String)
+   IL_0160: pop
+   IL_0161: ldarg.0
+   IL_0162: call Celeste.Overworld Celeste.Oui::get_Overworld()
+   IL_0167: callvirt !!0 Celeste.Overworld::Goto<Celeste.Mod.UI.OuiHelper_ChapterSelect_LevelSet>()
+   IL_016c: ldc.i4.1
+   IL_016d: stfld System.Int32 Celeste.Mod.UI.OuiHelper_ChapterSelect_LevelSet::Direction
+   IL_0172: ret
+   IL_0173: ldarg.0
+   IL_0174: ldloca.s V_1
+   IL_0176: ldloca.s V_2
+   IL_0178: callvirt System.Void Celeste.OuiChapterSelect::GetMinMaxArea(System.Int32&,System.Int32&)
+   IL_017d: ldarg.0
+   IL_017e: callvirt System.Int32 Celeste.OuiChapterSelect::get_area()
+   IL_0183: ldloc.1
+   IL_0184: bge.s IL_018f
+   IL_0186: ldarg.0
+   IL_0187: ldloc.1
+   IL_0188: callvirt System.Void Celeste.OuiChapterSelect::set_area(System.Int32)
+   IL_018d: br.s IL_01d2
+   IL_018f: ldarg.0
+   IL_0190: callvirt System.Int32 Celeste.OuiChapterSelect::get_area()
+   IL_0195: ldloc.2
+   IL_0196: ble.s IL_01b1
+   IL_0198: ldarg.0
+   IL_0199: ldloc.2
+   IL_019a: callvirt System.Void Celeste.OuiChapterSelect::set_area(System.Int32)
+   IL_019f: br.s IL_01b1
+   IL_01a1: ldarg.0
+   IL_01a2: callvirt System.Int32 Celeste.OuiChapterSelect::get_area()
+   IL_01a7: stloc.3
+   IL_01a8: ldarg.0
+   IL_01a9: ldloc.3
+   IL_01aa: ldc.i4.1
+   IL_01ab: sub
+   IL_01ac: callvirt System.Void Celeste.OuiChapterSelect::set_area(System.Int32)
+   IL_01b1: ldarg.0
+   IL_01b2: callvirt System.Int32 Celeste.OuiChapterSelect::get_area()
+   IL_01b7: ldc.i4.0
+   IL_01b8: ble.s IL_01d2
+   IL_01ba: ldarg.0
+   IL_01bb: ldfld System.Collections.Generic.List`1<Celeste.OuiChapterSelectIcon> Celeste.OuiChapterSelect::icons
+   IL_01c0: ldarg.0
+   IL_01c1: callvirt System.Int32 Celeste.OuiChapterSelect::get_area()
+   IL_01c6: callvirt !0 System.Collections.Generic.List`1<Celeste.OuiChapterSelectIcon>::get_Item(System.Int32)
+   IL_01cb: callvirt System.Boolean Celeste.OuiChapterSelectIcon::get_IsHidden()
+   IL_01d0: brtrue.s IL_01a1
+   IL_01d2: ldsfld Monocle.VirtualButton Celeste.Input::MenuLeft
+   IL_01d7: callvirt System.Boolean Monocle.VirtualButton::get_Pressed()
+   IL_01dc: brfalse.s IL_0204
+   IL_01de: ldarg.0
+   IL_01df: callvirt System.Int32 Celeste.OuiChapterSelect::get_area()
+   IL_01e4: ldc.i4.1
+   IL_01e5: sub
+   IL_01e6: ldc.i4.0
+   IL_01e7: blt.s IL_0203
+   IL_01e9: ldarg.0
+   IL_01ea: ldfld System.Collections.Generic.List`1<Celeste.OuiChapterSelectIcon> Celeste.OuiChapterSelect::icons
+   IL_01ef: ldarg.0
+   IL_01f0: callvirt System.Int32 Celeste.OuiChapterSelect::get_area()
+   IL_01f5: ldc.i4.1
+   IL_01f6: sub
+   IL_01f7: callvirt !0 System.Collections.Generic.List`1<Celeste.OuiChapterSelectIcon>::get_Item(System.Int32)
+   IL_01fc: callvirt System.Boolean Celeste.OuiChapterSelectIcon::get_IsHidden()
+   IL_0201: brfalse.s IL_0204
+   IL_0203: ret
+   IL_0204: ldsfld Monocle.VirtualButton Celeste.Input::MenuRight
+   IL_0209: callvirt System.Boolean Monocle.VirtualButton::get_Pressed()
+   IL_020e: brfalse.s IL_0240
+   IL_0210: ldarg.0
+   IL_0211: callvirt System.Int32 Celeste.OuiChapterSelect::get_area()
+   IL_0216: ldc.i4.1
+   IL_0217: add
+   IL_0218: ldarg.0
+   IL_0219: ldfld System.Collections.Generic.List`1<Celeste.OuiChapterSelectIcon> Celeste.OuiChapterSelect::icons
+   IL_021e: callvirt System.Int32 System.Collections.Generic.List`1<Celeste.OuiChapterSelectIcon>::get_Count()
+   IL_0223: bge.s IL_023f
+   IL_0225: ldarg.0
+   IL_0226: ldfld System.Collections.Generic.List`1<Celeste.OuiChapterSelectIcon> Celeste.OuiChapterSelect::icons
+   IL_022b: ldarg.0
+   IL_022c: callvirt System.Int32 Celeste.OuiChapterSelect::get_area()
+   IL_0231: ldc.i4.1
+   IL_0232: add
+   IL_0233: callvirt !0 System.Collections.Generic.List`1<Celeste.OuiChapterSelectIcon>::get_Item(System.Int32)
+   IL_0238: callvirt System.Boolean Celeste.OuiChapterSelectIcon::get_IsHidden()
+   IL_023d: brfalse.s IL_0240
+   IL_023f: ret
+   IL_0240: ldarg.0
+   IL_0241: callvirt System.Void Celeste.OuiChapterSelect::orig_Update()
+   IL_0246: ldarg.0
+   IL_0247: ldfld System.Boolean Celeste.Oui::Focused
+   IL_024c: brfalse.s IL_025c
+   IL_024e: ldarg.0
+   IL_024f: ldfld System.Boolean Celeste.OuiChapterSelect::display
+   IL_0254: brfalse.s IL_025c
+   IL_0256: ldarg.0
+   IL_0257: callvirt System.Void Celeste.OuiChapterSelect::updateScarf()
+   IL_025c: ldarg.0
+   IL_025d: ldarg.0
+   IL_025e: ldfld System.Single Celeste.OuiChapterSelect::maplistEase
+   IL_0263: ldarg.0
+   IL_0264: ldfld System.Boolean Celeste.OuiChapterSelect::display
+   IL_0269: brfalse.s IL_027b
+   IL_026b: ldarg.0
+   IL_026c: ldfld System.Boolean Celeste.OuiChapterSelect::disableInput
+   IL_0271: brtrue.s IL_027b
+   IL_0273: ldarg.0
+   IL_0274: ldfld System.Boolean Celeste.Oui::Focused
+   IL_0279: brtrue.s IL_0282
+   IL_027b: ldc.r4 0
+   IL_0280: br.s IL_0287
+   IL_0282: ldc.r4 1
+   IL_0287: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_028c: ldc.r4 4
+   IL_0291: mul
+   IL_0292: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
+   IL_0297: stfld System.Single Celeste.OuiChapterSelect::maplistEase
+   IL_029c: ldarg.0
+   IL_029d: ldarg.0
+   IL_029e: ldfld System.Single Celeste.OuiChapterSelect::searchEase
+   IL_02a3: ldarg.0
+   IL_02a4: ldfld System.Boolean Celeste.OuiChapterSelect::display
+   IL_02a9: brfalse.s IL_02bb
+   IL_02ab: ldarg.0
+   IL_02ac: ldfld System.Boolean Celeste.OuiChapterSelect::disableInput
+   IL_02b1: brtrue.s IL_02bb
+   IL_02b3: ldarg.0
+   IL_02b4: ldfld System.Boolean Celeste.Oui::Focused
+   IL_02b9: brtrue.s IL_02c2
+   IL_02bb: ldc.r4 0
+   IL_02c0: br.s IL_02c7
+   IL_02c2: ldc.r4 1
+   IL_02c7: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_02cc: ldc.r4 4
+   IL_02d1: mul
+   IL_02d2: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
+   IL_02d7: stfld System.Single Celeste.OuiChapterSelect::searchEase
+   IL_02dc: ldarg.0
+   IL_02dd: ldarg.0
+   IL_02de: ldfld System.Single Celeste.OuiChapterSelect::levelsetEase
+   IL_02e3: ldarg.0
+   IL_02e4: ldfld System.Boolean Celeste.OuiChapterSelect::display
+   IL_02e9: brfalse.s IL_02fb
+   IL_02eb: ldarg.0
+   IL_02ec: ldfld System.Boolean Celeste.OuiChapterSelect::disableInput
+   IL_02f1: brtrue.s IL_02fb
+   IL_02f3: ldarg.0
+   IL_02f4: ldfld System.Boolean Celeste.Oui::Focused
+   IL_02f9: brtrue.s IL_0302
+   IL_02fb: ldc.r4 0
+   IL_0300: br.s IL_0307
+   IL_0302: ldc.r4 1
+   IL_0307: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_030c: ldc.r4 4
+   IL_0311: mul
+   IL_0312: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
+   IL_0317: stfld System.Single Celeste.OuiChapterSelect::levelsetEase
+   IL_031c: ret

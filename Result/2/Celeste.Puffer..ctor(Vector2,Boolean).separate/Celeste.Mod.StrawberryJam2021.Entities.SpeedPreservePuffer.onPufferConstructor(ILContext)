@@ -1,0 +1,168 @@
+[V_0] Monocle.Sprite
+[V_1] Microsoft.Xna.Framework.Vector2
+   IL_0000: ldarg.0
+   IL_0001: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_One()
+   IL_0006: stfld Microsoft.Xna.Framework.Vector2 Celeste.Puffer::facing
+   IL_000b: ldarg.0
+   IL_000c: ldarg.1
+   IL_000d: call System.Void Celeste.Actor::.ctor(Microsoft.Xna.Framework.Vector2)
+   IL_0012: ldarg.0
+   IL_0013: ldc.r4 12
+   IL_0018: ldc.r4 10
+   IL_001d: ldc.r4 -6
+   IL_0022: ldc.r4 -5
+   IL_0027: newobj System.Void Monocle.Hitbox::.ctor(System.Single,System.Single,System.Single,System.Single)
+   IL_002c: call System.Void Monocle.Entity::set_Collider(Monocle.Collider)
+   IL_0031: ldarg.0
+   IL_0032: ldarg.0
+   IL_0033: ldftn System.Void Celeste.Puffer::OnPlayer(Celeste.Player)
+   IL_0039: newobj System.Void System.Action`1<Celeste.Player>::.ctor(System.Object,System.IntPtr)
+   IL_003e: ldc.r4 14
+   IL_0043: ldc.r4 12
+   IL_0048: ldc.r4 -7
+   IL_004d: ldc.r4 -7
+   IL_0052: newobj System.Void Monocle.Hitbox::.ctor(System.Single,System.Single,System.Single,System.Single)
+   IL_0057: ldnull
+   IL_0058: newobj System.Void Celeste.PlayerCollider::.ctor(System.Action`1<Celeste.Player>,Monocle.Collider,Monocle.Collider)
+   IL_005d: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_0062: ldarg.0
+   IL_0063: ldc.i4.m1
+   IL_0064: call System.Void Monocle.Entity::set_Depth(System.Int32)
+   IL_0069: ldarg.0
+   IL_006a: ldarg.0
+   IL_006b: ldsfld Monocle.SpriteBank Celeste.GFX::SpriteBank
+   IL_0070: ldstr "pufferFish"
+   IL_0075: callvirt Monocle.Sprite Monocle.SpriteBank::Create(System.String)
+   IL_007a: dup
+   IL_007b: stloc.0
+   IL_007c: stfld Monocle.Sprite Celeste.Puffer::sprite
+   IL_0081: ldloc.0
+   IL_0082: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_0087: ldarg.0
+   IL_0088: ldfld Monocle.Sprite Celeste.Puffer::sprite
+   IL_008d: ldstr "idle"
+   IL_0092: ldc.i4.0
+   IL_0093: ldc.i4.0
+   IL_0094: callvirt System.Void Monocle.Sprite::Play(System.String,System.Boolean,System.Boolean)
+   IL_0099: ldarg.2
+   IL_009a: brtrue.s IL_00ac
+   IL_009c: ldarg.0
+   IL_009d: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Puffer::facing
+   IL_00a2: ldc.r4 -1
+   IL_00a7: stfld System.Single Microsoft.Xna.Framework.Vector2::X
+   IL_00ac: ldarg.0
+   IL_00ad: ldc.r4 0.5
+   IL_00b2: ldc.r4 0
+   IL_00b7: newobj System.Void Monocle.SineWave::.ctor(System.Single,System.Single)
+   IL_00bc: stfld Monocle.SineWave Celeste.Puffer::idleSine
+   IL_00c1: ldarg.0
+   IL_00c2: ldfld Monocle.SineWave Celeste.Puffer::idleSine
+   IL_00c7: callvirt Monocle.SineWave Monocle.SineWave::Randomize()
+ + IL_10000: ldarg.0 @ [StrawberryJam2021::]Celeste.Mod.StrawberryJam2021.Entities.SpeedPreservePuffer.onPufferConstructor(ILContext)
+ + IL_10001: ldarg.0 @ [StrawberryJam2021::]Celeste.Mod.StrawberryJam2021.Entities.SpeedPreservePuffer.onPufferConstructor(ILContext)
+ + IL_10002: ldfld Monocle.SineWave Celeste.Puffer::idleSine @ [StrawberryJam2021::]Celeste.Mod.StrawberryJam2021.Entities.SpeedPreservePuffer.onPufferConstructor(ILContext)
+ + IL_10003: ldc.i4 0 @ [StrawberryJam2021::]Celeste.Mod.StrawberryJam2021.Entities.SpeedPreservePuffer.onPufferConstructor(ILContext)
+ + IL_10004: ldc.i4 0 @ [StrawberryJam2021::]Celeste.Mod.StrawberryJam2021.Entities.SpeedPreservePuffer.onPufferConstructor(ILContext)
+ + IL_10005: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [StrawberryJam2021::]Celeste.Mod.StrawberryJam2021.Entities.SpeedPreservePuffer.onPufferConstructor(ILContext)
+       => Invoke: [StrawberryJam2021::]Celeste.Mod.StrawberryJam2021.Entities.SpeedPreservePuffer+<>c.<onPufferConstructor>b__6_0(Puffer,SineWave)
+ + IL_10006: call System.Void MonoMod.Cil.FastDelegateInvokers::InvokeVoidVal2<Celeste.Puffer,Monocle.SineWave>(T0,T1,MonoMod.Cil.FastDelegateInvokers/VoidVal2`2<T0,T1>) @ [StrawberryJam2021::]Celeste.Mod.StrawberryJam2021.Entities.SpeedPreservePuffer.onPufferConstructor(ILContext)
+   IL_00cc: pop
+   IL_00cd: ldarg.0
+   IL_00ce: ldarg.0
+   IL_00cf: ldfld Monocle.SineWave Celeste.Puffer::idleSine
+   IL_00d4: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_00d9: ldarg.0
+   IL_00da: ldarg.0
+   IL_00db: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_00e0: stfld Microsoft.Xna.Framework.Vector2 Celeste.Puffer::anchorPosition
+   IL_00e5: ldarg.0
+   IL_00e6: ldarg.0
+   IL_00e7: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_00ec: ldarg.0
+   IL_00ed: ldfld Monocle.SineWave Celeste.Puffer::idleSine
+   IL_00f2: callvirt System.Single Monocle.SineWave::get_Value()
+   IL_00f7: ldc.r4 3
+   IL_00fc: mul
+   IL_00fd: ldarg.0
+   IL_00fe: ldfld Monocle.SineWave Celeste.Puffer::idleSine
+   IL_0103: callvirt System.Single Monocle.SineWave::get_ValueOverTwo()
+   IL_0108: ldc.r4 2
+   IL_010d: mul
+   IL_010e: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_0113: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0118: stfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_011d: ldarg.0
+   IL_011e: ldc.i4.0
+   IL_011f: stfld Celeste.Puffer/States Celeste.Puffer::state
+   IL_0124: ldarg.0
+   IL_0125: ldarg.0
+   IL_0126: ldarg.0
+   IL_0127: ldarg.0
+   IL_0128: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_012d: dup
+   IL_012e: stloc.1
+   IL_012f: stfld Microsoft.Xna.Framework.Vector2 Celeste.Puffer::lastSpeedPosition
+   IL_0134: ldloc.1
+   IL_0135: dup
+   IL_0136: stloc.1
+   IL_0137: stfld Microsoft.Xna.Framework.Vector2 Celeste.Puffer::lastSinePosition
+   IL_013c: ldloc.1
+   IL_013d: stfld Microsoft.Xna.Framework.Vector2 Celeste.Puffer::startPosition
+   IL_0142: ldarg.0
+   IL_0143: ldc.r4 40
+   IL_0148: ldc.r4 0
+   IL_014d: ldc.r4 0
+   IL_0152: newobj System.Void Monocle.Circle::.ctor(System.Single,System.Single,System.Single)
+   IL_0157: stfld Monocle.Circle Celeste.Puffer::pushRadius
+   IL_015c: ldarg.0
+   IL_015d: ldc.r4 32
+   IL_0162: ldc.r4 0
+   IL_0167: ldc.r4 0
+   IL_016c: newobj System.Void Monocle.Circle::.ctor(System.Single,System.Single,System.Single)
+   IL_0171: stfld Monocle.Circle Celeste.Puffer::detectRadius
+   IL_0176: ldarg.0
+   IL_0177: ldc.r4 16
+   IL_017c: ldc.r4 0
+   IL_0181: ldc.r4 0
+   IL_0186: newobj System.Void Monocle.Circle::.ctor(System.Single,System.Single,System.Single)
+   IL_018b: stfld Monocle.Circle Celeste.Puffer::breakWallsRadius
+   IL_0190: ldarg.0
+   IL_0191: ldarg.0
+   IL_0192: ldftn System.Void Celeste.Puffer::OnCollideV(Celeste.CollisionData)
+   IL_0198: newobj System.Void Celeste.Collision::.ctor(System.Object,System.IntPtr)
+   IL_019d: stfld Celeste.Collision Celeste.Puffer::onCollideV
+   IL_01a2: ldarg.0
+   IL_01a3: ldarg.0
+   IL_01a4: ldftn System.Void Celeste.Puffer::OnCollideH(Celeste.CollisionData)
+   IL_01aa: newobj System.Void Celeste.Collision::.ctor(System.Object,System.IntPtr)
+   IL_01af: stfld Celeste.Collision Celeste.Puffer::onCollideH
+   IL_01b4: ldarg.0
+   IL_01b5: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_One()
+   IL_01ba: stfld Microsoft.Xna.Framework.Vector2 Celeste.Puffer::scale
+   IL_01bf: ldarg.0
+   IL_01c0: ldc.r4 0.6
+   IL_01c5: ldc.r4 2.5
+   IL_01ca: ldarg.0
+   IL_01cb: ldftn System.Void Celeste.Puffer::<.ctor>b__34_0(System.Single)
+   IL_01d1: newobj System.Void System.Action`1<System.Single>::.ctor(System.Object,System.IntPtr)
+   IL_01d6: ldc.i4.0
+   IL_01d7: ldc.i4.0
+   IL_01d8: call Monocle.Wiggler Monocle.Wiggler::Create(System.Single,System.Single,System.Action`1<System.Single>,System.Boolean,System.Boolean)
+   IL_01dd: stfld Monocle.Wiggler Celeste.Puffer::bounceWiggler
+   IL_01e2: ldarg.0
+   IL_01e3: ldarg.0
+   IL_01e4: ldfld Monocle.Wiggler Celeste.Puffer::bounceWiggler
+   IL_01e9: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_01ee: ldarg.0
+   IL_01ef: ldc.r4 0.6
+   IL_01f4: ldc.r4 2
+   IL_01f9: ldnull
+   IL_01fa: ldc.i4.0
+   IL_01fb: ldc.i4.0
+   IL_01fc: call Monocle.Wiggler Monocle.Wiggler::Create(System.Single,System.Single,System.Action`1<System.Single>,System.Boolean,System.Boolean)
+   IL_0201: stfld Monocle.Wiggler Celeste.Puffer::inflateWiggler
+   IL_0206: ldarg.0
+   IL_0207: ldarg.0
+   IL_0208: ldfld Monocle.Wiggler Celeste.Puffer::inflateWiggler
+   IL_020d: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_0212: ret

@@ -1,0 +1,136 @@
+On{eOBYz5DYdKo}: {UNKNOWN_DETOUR: Priority: 0}[SkinModHelperPlus::]Celeste.Mod.SkinModHelper.InputSearchUI.onOverworldConstruct(orig_ctor,Overworld,OverworldLoader)
+On{fMZpq0+bNEI}: {UNKNOWN_DETOUR: Priority: 0}[Randomizer::]Celeste.Mod.Randomizer.RandoModule.HideMaddy(orig_ctor,Overworld,OverworldLoader)
+On{USq38mlUA7Q}: {ExtendedVariantMode_Default: }[ExtendedVariantMode::]ExtendedVariants.UI.InputSearchUI.onOverworldConstruct(orig_ctor,Overworld,OverworldLoader)
+On{qlxkyaGWkKM}: [AudioSplitter::]Celeste.Mod.AudioSplitter.Module.AudioSplitterModule+AudioSplitterModuleHooks.Overworld_ctor(orig_ctor,Overworld,OverworldLoader)
+[V_0] Celeste.MountainRenderer
+[V_1] Monocle.Entity
+[V_2] Celeste.InputEntity
+[V_3] Celeste.Snow3D
+[V_4] Celeste.Maddy3D
+   IL_0000: ldarg.0
+   IL_0001: newobj System.Void System.Collections.Generic.List`1<Celeste.Oui>::.ctor()
+   IL_0006: stfld System.Collections.Generic.List`1<Celeste.Oui> Celeste.Overworld::UIs
+   IL_000b: ldarg.0
+   IL_000c: ldc.i4.1
+   IL_000d: stfld System.Boolean Celeste.Overworld::ShowInputUI
+   IL_0012: ldarg.0
+   IL_0013: ldc.i4.1
+   IL_0014: stfld System.Boolean Celeste.Overworld::ShowConfirmUI
+   IL_0019: ldarg.0
+   IL_001a: ldc.i4.m1
+   IL_001b: stfld System.Int32 Celeste.Overworld::lastArea
+   IL_0020: ldarg.0
+   IL_0021: call System.Void Monocle.Scene::.ctor()
+   IL_0026: ldarg.0
+   IL_0027: ldarg.0
+   IL_0028: newobj System.Void Celeste.MountainRenderer::.ctor()
+   IL_002d: dup
+   IL_002e: stloc.0
+   IL_002f: stfld Celeste.MountainRenderer Celeste.Overworld::Mountain
+   IL_0034: ldloc.0
+   IL_0035: call System.Void Monocle.Scene::Add(Monocle.Renderer)
+   IL_003a: ldarg.0
+   IL_003b: newobj System.Void Celeste.HudRenderer::.ctor()
+   IL_0040: call System.Void Monocle.Scene::Add(Monocle.Renderer)
+   IL_0045: ldarg.0
+   IL_0046: ldarg.0
+   IL_0047: newobj System.Void Monocle.Entity::.ctor()
+   IL_004c: dup
+   IL_004d: stloc.1
+   IL_004e: stfld Monocle.Entity Celeste.Overworld::routineEntity
+   IL_0053: ldloc.1
+   IL_0054: call System.Void Monocle.Scene::Add(Monocle.Entity)
+   IL_0059: ldarg.0
+   IL_005a: ldarg.0
+   IL_005b: newobj System.Void Celeste.InputEntity::.ctor()
+   IL_0060: dup
+   IL_0061: stloc.2
+   IL_0062: stfld Celeste.InputEntity Celeste.Overworld::inputEntity
+   IL_0067: ldloc.2
+   IL_0068: call System.Void Monocle.Scene::Add(Monocle.Entity)
+   IL_006d: ldarg.0
+   IL_006e: ldarg.1
+   IL_006f: ldfld Celeste.HiresSnow Celeste.OverworldLoader::Snow
+   IL_0074: stfld Celeste.HiresSnow Celeste.Overworld::Snow
+   IL_0079: ldarg.0
+   IL_007a: ldfld Celeste.HiresSnow Celeste.Overworld::Snow
+   IL_007f: brtrue.s IL_0091
+   IL_0081: ldarg.0
+   IL_0082: ldc.r4 0.45
+   IL_0087: newobj System.Void Celeste.HiresSnow::.ctor(System.Single)
+   IL_008c: stfld Celeste.HiresSnow Celeste.Overworld::Snow
+   IL_0091: ldarg.0
+   IL_0092: ldarg.0
+   IL_0093: ldfld Celeste.HiresSnow Celeste.Overworld::Snow
+   IL_0098: call System.Void Monocle.Scene::Add(Monocle.Renderer)
+   IL_009d: ldarg.0
+   IL_009e: call Monocle.RendererList Monocle.Scene::get_RendererList()
+   IL_00a3: callvirt System.Void Monocle.RendererList::UpdateLists()
+   IL_00a8: ldarg.0
+   IL_00a9: ldarg.0
+   IL_00aa: ldarg.0
+   IL_00ab: ldfld Celeste.MountainRenderer Celeste.Overworld::Mountain
+   IL_00b0: ldfld Celeste.MountainModel Celeste.MountainRenderer::Model
+   IL_00b5: newobj System.Void Celeste.Snow3D::.ctor(Celeste.MountainModel)
+   IL_00ba: dup
+   IL_00bb: stloc.3
+   IL_00bc: stfld Celeste.Snow3D Celeste.Overworld::Snow3D
+   IL_00c1: ldloc.3
+   IL_00c2: call System.Void Monocle.Scene::Add(Monocle.Entity)
+   IL_00c7: ldarg.0
+   IL_00c8: ldarg.0
+   IL_00c9: ldfld Celeste.MountainRenderer Celeste.Overworld::Mountain
+   IL_00ce: ldfld Celeste.MountainModel Celeste.MountainRenderer::Model
+   IL_00d3: ldc.r4 0
+   IL_00d8: ldc.r4 31
+   IL_00dd: ldc.r4 0
+   IL_00e2: newobj System.Void Microsoft.Xna.Framework.Vector3::.ctor(System.Single,System.Single,System.Single)
+   IL_00e7: newobj System.Void Celeste.MoonParticle3D::.ctor(Celeste.MountainModel,Microsoft.Xna.Framework.Vector3)
+   IL_00ec: call System.Void Monocle.Scene::Add(Monocle.Entity)
+   IL_00f1: ldarg.0
+   IL_00f2: ldarg.0
+   IL_00f3: ldarg.0
+   IL_00f4: ldfld Celeste.MountainRenderer Celeste.Overworld::Mountain
+   IL_00f9: newobj System.Void Celeste.Maddy3D::.ctor(Celeste.MountainRenderer)
+   IL_00fe: dup
+   IL_00ff: stloc.s V_4
+   IL_0101: stfld Celeste.Maddy3D Celeste.Overworld::Maddy
+   IL_0106: ldloc.s V_4
+   IL_0108: call System.Void Monocle.Scene::Add(Monocle.Entity)
+   IL_010d: ldarg.0
+   IL_010e: ldarg.1
+   IL_010f: ldfld Celeste.Overworld/StartMode Celeste.OverworldLoader::StartMode
+   IL_0114: callvirt System.Void Celeste.Overworld::ReloadMenus(Celeste.Overworld/StartMode)
+   IL_0119: ldarg.0
+   IL_011a: ldfld Celeste.MountainRenderer Celeste.Overworld::Mountain
+   IL_011f: ldarg.0
+   IL_0120: ldftn System.Void Celeste.Overworld::<.ctor>b__21_0()
+   IL_0126: newobj System.Void System.Action::.ctor(System.Object,System.IntPtr)
+   IL_012b: stfld System.Action Celeste.MountainRenderer::OnEaseEnd
+   IL_0130: ldarg.0
+   IL_0131: ldarg.0
+   IL_0132: ldfld Celeste.MountainRenderer Celeste.Overworld::Mountain
+   IL_0137: callvirt System.Int32 Celeste.MountainRenderer::get_Area()
+   IL_013c: stfld System.Int32 Celeste.Overworld::lastArea
+   IL_0141: ldarg.0
+   IL_0142: ldfld Celeste.MountainRenderer Celeste.Overworld::Mountain
+   IL_0147: callvirt System.Int32 Celeste.MountainRenderer::get_Area()
+   IL_014c: ldc.i4.0
+   IL_014d: bge.s IL_015d
+   IL_014f: ldarg.0
+   IL_0150: ldfld Celeste.Maddy3D Celeste.Overworld::Maddy
+   IL_0155: ldc.i4.1
+   IL_0156: callvirt System.Void Celeste.Maddy3D::Hide(System.Boolean)
+   IL_015b: br.s IL_0182
+   IL_015d: ldarg.0
+   IL_015e: ldfld Celeste.Maddy3D Celeste.Overworld::Maddy
+   IL_0163: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
+   IL_0168: ldarg.0
+   IL_0169: ldfld Celeste.MountainRenderer Celeste.Overworld::Mountain
+   IL_016e: callvirt System.Int32 Celeste.MountainRenderer::get_Area()
+   IL_0173: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
+   IL_0178: ldfld Microsoft.Xna.Framework.Vector3 Celeste.AreaData::MountainCursor
+   IL_017d: stfld Microsoft.Xna.Framework.Vector3 Celeste.Maddy3D::Position
+   IL_0182: ldsfld Celeste.Settings Celeste.Settings::Instance
+   IL_0187: callvirt System.Void Celeste.Settings::ApplyVolumes()
+   IL_018c: ret

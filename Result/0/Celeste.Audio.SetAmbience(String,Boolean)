@@ -1,0 +1,45 @@
+On{WUqKyq7YsDI}: {UNKNOWN_DETOUR: Priority: 0}[CollabUtils2::]Celeste.Mod.CollabUtils2.UI.InGameOverworldHelper.OnSetAmbience(orig_SetAmbience,String,Boolean)
+[V_0] FMOD.Studio.EventInstance
+[V_1] System.Nullable`1<Microsoft.Xna.Framework.Vector2>
+   IL_0000: ldarg.0
+   IL_0001: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_0006: brtrue.s IL_0015
+   IL_0008: ldarg.0
+   IL_0009: ldstr "null"
+   IL_000e: call System.Boolean System.String::op_Equality(System.String,System.String)
+   IL_0013: brfalse.s IL_002d
+   IL_0015: ldsfld FMOD.Studio.EventInstance Celeste.Audio::currentAmbientEvent
+   IL_001a: ldc.i4.1
+   IL_001b: call System.Void Celeste.Audio::Stop(FMOD.Studio.EventInstance,System.Boolean)
+   IL_0020: ldsflda FMOD.Studio.EventInstance Celeste.Audio::currentAmbientEvent
+   IL_0025: initobj FMOD.Studio.EventInstance
+   IL_002b: br.s IL_0076
+   IL_002d: ldsfld FMOD.Studio.EventInstance Celeste.Audio::currentAmbientEvent
+   IL_0032: call System.String Celeste.Audio::GetEventName(FMOD.Studio.EventInstance)
+   IL_0037: ldarg.0
+   IL_0038: ldc.i4.5
+   IL_0039: callvirt System.Boolean System.String::Equals(System.String,System.StringComparison)
+   IL_003e: brtrue.s IL_0076
+   IL_0040: ldsfld FMOD.Studio.EventInstance Celeste.Audio::currentAmbientEvent
+   IL_0045: ldc.i4.1
+   IL_0046: call System.Void Celeste.Audio::Stop(FMOD.Studio.EventInstance,System.Boolean)
+   IL_004b: ldarg.0
+   IL_004c: ldloca.s V_1
+   IL_004e: initobj System.Nullable`1<Microsoft.Xna.Framework.Vector2>
+   IL_0054: ldloc.1
+   IL_0055: call FMOD.Studio.EventInstance Celeste.Audio::CreateInstance(System.String,System.Nullable`1<Microsoft.Xna.Framework.Vector2>)
+   IL_005a: stloc.0
+   IL_005b: ldloca.s V_0
+   IL_005d: call System.Boolean FMOD.Studio.EventInstance::isValid()
+   IL_0062: ldarg.1
+   IL_0063: and
+   IL_0064: brfalse.s IL_006e
+   IL_0066: ldloca.s V_0
+   IL_0068: call FMOD.RESULT FMOD.Studio.EventInstance::start()
+   IL_006d: pop
+   IL_006e: ldloc.0
+   IL_006f: stsfld FMOD.Studio.EventInstance Celeste.Audio::currentAmbientEvent
+   IL_0074: ldc.i4.1
+   IL_0075: ret
+   IL_0076: ldc.i4.0
+   IL_0077: ret

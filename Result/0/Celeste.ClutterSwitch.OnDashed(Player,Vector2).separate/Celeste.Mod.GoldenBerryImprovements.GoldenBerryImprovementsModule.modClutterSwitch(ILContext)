@@ -1,0 +1,87 @@
+[V_0] System.Int32
+   IL_0000: ldarg.0
+   IL_0001: ldfld System.Boolean Celeste.ClutterSwitch::pressed
+   IL_0006: brtrue IL_0122
+   IL_000b: ldarg.2
+   IL_000c: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_UnitY()
+   IL_0011: call System.Boolean Microsoft.Xna.Framework.Vector2::op_Equality(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0016: brfalse IL_0122
+   IL_001b: ldc.r4 0.2
+ + IL_10000: pop @ [GoldenBerryImprovements::]Celeste.Mod.GoldenBerryImprovements.GoldenBerryImprovementsModule.modClutterSwitch(ILContext)
+ + IL_10001: call System.Single Celeste.Mod.GoldenBerryImprovements.GoldenBerryImprovementsModule::GetClutterSwitchSpeed() @ [GoldenBerryImprovements::]Celeste.Mod.GoldenBerryImprovements.GoldenBerryImprovementsModule.modClutterSwitch(ILContext)
+   IL_0020: call System.Void Celeste.Celeste::Freeze(System.Single)
+   IL_0025: ldc.i4.2
+   IL_0026: ldc.i4.1
+   IL_0027: call System.Void Celeste.Input::Rumble(Celeste.RumbleStrength,Celeste.RumbleLength)
+   IL_002c: ldarg.0
+   IL_002d: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_0032: isinst Celeste.Level
+   IL_0037: dup
+   IL_0038: ldfld Celeste.Session Celeste.Level::Session
+   IL_003d: ldstr "oshiro_clutter_cleared_"
+   IL_0042: ldarg.0
+   IL_0043: ldfld Celeste.ClutterBlock/Colors Celeste.ClutterSwitch::color
+   IL_0048: stloc.0
+   IL_0049: ldloca.s V_0
+   IL_004b: call System.String System.Int32::ToString()
+   IL_0050: call System.String System.String::Concat(System.String,System.String)
+   IL_0055: ldc.i4.1
+   IL_0056: callvirt System.Void Celeste.Session::SetFlag(System.String,System.Boolean)
+   IL_005b: dup
+   IL_005c: ldfld Celeste.Session Celeste.Level::Session
+   IL_0061: ldstr "oshiro_clutter_door_open"
+   IL_0066: ldc.i4.0
+   IL_0067: callvirt System.Void Celeste.Session::SetFlag(System.String,System.Boolean)
+   IL_006c: ldarg.0
+   IL_006d: ldfld Celeste.VertexLight Celeste.ClutterSwitch::vertexLight
+   IL_0072: ldc.r4 64
+   IL_0077: callvirt System.Void Celeste.VertexLight::set_StartRadius(System.Single)
+   IL_007c: ldarg.0
+   IL_007d: ldfld Celeste.VertexLight Celeste.ClutterSwitch::vertexLight
+   IL_0082: ldc.r4 128
+   IL_0087: callvirt System.Void Celeste.VertexLight::set_EndRadius(System.Single)
+   IL_008c: dup
+   IL_008d: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_UnitY()
+   IL_0092: ldc.r4 0.6
+   IL_0097: callvirt System.Void Celeste.Level::DirectionalShake(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_009c: ldfld Monocle.ParticleSystem Celeste.Level::Particles
+   IL_00a1: ldsfld Monocle.ParticleType Celeste.ClutterSwitch::P_Pressed
+   IL_00a6: ldc.i4.s 20
+   IL_00a8: ldarg.0
+   IL_00a9: call Microsoft.Xna.Framework.Vector2 Monocle.Entity::get_TopCenter()
+   IL_00ae: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_UnitY()
+   IL_00b3: ldc.r4 10
+   IL_00b8: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Multiply(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_00bd: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Subtraction(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_00c2: ldc.r4 16
+   IL_00c7: ldc.r4 8
+   IL_00cc: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_00d1: callvirt System.Void Monocle.ParticleSystem::Emit(Monocle.ParticleType,System.Int32,Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_00d6: ldarg.0
+   IL_00d7: callvirt System.Void Celeste.ClutterSwitch::BePressed()
+   IL_00dc: ldarg.0
+   IL_00dd: ldfld Monocle.Sprite Celeste.ClutterSwitch::sprite
+   IL_00e2: ldflda Microsoft.Xna.Framework.Vector2 Monocle.GraphicsComponent::Scale
+   IL_00e7: ldc.r4 1.5
+   IL_00ec: stfld System.Single Microsoft.Xna.Framework.Vector2::X
+   IL_00f1: ldarg.0
+   IL_00f2: ldfld Celeste.ClutterBlock/Colors Celeste.ClutterSwitch::color
+   IL_00f7: ldc.i4.3
+   IL_00f8: bne.un.s IL_010f
+   IL_00fa: ldarg.0
+   IL_00fb: ldarg.0
+   IL_00fc: ldarg.1
+   IL_00fd: callvirt System.Collections.IEnumerator Celeste.ClutterSwitch::LightningRoutine(Celeste.Player)
+   IL_0102: ldc.i4.1
+   IL_0103: newobj System.Void Monocle.Coroutine::.ctor(System.Collections.IEnumerator,System.Boolean)
+   IL_0108: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_010d: br.s IL_0122
+   IL_010f: ldarg.0
+   IL_0110: ldarg.0
+   IL_0111: ldarg.1
+   IL_0112: callvirt System.Collections.IEnumerator Celeste.ClutterSwitch::AbsorbRoutine(Celeste.Player)
+   IL_0117: ldc.i4.1
+   IL_0118: newobj System.Void Monocle.Coroutine::.ctor(System.Collections.IEnumerator,System.Boolean)
+   IL_011d: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_0122: ldc.i4.1
+   IL_0123: ret

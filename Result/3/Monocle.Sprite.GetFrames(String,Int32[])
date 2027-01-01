@@ -1,0 +1,88 @@
+[V_0] Monocle.MTexture[]
+[V_1] System.String
+[V_2] Monocle.MTexture[]
+[V_3] System.Int32
+[V_4] Monocle.MTexture
+   IL_0000: ldarg.2
+   IL_0001: brfalse.s IL_0007
+   IL_0003: ldarg.2
+   IL_0004: ldlen
+   IL_0005: brtrue.s IL_0026
+   IL_0007: ldarg.0
+   IL_0008: ldfld Monocle.Atlas Monocle.Sprite::atlas
+   IL_000d: ldarg.0
+   IL_000e: ldfld System.String Monocle.Sprite::Path
+   IL_0013: ldarg.1
+   IL_0014: call System.String System.String::Concat(System.String,System.String)
+   IL_0019: callvirt System.Collections.Generic.List`1<Monocle.MTexture> Monocle.Atlas::GetAtlasSubtextures(System.String)
+   IL_001e: callvirt !0[] System.Collections.Generic.List`1<Monocle.MTexture>::ToArray()
+   IL_0023: stloc.0
+   IL_0024: br.s IL_0088
+   IL_0026: ldarg.0
+   IL_0027: ldfld System.String Monocle.Sprite::Path
+   IL_002c: ldarg.1
+   IL_002d: call System.String System.String::Concat(System.String,System.String)
+   IL_0032: stloc.1
+   IL_0033: ldarg.2
+   IL_0034: ldlen
+   IL_0035: conv.i4
+   IL_0036: newarr Monocle.MTexture
+   IL_003b: stloc.2
+   IL_003c: ldc.i4.0
+   IL_003d: stloc.3
+   IL_003e: br.s IL_0080
+   IL_0040: ldarg.0
+   IL_0041: ldfld Monocle.Atlas Monocle.Sprite::atlas
+   IL_0046: ldloc.1
+   IL_0047: ldarg.2
+   IL_0048: ldloc.3
+   IL_0049: ldelem.i4
+   IL_004a: callvirt Monocle.MTexture Monocle.Atlas::GetAtlasSubtexturesAt(System.String,System.Int32)
+   IL_004f: stloc.s V_4
+   IL_0051: ldloc.s V_4
+   IL_0053: brtrue.s IL_0077
+   IL_0055: ldstr "Can't find sprite "
+   IL_005a: ldloc.1
+   IL_005b: ldstr " with index "
+   IL_0060: ldarg.2
+   IL_0061: ldloc.3
+   IL_0062: ldelema System.Int32
+   IL_0067: call System.String System.Int32::ToString()
+   IL_006c: call System.String System.String::Concat(System.String,System.String,System.String,System.String)
+   IL_0071: newobj System.Void System.Exception::.ctor(System.String)
+   IL_0076: throw
+   IL_0077: ldloc.2
+   IL_0078: ldloc.3
+   IL_0079: ldloc.s V_4
+   IL_007b: stelem.ref
+   IL_007c: ldloc.3
+   IL_007d: ldc.i4.1
+   IL_007e: add
+   IL_007f: stloc.3
+   IL_0080: ldloc.3
+   IL_0081: ldarg.2
+   IL_0082: ldlen
+   IL_0083: conv.i4
+   IL_0084: blt.s IL_0040
+   IL_0086: ldloc.2
+   IL_0087: stloc.0
+   IL_0088: ldarg.0
+   IL_0089: ldloc.0
+   IL_008a: ldc.i4.0
+   IL_008b: ldelem.ref
+   IL_008c: callvirt System.Int32 Monocle.MTexture::get_Width()
+   IL_0091: ldarg.0
+   IL_0092: ldfld System.Int32 Monocle.Sprite::width
+   IL_0097: call System.Int32 System.Math::Max(System.Int32,System.Int32)
+   IL_009c: stfld System.Int32 Monocle.Sprite::width
+   IL_00a1: ldarg.0
+   IL_00a2: ldloc.0
+   IL_00a3: ldc.i4.0
+   IL_00a4: ldelem.ref
+   IL_00a5: callvirt System.Int32 Monocle.MTexture::get_Height()
+   IL_00aa: ldarg.0
+   IL_00ab: ldfld System.Int32 Monocle.Sprite::height
+   IL_00b0: call System.Int32 System.Math::Max(System.Int32,System.Int32)
+   IL_00b5: stfld System.Int32 Monocle.Sprite::height
+   IL_00ba: ldloc.0
+   IL_00bb: ret

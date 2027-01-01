@@ -1,0 +1,12 @@
+On{ug9HY95Tvtw}: {UNKNOWN_DETOUR: Priority: 0}[AlwaysShowStrawDisplay::]VanillaTweaks.Jukebox.Audio_SetMusicParam(orig_SetMusicParam,String,Single)
+On{uCP/35Y9u8s}: {UNKNOWN_DETOUR: Priority: 0}[Emik.Kebnekaise.Gramophones::]Emik.Kebnekaise.Gramophones.Gramophone.SetMusicParam(orig_SetMusicParam,String,Single)
+   IL_0000: ldsflda FMOD.Studio.EventInstance Celeste.Audio::currentMusicEvent
+   IL_0005: call System.Boolean FMOD.Studio.EventInstance::isValid()
+   IL_000a: brfalse.s IL_001a
+   IL_000c: ldsflda FMOD.Studio.EventInstance Celeste.Audio::currentMusicEvent
+   IL_0011: ldarg.0
+   IL_0012: ldarg.1
+   IL_0013: ldc.i4.0
+   IL_0014: call FMOD.RESULT FMOD.Studio.EventInstance::setParameterByName(System.String,System.Single,System.Boolean)
+   IL_0019: pop
+   IL_001a: ret

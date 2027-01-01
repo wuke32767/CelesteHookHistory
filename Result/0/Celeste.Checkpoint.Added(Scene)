@@ -1,0 +1,107 @@
+On{8qb6b4XwnU4}: {UNKNOWN_DETOUR: Priority: 0}[LuckyHelper::]LuckyHelper.Modules.FindLastCheckpointModule.CheckpointOnAdded(orig_Added,Checkpoint,Scene)
+On{bvpsW6Arw5U}: {UNKNOWN_DETOUR: Priority: 0}[ReallyBigHelper::]Celeste.Mod.ReallyBigHelper.ReallyBigHelperModule.newCheckpoint(orig_Added,Checkpoint,Scene)
+On{NTJxX7lFqcA}: [GoldenBerryImprovements::]Celeste.Mod.GoldenBerryImprovements.GoldenBerryImprovementsModule.newAdded(orig_Added,Checkpoint,Scene)
+[V_0] Celeste.Level
+[V_1] System.Int32
+[V_2] System.String
+[V_3] Monocle.Image
+[V_4] Monocle.Sprite
+   IL_0000: ldarg.0
+   IL_0001: ldarg.1
+   IL_0002: call System.Void Monocle.Entity::Added(Monocle.Scene)
+   IL_0007: ldarg.0
+   IL_0008: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_000d: isinst Celeste.Level
+   IL_0012: stloc.0
+   IL_0013: ldloc.0
+   IL_0014: ldfld Celeste.Session Celeste.Level::Session
+   IL_0019: ldflda Celeste.AreaKey Celeste.Session::Area
+   IL_001e: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_0023: stloc.1
+   IL_0024: ldstr ""
+   IL_0029: stloc.2
+   IL_002a: ldarg.0
+   IL_002b: ldfld System.String Celeste.Checkpoint::bg
+   IL_0030: call System.Boolean System.String::IsNullOrWhiteSpace(System.String)
+   IL_0035: brfalse.s IL_004b
+   IL_0037: ldstr "objects/checkpoint/bg/"
+   IL_003c: ldloca.s V_1
+   IL_003e: call System.String System.Int32::ToString()
+   IL_0043: call System.String System.String::Concat(System.String,System.String)
+   IL_0048: stloc.2
+   IL_0049: br.s IL_005c
+   IL_004b: ldstr "objects/checkpoint/bg/"
+   IL_0050: ldarg.0
+   IL_0051: ldfld System.String Celeste.Checkpoint::bg
+   IL_0056: call System.String System.String::Concat(System.String,System.String)
+   IL_005b: stloc.2
+   IL_005c: ldsfld Monocle.Atlas Celeste.GFX::Game
+   IL_0061: ldloc.2
+   IL_0062: callvirt System.Boolean Monocle.Atlas::Has(System.String)
+   IL_0067: brfalse.s IL_009e
+   IL_0069: ldarg.0
+   IL_006a: ldarg.0
+   IL_006b: ldsfld Monocle.Atlas Celeste.GFX::Game
+   IL_0070: ldloc.2
+   IL_0071: callvirt Monocle.MTexture Monocle.Atlas::get_Item(System.String)
+   IL_0076: newobj System.Void Monocle.Image::.ctor(Monocle.MTexture)
+   IL_007b: dup
+   IL_007c: stloc.3
+   IL_007d: stfld Monocle.Image Celeste.Checkpoint::image
+   IL_0082: ldloc.3
+   IL_0083: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_0088: ldarg.0
+   IL_0089: ldfld Monocle.Image Celeste.Checkpoint::image
+   IL_008e: ldc.r4 0.5
+   IL_0093: ldc.r4 1
+   IL_0098: callvirt Monocle.Image Monocle.Image::JustifyOrigin(System.Single,System.Single)
+   IL_009d: pop
+   IL_009e: ldarg.0
+   IL_009f: ldarg.0
+   IL_00a0: ldsfld Monocle.SpriteBank Celeste.GFX::SpriteBank
+   IL_00a5: ldstr "checkpoint_highlight"
+   IL_00aa: callvirt Monocle.Sprite Monocle.SpriteBank::Create(System.String)
+   IL_00af: dup
+   IL_00b0: stloc.s V_4
+   IL_00b2: stfld Monocle.Sprite Celeste.Checkpoint::sprite
+   IL_00b7: ldloc.s V_4
+   IL_00b9: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_00be: ldarg.0
+   IL_00bf: ldfld Monocle.Sprite Celeste.Checkpoint::sprite
+   IL_00c4: ldstr "off"
+   IL_00c9: ldc.i4.0
+   IL_00ca: ldc.i4.0
+   IL_00cb: callvirt System.Void Monocle.Sprite::Play(System.String,System.Boolean,System.Boolean)
+   IL_00d0: ldarg.0
+   IL_00d1: ldarg.0
+   IL_00d2: ldsfld Monocle.SpriteBank Celeste.GFX::SpriteBank
+   IL_00d7: ldstr "checkpoint_flash"
+   IL_00dc: callvirt Monocle.Sprite Monocle.SpriteBank::Create(System.String)
+   IL_00e1: dup
+   IL_00e2: stloc.s V_4
+   IL_00e4: stfld Monocle.Sprite Celeste.Checkpoint::flash
+   IL_00e9: ldloc.s V_4
+   IL_00eb: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_00f0: ldarg.0
+   IL_00f1: ldfld Monocle.Sprite Celeste.Checkpoint::flash
+   IL_00f6: ldc.i4.0
+   IL_00f7: stfld System.Boolean Monocle.Component::Visible
+   IL_00fc: ldarg.0
+   IL_00fd: ldfld Monocle.Sprite Celeste.Checkpoint::flash
+   IL_0102: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::get_White()
+   IL_0107: ldc.r4 0.6
+   IL_010c: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::op_Multiply(Microsoft.Xna.Framework.Color,System.Single)
+   IL_0111: stfld Microsoft.Xna.Framework.Color Monocle.GraphicsComponent::Color
+   IL_0116: ldsfld Celeste.SaveData Celeste.SaveData::Instance
+   IL_011b: ldloc.0
+   IL_011c: ldfld Celeste.Session Celeste.Level::Session
+   IL_0121: ldfld Celeste.AreaKey Celeste.Session::Area
+   IL_0126: ldloc.0
+   IL_0127: ldfld Celeste.Session Celeste.Level::Session
+   IL_012c: ldfld System.String Celeste.Session::Level
+   IL_0131: callvirt System.Boolean Celeste.SaveData::HasCheckpoint(Celeste.AreaKey,System.String)
+   IL_0136: brfalse.s IL_013f
+   IL_0138: ldarg.0
+   IL_0139: ldc.i4.0
+   IL_013a: callvirt System.Void Celeste.Checkpoint::TurnOn(System.Boolean)
+   IL_013f: ret

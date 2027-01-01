@@ -1,0 +1,178 @@
+[V_0] Celeste.Player/<>c__DisplayClass344_0
+[V_1] System.Boolean
+[V_2] Celeste.PlayerDeadBody
+[V_3] Celeste.Lookout
+[V_4] System.Collections.Generic.List`1/Enumerator<Celeste.Follower>
+[V_5] Celeste.Follower
+   IL_0000: newobj System.Void Celeste.Player/<>c__DisplayClass344_0::.ctor()
+   IL_0005: stloc.0
+   IL_0006: ldloc.0
+   IL_0007: ldarg.0
+   IL_0008: ldfld Celeste.Level Celeste.Player::level
+   IL_000d: ldfld Celeste.Session Celeste.Level::Session
+   IL_0012: stfld Celeste.Session Celeste.Player/<>c__DisplayClass344_0::session
+   IL_0017: ldarg.2
+   IL_0018: brtrue.s IL_002b
+   IL_001a: ldsfld Celeste.SaveData Celeste.SaveData::Instance
+   IL_001f: ldflda Celeste.Assists Celeste.SaveData::Assists
+   IL_0024: ldfld System.Boolean Celeste.Assists::Invincible
+   IL_0029: br.s IL_002c
+   IL_002b: ldc.i4.0
+   IL_002c: stloc.1
+   IL_002d: ldarg.0
+   IL_002e: callvirt System.Boolean Celeste.Player::get_Dead()
+   IL_0033: brtrue IL_01f1
+   IL_0038: ldloc.1
+   IL_0039: brtrue IL_01f1
+   IL_003e: ldarg.0
+   IL_003f: ldfld Monocle.StateMachine Celeste.Player::StateMachine
+   IL_0044: callvirt System.Int32 Monocle.StateMachine::get_State()
+   IL_0049: ldc.i4.s 18
+   IL_004b: beq IL_01f1
+   IL_0050: ldarg.0
+   IL_0051: ldarg.0
+   IL_0052: ldfld Celeste.SoundSource Celeste.Player::wallSlideSfx
+   IL_0057: callvirt System.Void Celeste.Player::Stop(Celeste.SoundSource)
+   IL_005c: ldarg.3
+   IL_005d: brfalse.s IL_009a
+   IL_005f: ldloc.0
+   IL_0060: ldfld Celeste.Session Celeste.Player/<>c__DisplayClass344_0::session
+   IL_0065: dup
+   IL_0066: ldfld System.Int32 Celeste.Session::Deaths
+   IL_006b: ldc.i4.1
+   IL_006c: add
+   IL_006d: stfld System.Int32 Celeste.Session::Deaths
+ + IL_10000: call System.Void Celeste.Mod.EndHelper.EndHelperModule::ILRunOnPlayerDeath() @ [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
+   IL_0072: ldloc.0
+   IL_0073: ldfld Celeste.Session Celeste.Player/<>c__DisplayClass344_0::session
+   IL_0078: dup
+   IL_0079: ldfld System.Int32 Celeste.Session::DeathsInCurrentLevel
+   IL_007e: ldc.i4.1
+   IL_007f: add
+   IL_0080: stfld System.Int32 Celeste.Session::DeathsInCurrentLevel
+   IL_0085: ldsfld Celeste.SaveData Celeste.SaveData::Instance
+   IL_008a: ldloc.0
+   IL_008b: ldfld Celeste.Session Celeste.Player/<>c__DisplayClass344_0::session
+   IL_0090: ldfld Celeste.AreaKey Celeste.Session::Area
+   IL_0095: callvirt System.Void Celeste.SaveData::AddDeath(Celeste.AreaKey)
+   IL_009a: ldloc.0
+   IL_009b: ldnull
+   IL_009c: stfld Celeste.Strawberry Celeste.Player/<>c__DisplayClass344_0::goldenStrawb
+   IL_00a1: ldarg.0
+   IL_00a2: ldfld Celeste.Leader Celeste.Player::Leader
+   IL_00a7: ldfld System.Collections.Generic.List`1<Celeste.Follower> Celeste.Leader::Followers
+   IL_00ac: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.Follower>::GetEnumerator()
+   IL_00b1: stloc.s V_4
+   IL_00b3: br.s IL_0104
+   IL_00b5: ldloca.s V_4
+   IL_00b7: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.Follower>::get_Current()
+   IL_00bc: stloc.s V_5
+   IL_00be: ldloc.s V_5
+   IL_00c0: callvirt Monocle.Entity Monocle.Component::get_Entity()
+   IL_00c5: isinst Celeste.Strawberry
+   IL_00ca: brfalse.s IL_0104
+   IL_00cc: ldloc.s V_5
+   IL_00ce: callvirt Monocle.Entity Monocle.Component::get_Entity()
+   IL_00d3: isinst Celeste.Strawberry
+   IL_00d8: callvirt System.Boolean Celeste.Strawberry::get_Golden()
+   IL_00dd: brfalse.s IL_0104
+   IL_00df: ldloc.s V_5
+   IL_00e1: callvirt Monocle.Entity Monocle.Component::get_Entity()
+   IL_00e6: isinst Celeste.Strawberry
+   IL_00eb: callvirt System.Boolean Celeste.Strawberry::get_Winged()
+   IL_00f0: brtrue.s IL_0104
+   IL_00f2: ldloc.0
+   IL_00f3: ldloc.s V_5
+   IL_00f5: callvirt Monocle.Entity Monocle.Component::get_Entity()
+   IL_00fa: isinst Celeste.Strawberry
+   IL_00ff: stfld Celeste.Strawberry Celeste.Player/<>c__DisplayClass344_0::goldenStrawb
+   IL_0104: ldloca.s V_4
+   IL_0106: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.Follower>::MoveNext()
+   IL_010b: brtrue.s IL_00b5
+   IL_010d: leave.s IL_011d
+   IL_010f: ldloca.s V_4
+   IL_0111: constrained. System.Collections.Generic.List`1/Enumerator<Celeste.Follower>
+   IL_0117: callvirt System.Void System.IDisposable::Dispose()
+   IL_011c: endfinally
+   IL_011d: ldarg.0
+   IL_011e: ldc.i4.1
+   IL_011f: callvirt System.Void Celeste.Player::set_Dead(System.Boolean)
+ + IL_10001: call System.Boolean Celeste.Mod.EndHelper.Utils.Utils_DeathHandler::CheckPlayerDeathSkipLoseFollowers() @ [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
+ + IL_10002: brtrue.s IL_012f @ [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
+   IL_0124: ldarg.0
+   IL_0125: ldfld Celeste.Leader Celeste.Player::Leader
+   IL_012a: callvirt System.Void Celeste.Leader::LoseFollowers()
+   IL_012f: ldarg.0
+   IL_0130: ldc.i4 -1000000
+   IL_0135: call System.Void Monocle.Entity::set_Depth(System.Int32)
+   IL_013a: ldarg.0
+   IL_013b: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_Zero()
+   IL_0140: stfld Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_0145: ldarg.0
+   IL_0146: ldfld Monocle.StateMachine Celeste.Player::StateMachine
+   IL_014b: ldc.i4.1
+   IL_014c: stfld System.Boolean Monocle.StateMachine::Locked
+   IL_0151: ldarg.0
+   IL_0152: ldc.i4.0
+   IL_0153: stfld System.Boolean Monocle.Entity::Collidable
+   IL_0158: ldarg.0
+   IL_0159: callvirt System.Void Celeste.Player::Drop()
+   IL_015e: ldarg.0
+   IL_015f: ldfld Celeste.Booster Celeste.Player::LastBooster
+   IL_0164: brfalse.s IL_0171
+   IL_0166: ldarg.0
+   IL_0167: ldfld Celeste.Booster Celeste.Player::LastBooster
+   IL_016c: callvirt System.Void Celeste.Booster::PlayerDied()
+   IL_0171: ldarg.0
+   IL_0172: ldfld Celeste.Level Celeste.Player::level
+   IL_0177: ldc.i4.0
+   IL_0178: stfld System.Boolean Celeste.Level::InCutscene
+   IL_017d: ldarg.0
+   IL_017e: ldfld Celeste.Level Celeste.Player::level
+   IL_0183: ldc.r4 0.3
+ + IL_10003: call System.Single Celeste.Mod.EndHelper.EndHelperModule::GetScreenShakeReplacementIntensity(System.Single) @ [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
+   IL_0188: callvirt System.Void Celeste.Level::Shake(System.Single)
+   IL_018d: ldc.i4.0
+   IL_018e: ldc.i4.1
+   IL_018f: call System.Void Celeste.Input::Rumble(Celeste.RumbleStrength,Celeste.RumbleLength)
+   IL_0194: ldarg.0
+   IL_0195: ldarg.1
+   IL_0196: newobj System.Void Celeste.PlayerDeadBody::.ctor(Celeste.Player,Microsoft.Xna.Framework.Vector2)
+   IL_019b: stloc.2
+   IL_019c: ldloc.0
+   IL_019d: ldfld Celeste.Strawberry Celeste.Player/<>c__DisplayClass344_0::goldenStrawb
+   IL_01a2: brfalse.s IL_01bd
+   IL_01a4: ldloc.2
+   IL_01a5: ldc.i4.1
+   IL_01a6: stfld System.Boolean Celeste.PlayerDeadBody::HasGolden
+   IL_01ab: ldloc.2
+   IL_01ac: ldloc.0
+   IL_01ad: ldftn System.Void Celeste.Player/<>c__DisplayClass344_0::<Die>b__0()
+   IL_01b3: newobj System.Void System.Action::.ctor(System.Object,System.IntPtr)
+   IL_01b8: stfld System.Action Celeste.PlayerDeadBody::DeathAction
+   IL_01bd: ldarg.0
+   IL_01be: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_01c3: ldloc.2
+   IL_01c4: callvirt System.Void Monocle.Scene::Add(Monocle.Entity)
+ + IL_10004: call System.Boolean Celeste.Mod.EndHelper.Utils.Utils_DeathHandler::CheckPlayerDeathSkipRemovePlayer() @ [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
+ + IL_10005: brtrue.s IL_10007 @ [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
+   IL_01c9: ldarg.0
+   IL_01ca: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_01cf: ldarg.0
+   IL_01d0: callvirt System.Void Monocle.Scene::Remove(Monocle.Entity)
+ + IL_10006: br.s IL_01d5 @ [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
+ + IL_10007: ldarg.0 @ [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
+ + IL_10008: call System.Void Celeste.Mod.EndHelper.Utils.Utils_DeathHandler::OnPlayerDeathSkip(Celeste.Player) @ [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
+   IL_01d5: ldarg.0
+   IL_01d6: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_01db: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
+   IL_01e0: callvirt !!0 Monocle.Tracker::GetEntity<Celeste.Lookout>()
+   IL_01e5: stloc.3
+   IL_01e6: ldloc.3
+   IL_01e7: brfalse.s IL_01ef
+   IL_01e9: ldloc.3
+   IL_01ea: callvirt System.Void Celeste.Lookout::StopInteracting()
+   IL_01ef: ldloc.2
+   IL_01f0: ret
+   IL_01f1: ldnull
+   IL_01f2: ret

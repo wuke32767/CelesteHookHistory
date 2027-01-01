@@ -1,0 +1,134 @@
+On{OsIgjpqb3Ok}: {UNKNOWN_DETOUR: Priority: 0}[ConditionHelper::]Celeste.Mod.ConditionHelper.ConditionWatcher.SaveData_RegisterHeartGem(orig_RegisterHeartGem,SaveData,AreaKey)
+On{WYmEJWHSiPM}: {UNKNOWN_DETOUR: Priority: 0}[CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.onRegisterHeartGem(orig_RegisterHeartGem,SaveData,AreaKey)
+On{8M9UuIs3yIE}: {UNKNOWN_DETOUR: Priority: 0}[ChroniaPointsGame::]ChroniaPointsGame.ChroniaGame.PointsSystem.CollectingHeartGem(orig_RegisterHeartGem,SaveData,AreaKey)
+On{ZdCRlHGBSWM}: {UNKNOWN_DETOUR: Priority: 0}[Aqua::]Celeste.Mod.Aqua.Core.HeartGemExtensions.SaveData_RegisterHeartGem(orig_RegisterHeartGem,SaveData,AreaKey)
+   IL_0000: ldarg.0
+   IL_0001: callvirt System.Collections.Generic.List`1<Celeste.AreaStats> Celeste.SaveData::get_Areas_Safe()
+   IL_0006: ldarg.1
+   IL_0007: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_000c: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
+   IL_0011: ldfld Celeste.AreaModeStats[] Celeste.AreaStats::Modes
+   IL_0016: ldarg.1
+   IL_0017: ldfld Celeste.AreaMode Celeste.AreaKey::Mode
+   IL_001c: ldelem.ref
+   IL_001d: ldc.i4.1
+   IL_001e: stfld System.Boolean Celeste.AreaModeStats::HeartGem
+   IL_0023: ldarg.1
+   IL_0024: ldfld Celeste.AreaMode Celeste.AreaKey::Mode
+   IL_0029: brtrue IL_00ba
+   IL_002e: ldarg.1
+   IL_002f: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_0034: ldc.i4.1
+   IL_0035: bne.un.s IL_003f
+   IL_0037: ldc.i4.s 13
+   IL_0039: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_003e: ret
+   IL_003f: ldarg.1
+   IL_0040: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_0045: ldc.i4.2
+   IL_0046: bne.un.s IL_0050
+   IL_0048: ldc.i4.s 14
+   IL_004a: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_004f: ret
+   IL_0050: ldarg.1
+   IL_0051: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_0056: ldc.i4.3
+   IL_0057: bne.un.s IL_0061
+   IL_0059: ldc.i4.s 15
+   IL_005b: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_0060: ret
+   IL_0061: ldarg.1
+   IL_0062: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_0067: ldc.i4.4
+   IL_0068: bne.un.s IL_0072
+   IL_006a: ldc.i4.s 16
+   IL_006c: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_0071: ret
+   IL_0072: ldarg.1
+   IL_0073: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_0078: ldc.i4.5
+   IL_0079: bne.un.s IL_0083
+   IL_007b: ldc.i4.s 17
+   IL_007d: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_0082: ret
+   IL_0083: ldarg.1
+   IL_0084: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_0089: ldc.i4.6
+   IL_008a: bne.un.s IL_0094
+   IL_008c: ldc.i4.s 18
+   IL_008e: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_0093: ret
+   IL_0094: ldarg.1
+   IL_0095: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_009a: ldc.i4.7
+   IL_009b: bne.un.s IL_00a5
+   IL_009d: ldc.i4.s 19
+   IL_009f: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_00a4: ret
+   IL_00a5: ldarg.1
+   IL_00a6: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_00ab: ldc.i4.s 9
+   IL_00ad: bne.un IL_014e
+   IL_00b2: ldc.i4.s 20
+   IL_00b4: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_00b9: ret
+   IL_00ba: ldarg.1
+   IL_00bb: ldfld Celeste.AreaMode Celeste.AreaKey::Mode
+   IL_00c0: ldc.i4.1
+   IL_00c1: bne.un IL_014e
+   IL_00c6: ldarg.1
+   IL_00c7: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_00cc: ldc.i4.1
+   IL_00cd: bne.un.s IL_00d7
+   IL_00cf: ldc.i4.s 21
+   IL_00d1: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_00d6: ret
+   IL_00d7: ldarg.1
+   IL_00d8: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_00dd: ldc.i4.2
+   IL_00de: bne.un.s IL_00e8
+   IL_00e0: ldc.i4.s 22
+   IL_00e2: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_00e7: ret
+   IL_00e8: ldarg.1
+   IL_00e9: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_00ee: ldc.i4.3
+   IL_00ef: bne.un.s IL_00f9
+   IL_00f1: ldc.i4.s 23
+   IL_00f3: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_00f8: ret
+   IL_00f9: ldarg.1
+   IL_00fa: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_00ff: ldc.i4.4
+   IL_0100: bne.un.s IL_010a
+   IL_0102: ldc.i4.s 24
+   IL_0104: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_0109: ret
+   IL_010a: ldarg.1
+   IL_010b: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_0110: ldc.i4.5
+   IL_0111: bne.un.s IL_011b
+   IL_0113: ldc.i4.s 25
+   IL_0115: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_011a: ret
+   IL_011b: ldarg.1
+   IL_011c: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_0121: ldc.i4.6
+   IL_0122: bne.un.s IL_012c
+   IL_0124: ldc.i4.s 26
+   IL_0126: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_012b: ret
+   IL_012c: ldarg.1
+   IL_012d: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_0132: ldc.i4.7
+   IL_0133: bne.un.s IL_013d
+   IL_0135: ldc.i4.s 27
+   IL_0137: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_013c: ret
+   IL_013d: ldarg.1
+   IL_013e: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_0143: ldc.i4.s 9
+   IL_0145: bne.un.s IL_014e
+   IL_0147: ldc.i4.s 28
+   IL_0149: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_014e: ret

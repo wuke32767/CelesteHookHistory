@@ -1,0 +1,21 @@
+On{XjiYJ+iwbrE}: {UNKNOWN_DETOUR: Priority: 0}[LuckyHelper::]LuckyHelper.Triggers.AudioAdjustTrigger.AudioOnPlay_string_Vector2(orig_Play_string_Vector2,String,Vector2)
+On{pMAm6mAvnz4}: {UNKNOWN_DETOUR: Priority: 0}[Spirialis::]Celeste.Mod.Spirialis.TimeController.TrackAudioInstance(orig_Play_string_Vector2,String,Vector2)
+On{odpnIS19ZBo}: [ScugHelper::]Celeste.Mod.ScugHelper.Entities.RaycastedAudioController.OnAudioPlay(orig_Play_string_Vector2,String,Vector2)
+On{Tna7SuhIYYg}: [AdamsAddons::]Celeste.Mod.AdamsAddons.Triggers.ReplaceAudioTrigger.modPlayStringVector2(orig_Play_string_Vector2,String,Vector2)
+[V_0] FMOD.Studio.EventInstance
+   IL_0000: ldarg.0
+   IL_0001: ldarg.1
+   IL_0002: newobj System.Void System.Nullable`1<Microsoft.Xna.Framework.Vector2>::.ctor(!0)
+   IL_0007: call FMOD.Studio.EventInstance Celeste.Audio::CreateInstance(System.String,System.Nullable`1<Microsoft.Xna.Framework.Vector2>)
+   IL_000c: stloc.0
+   IL_000d: ldloca.s V_0
+   IL_000f: call System.Boolean FMOD.Studio.EventInstance::isValid()
+   IL_0014: brfalse.s IL_0026
+   IL_0016: ldloca.s V_0
+   IL_0018: call FMOD.RESULT FMOD.Studio.EventInstance::start()
+   IL_001d: pop
+   IL_001e: ldloca.s V_0
+   IL_0020: call FMOD.RESULT FMOD.Studio.EventInstance::release()
+   IL_0025: pop
+   IL_0026: ldloc.0
+   IL_0027: ret

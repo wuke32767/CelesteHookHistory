@@ -1,0 +1,81 @@
+[V_0] Celeste.DreamBlock/<>c__DisplayClass22_0
+[V_1] System.Single
+[V_2] Monocle.Tween
+[V_3] Celeste.LightOcclude
+   IL_0000: newobj System.Void Celeste.DreamBlock/<>c__DisplayClass22_0::.ctor()
+   IL_0005: stloc.0
+   IL_0006: ldloc.0
+   IL_0007: ldarg.0
+   IL_0008: stfld Celeste.DreamBlock Celeste.DreamBlock/<>c__DisplayClass22_0::<>4__this
+   IL_000d: ldarg.0
+   IL_000e: ldarg.1
+   IL_000f: call System.Void Monocle.Entity::Added(Monocle.Scene)
+   IL_0014: ldarg.0
+   IL_0015: ldarg.0
+   IL_0016: call !!0 Monocle.Entity::SceneAs<Celeste.Level>()
+   IL_001b: ldfld Celeste.Session Celeste.Level::Session
+   IL_0020: ldflda Celeste.PlayerInventory Celeste.Session::Inventory
+   IL_0025: ldfld System.Boolean Celeste.PlayerInventory::DreamDash
+ + IL_10000: ldarg.0 @ [aonHelper::]Celeste.Mod.aonHelper.Entities.LockBlocks.DreamLockBlock+DreamBlockDummy.IL_DreamBlock_Added(ILContext)
+ + IL_10001: call System.Boolean Celeste.Mod.aonHelper.Entities.LockBlocks.DreamLockBlock/DreamBlockDummy::<IL_DreamBlock_Added>g__DetermineDreamBlockActive|34_1(System.Boolean,Celeste.DreamBlock) @ [aonHelper::]Celeste.Mod.aonHelper.Entities.LockBlocks.DreamLockBlock+DreamBlockDummy.IL_DreamBlock_Added(ILContext)
+   IL_002a: stfld System.Boolean Celeste.DreamBlock::playerHasDreamDash
+   IL_002f: ldarg.0
+   IL_0030: ldfld System.Boolean Celeste.DreamBlock::playerHasDreamDash
+   IL_0035: brfalse.s IL_00b0
+   IL_0037: ldarg.0
+   IL_0038: ldflda System.Nullable`1<Microsoft.Xna.Framework.Vector2> Celeste.DreamBlock::node
+   IL_003d: call System.Boolean System.Nullable`1<Microsoft.Xna.Framework.Vector2>::get_HasValue()
+   IL_0042: brfalse.s IL_00b0
+   IL_0044: ldloc.0
+   IL_0045: ldarg.0
+   IL_0046: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_004b: stfld Microsoft.Xna.Framework.Vector2 Celeste.DreamBlock/<>c__DisplayClass22_0::start
+   IL_0050: ldloc.0
+   IL_0051: ldarg.0
+   IL_0052: ldflda System.Nullable`1<Microsoft.Xna.Framework.Vector2> Celeste.DreamBlock::node
+   IL_0057: call !0 System.Nullable`1<Microsoft.Xna.Framework.Vector2>::get_Value()
+   IL_005c: stfld Microsoft.Xna.Framework.Vector2 Celeste.DreamBlock/<>c__DisplayClass22_0::end
+   IL_0061: ldloc.0
+   IL_0062: ldfld Microsoft.Xna.Framework.Vector2 Celeste.DreamBlock/<>c__DisplayClass22_0::start
+   IL_0067: ldloc.0
+   IL_0068: ldfld Microsoft.Xna.Framework.Vector2 Celeste.DreamBlock/<>c__DisplayClass22_0::end
+   IL_006d: call System.Single Microsoft.Xna.Framework.Vector2::Distance(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0072: ldc.r4 12
+   IL_0077: div
+   IL_0078: stloc.1
+   IL_0079: ldarg.0
+   IL_007a: ldfld System.Boolean Celeste.DreamBlock::fastMoving
+   IL_007f: brfalse.s IL_0089
+   IL_0081: ldloc.1
+   IL_0082: ldc.r4 3
+   IL_0087: div
+   IL_0088: stloc.1
+   IL_0089: ldc.i4.4
+   IL_008a: ldsfld Monocle.Ease/Easer Monocle.Ease::SineInOut
+   IL_008f: ldloc.1
+   IL_0090: ldc.i4.1
+   IL_0091: call Monocle.Tween Monocle.Tween::Create(Monocle.Tween/TweenMode,Monocle.Ease/Easer,System.Single,System.Boolean)
+   IL_0096: stloc.2
+   IL_0097: ldloc.2
+   IL_0098: ldloc.0
+   IL_0099: ldftn System.Void Celeste.DreamBlock/<>c__DisplayClass22_0::<Added>b__0(Monocle.Tween)
+   IL_009f: newobj System.Void System.Action`1<Monocle.Tween>::.ctor(System.Object,System.IntPtr)
+   IL_00a4: stfld System.Action`1<Monocle.Tween> Monocle.Tween::OnUpdate
+   IL_00a9: ldarg.0
+   IL_00aa: ldloc.2
+   IL_00ab: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_00b0: ldarg.0
+   IL_00b1: ldfld System.Boolean Celeste.DreamBlock::playerHasDreamDash
+   IL_00b6: brtrue.s IL_00d1
+   IL_00b8: ldarg.0
+   IL_00b9: ldarg.0
+   IL_00ba: ldc.r4 1
+   IL_00bf: newobj System.Void Celeste.LightOcclude::.ctor(System.Single)
+   IL_00c4: dup
+   IL_00c5: stloc.3
+   IL_00c6: stfld Celeste.LightOcclude Celeste.DreamBlock::occlude
+   IL_00cb: ldloc.3
+   IL_00cc: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_00d1: ldarg.0
+   IL_00d2: callvirt System.Void Celeste.DreamBlock::Setup()
+   IL_00d7: ret

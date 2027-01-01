@@ -1,0 +1,103 @@
+[V_0] Microsoft.Xna.Framework.Vector2
+[V_1] System.Single
+[V_2] System.Int32
+[V_3] System.Single
+   IL_0000: ldsfld Monocle.VirtualJoystick Celeste.Input::Aim
+   IL_0005: callvirt Microsoft.Xna.Framework.Vector2 Monocle.VirtualJoystick::get_Value()
+   IL_000a: stloc.0
+   IL_000b: ldloc.0
+   IL_000c: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_Zero()
+   IL_0011: call System.Boolean Microsoft.Xna.Framework.Vector2::op_Equality(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0016: brfalse.s IL_004c
+   IL_0018: ldsfld Celeste.SaveData Celeste.SaveData::Instance
+   IL_001d: brfalse.s IL_0036
+   IL_001f: ldsfld Celeste.SaveData Celeste.SaveData::Instance
+   IL_0024: ldflda Celeste.Assists Celeste.SaveData::Assists
+   IL_0029: ldfld System.Boolean Celeste.Assists::DashAssist
+   IL_002e: brfalse.s IL_0036
+   IL_0030: ldsfld Microsoft.Xna.Framework.Vector2 Celeste.Input::LastAim
+   IL_0035: ret
+   IL_0036: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_UnitX()
+   IL_003b: ldarg.0
+   IL_003c: conv.r4
+   IL_003d: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Multiply(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_0042: stsfld Microsoft.Xna.Framework.Vector2 Celeste.Input::LastAim
+   IL_0047: br IL_014d
+   IL_004c: ldsfld Celeste.SaveData Celeste.SaveData::Instance
+   IL_0051: brfalse.s IL_0074
+   IL_0053: ldsfld Celeste.SaveData Celeste.SaveData::Instance
+   IL_0058: ldflda Celeste.Assists Celeste.SaveData::Assists
+   IL_005d: ldfld System.Boolean Celeste.Assists::ThreeSixtyDashing
+   IL_0062: brfalse.s IL_0074
+   IL_0064: ldloc.0
+   IL_0065: call Microsoft.Xna.Framework.Vector2 Monocle.Calc::SafeNormalize(Microsoft.Xna.Framework.Vector2)
+   IL_006a: stsfld Microsoft.Xna.Framework.Vector2 Celeste.Input::LastAim
+   IL_006f: br IL_014d
+   IL_0074: ldloc.0
+   IL_0075: call System.Single Monocle.Calc::Angle(Microsoft.Xna.Framework.Vector2)
+   IL_007a: stloc.1
+   IL_007b: ldloc.1
+   IL_007c: ldc.r4 0
+   IL_0081: clt
+   IL_0083: stloc.2
+   IL_0084: ldc.r4 0.3926991
+   IL_0089: ldloc.2
+   IL_008a: conv.r4
+ + IL_10000: call System.Single Celeste.Mod.SSMQoLMod.Modifications.CorrectAnalogDashAngle::CorrectAngleCalculation(System.Single) @ [SSMQoLMod::]Celeste.Mod.SSMQoLMod.Modifications.CorrectAnalogDashAngle.IL_Input_GetAimVector(ILContext)
+   IL_008b: ldc.r4 0.08726646
+   IL_0090: mul
+   IL_0091: sub
+   IL_0092: stloc.3
+   IL_0093: ldloc.1
+   IL_0094: ldc.r4 0
+   IL_0099: call System.Single Monocle.Calc::AbsAngleDiff(System.Single,System.Single)
+   IL_009e: ldloc.3
+   IL_009f: bge.un.s IL_00ba
+   IL_00a1: ldc.r4 1
+   IL_00a6: ldc.r4 0
+   IL_00ab: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_00b0: stsfld Microsoft.Xna.Framework.Vector2 Celeste.Input::LastAim
+   IL_00b5: br IL_014d
+   IL_00ba: ldloc.1
+   IL_00bb: ldc.r4 3.1415927
+   IL_00c0: call System.Single Monocle.Calc::AbsAngleDiff(System.Single,System.Single)
+   IL_00c5: ldloc.3
+   IL_00c6: bge.un.s IL_00de
+   IL_00c8: ldc.r4 -1
+   IL_00cd: ldc.r4 0
+   IL_00d2: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_00d7: stsfld Microsoft.Xna.Framework.Vector2 Celeste.Input::LastAim
+   IL_00dc: br.s IL_014d
+   IL_00de: ldloc.1
+   IL_00df: ldc.r4 -1.5707964
+   IL_00e4: call System.Single Monocle.Calc::AbsAngleDiff(System.Single,System.Single)
+   IL_00e9: ldloc.3
+   IL_00ea: bge.un.s IL_0102
+   IL_00ec: ldc.r4 0
+   IL_00f1: ldc.r4 -1
+   IL_00f6: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_00fb: stsfld Microsoft.Xna.Framework.Vector2 Celeste.Input::LastAim
+   IL_0100: br.s IL_014d
+   IL_0102: ldloc.1
+   IL_0103: ldc.r4 1.5707964
+   IL_0108: call System.Single Monocle.Calc::AbsAngleDiff(System.Single,System.Single)
+   IL_010d: ldloc.3
+   IL_010e: bge.un.s IL_0126
+   IL_0110: ldc.r4 0
+   IL_0115: ldc.r4 1
+   IL_011a: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_011f: stsfld Microsoft.Xna.Framework.Vector2 Celeste.Input::LastAim
+   IL_0124: br.s IL_014d
+   IL_0126: ldloc.0
+   IL_0127: ldfld System.Single Microsoft.Xna.Framework.Vector2::X
+   IL_012c: call System.Int32 System.Math::Sign(System.Single)
+   IL_0131: conv.r4
+   IL_0132: ldloc.0
+   IL_0133: ldfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_0138: call System.Int32 System.Math::Sign(System.Single)
+   IL_013d: conv.r4
+   IL_013e: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_0143: call Microsoft.Xna.Framework.Vector2 Monocle.Calc::SafeNormalize(Microsoft.Xna.Framework.Vector2)
+   IL_0148: stsfld Microsoft.Xna.Framework.Vector2 Celeste.Input::LastAim
+   IL_014d: ldsfld Microsoft.Xna.Framework.Vector2 Celeste.Input::LastAim
+   IL_0152: ret

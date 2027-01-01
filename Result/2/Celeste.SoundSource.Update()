@@ -1,0 +1,35 @@
+On{n/f4fGE2Uqo}: {UNKNOWN_DETOUR: Priority: 0}[VivHelper::]VivHelper.Entities.EntityMuterComponent.SoundSource_Update(orig_Update,SoundSource)
+[V_0] FMOD.Studio.PLAYBACK_STATE
+   IL_0000: ldarg.0
+   IL_0001: callvirt System.Void Celeste.SoundSource::UpdateSfxPosition()
+   IL_0006: ldarg.0
+   IL_0007: ldfld System.Boolean Celeste.SoundSource::isOneshot
+   IL_000c: brfalse.s IL_005a
+   IL_000e: ldarg.0
+   IL_000f: ldflda FMOD.Studio.EventInstance Celeste.SoundSource::instance
+   IL_0014: call System.Boolean FMOD.Studio.EventInstance::isValid()
+   IL_0019: brfalse.s IL_005a
+   IL_001b: ldarg.0
+   IL_001c: ldflda FMOD.Studio.EventInstance Celeste.SoundSource::instance
+   IL_0021: ldloca.s V_0
+   IL_0023: call FMOD.RESULT FMOD.Studio.EventInstance::getPlaybackState(FMOD.Studio.PLAYBACK_STATE&)
+   IL_0028: pop
+   IL_0029: ldloc.0
+   IL_002a: ldc.i4.2
+   IL_002b: bne.un.s IL_005a
+   IL_002d: ldarg.0
+   IL_002e: ldflda FMOD.Studio.EventInstance Celeste.SoundSource::instance
+   IL_0033: call FMOD.RESULT FMOD.Studio.EventInstance::release()
+   IL_0038: pop
+   IL_0039: ldarg.0
+   IL_003a: ldflda FMOD.Studio.EventInstance Celeste.SoundSource::instance
+   IL_003f: initobj FMOD.Studio.EventInstance
+   IL_0045: ldarg.0
+   IL_0046: ldc.i4.0
+   IL_0047: callvirt System.Void Celeste.SoundSource::set_Playing(System.Boolean)
+   IL_004c: ldarg.0
+   IL_004d: ldfld System.Boolean Celeste.SoundSource::RemoveOnOneshotEnd
+   IL_0052: brfalse.s IL_005a
+   IL_0054: ldarg.0
+   IL_0055: call System.Void Monocle.Component::RemoveSelf()
+   IL_005a: ret

@@ -1,0 +1,115 @@
+IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
+        [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass6_0.<IlHook>b__0(ILContext)
+[V_0] System.Char
+[V_1] System.Char
+ + IL_10000: ldarg pos @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
+ + IL_10001: call System.Void TAS.Gameplay.DesyncFix.SeededRandomness/DebrisHandler::<Init>g__PushRandom|4_0(Microsoft.Xna.Framework.Vector2) @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
+   IL_0000: ldarg.0
+   IL_0001: ldarg.1
+   IL_0002: stfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_0007: ldarg.0
+   IL_0008: ldarg.2
+   IL_0009: stfld System.Char Celeste.Debris::tileset
+   IL_000e: ldarg.0
+   IL_000f: ldarg.3
+   IL_0010: stfld System.Boolean Celeste.Debris::playSound
+   IL_0015: ldarg.0
+   IL_0016: ldsfld System.Random Monocle.Calc::Random
+   IL_001b: ldc.r4 0.6
+   IL_0020: ldc.r4 2.6
+   IL_0025: call System.Single Monocle.Calc::Range(System.Random,System.Single,System.Single)
+   IL_002a: stfld System.Single Celeste.Debris::lifeTimer
+   IL_002f: ldarg.0
+   IL_0030: ldc.r4 1
+   IL_0035: stfld System.Single Celeste.Debris::alpha
+   IL_003a: ldarg.0
+   IL_003b: ldc.i4.0
+   IL_003c: stfld System.Boolean Celeste.Debris::hasHitGround
+   IL_0041: ldarg.0
+   IL_0042: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_Zero()
+   IL_0047: stfld Microsoft.Xna.Framework.Vector2 Celeste.Debris::speed
+   IL_004c: ldarg.0
+   IL_004d: ldc.r4 0
+   IL_0052: stfld System.Single Celeste.Debris::fadeLerp
+   IL_0057: ldarg.0
+   IL_0058: ldsfld System.Random Monocle.Calc::Random
+   IL_005d: ldc.i4.1
+   IL_005e: ldc.i4.m1
+   IL_005f: call !!0 Monocle.Calc::Choose<System.Int32>(System.Random,!!0,!!0)
+   IL_0064: stfld System.Int32 Celeste.Debris::rotateSign
+   IL_0069: ldsfld Monocle.Atlas Celeste.GFX::Game
+   IL_006e: ldstr "debris/"
+   IL_0073: call System.ReadOnlySpan`1<System.Char> System.String::op_Implicit(System.String)
+   IL_0078: ldarg.2
+   IL_0079: stloc.0
+   IL_007a: ldloca.s V_0
+   IL_007c: newobj System.Void System.ReadOnlySpan`1<System.Char>::.ctor(!0&)
+   IL_0081: call System.String System.String::Concat(System.ReadOnlySpan`1<System.Char>,System.ReadOnlySpan`1<System.Char>)
+   IL_0086: callvirt System.Boolean Monocle.Atlas::Has(System.String)
+   IL_008b: brfalse.s IL_00bc
+   IL_008d: ldarg.0
+   IL_008e: ldfld Monocle.Image Celeste.Debris::image
+   IL_0093: ldsfld Monocle.Atlas Celeste.GFX::Game
+   IL_0098: ldstr "debris/"
+   IL_009d: call System.ReadOnlySpan`1<System.Char> System.String::op_Implicit(System.String)
+   IL_00a2: ldarg.2
+   IL_00a3: stloc.1
+   IL_00a4: ldloca.s V_1
+   IL_00a6: newobj System.Void System.ReadOnlySpan`1<System.Char>::.ctor(!0&)
+   IL_00ab: call System.String System.String::Concat(System.ReadOnlySpan`1<System.Char>,System.ReadOnlySpan`1<System.Char>)
+   IL_00b0: callvirt Monocle.MTexture Monocle.Atlas::get_Item(System.String)
+   IL_00b5: stfld Monocle.MTexture Monocle.Image::Texture
+   IL_00ba: br.s IL_00d6
+   IL_00bc: ldarg.0
+   IL_00bd: ldfld Monocle.Image Celeste.Debris::image
+   IL_00c2: ldsfld Monocle.Atlas Celeste.GFX::Game
+   IL_00c7: ldstr "debris/1"
+   IL_00cc: callvirt Monocle.MTexture Monocle.Atlas::get_Item(System.String)
+   IL_00d1: stfld Monocle.MTexture Monocle.Image::Texture
+   IL_00d6: ldarg.0
+   IL_00d7: ldfld Monocle.Image Celeste.Debris::image
+   IL_00dc: callvirt Monocle.Image Monocle.Image::CenterOrigin()
+   IL_00e1: pop
+   IL_00e2: ldarg.0
+   IL_00e3: ldfld Monocle.Image Celeste.Debris::image
+   IL_00e8: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::get_White()
+   IL_00ed: ldarg.0
+   IL_00ee: ldfld System.Single Celeste.Debris::alpha
+   IL_00f3: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::op_Multiply(Microsoft.Xna.Framework.Color,System.Single)
+   IL_00f8: stfld Microsoft.Xna.Framework.Color Monocle.GraphicsComponent::Color
+   IL_00fd: ldarg.0
+   IL_00fe: ldfld Monocle.Image Celeste.Debris::image
+   IL_0103: ldsfld System.Random Monocle.Calc::Random
+   IL_0108: call System.Single Monocle.Calc::NextAngle(System.Random)
+   IL_010d: stfld System.Single Monocle.GraphicsComponent::Rotation
+   IL_0112: ldarg.0
+   IL_0113: ldfld Monocle.Image Celeste.Debris::image
+   IL_0118: ldflda Microsoft.Xna.Framework.Vector2 Monocle.GraphicsComponent::Scale
+   IL_011d: ldsfld System.Random Monocle.Calc::Random
+   IL_0122: ldc.r4 0.5
+   IL_0127: ldc.r4 1
+   IL_012c: call System.Single Monocle.Calc::Range(System.Random,System.Single,System.Single)
+   IL_0131: stfld System.Single Microsoft.Xna.Framework.Vector2::X
+   IL_0136: ldarg.0
+   IL_0137: ldfld Monocle.Image Celeste.Debris::image
+   IL_013c: ldflda Microsoft.Xna.Framework.Vector2 Monocle.GraphicsComponent::Scale
+   IL_0141: ldsfld System.Random Monocle.Calc::Random
+   IL_0146: ldc.r4 0.5
+   IL_014b: ldc.r4 1
+   IL_0150: call System.Single Monocle.Calc::Range(System.Random,System.Single,System.Single)
+   IL_0155: stfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_015a: ldarg.0
+   IL_015b: ldfld Monocle.Image Celeste.Debris::image
+   IL_0160: ldsfld System.Random Monocle.Calc::Random
+   IL_0165: ldc.r4 0.5
+   IL_016a: call System.Boolean Monocle.Calc::Chance(System.Random,System.Single)
+   IL_016f: callvirt System.Void Monocle.GraphicsComponent::set_FlipX(System.Boolean)
+   IL_0174: ldarg.0
+   IL_0175: ldfld Monocle.Image Celeste.Debris::image
+   IL_017a: ldsfld System.Random Monocle.Calc::Random
+   IL_017f: ldc.r4 0.5
+   IL_0184: call System.Boolean Monocle.Calc::Chance(System.Random,System.Single)
+   IL_0189: callvirt System.Void Monocle.GraphicsComponent::set_FlipY(System.Boolean)
+   IL_018e: ldarg.0
+ + IL_10002: call System.Void TAS.Gameplay.DesyncFix.SeededRandomness/DebrisHandler::<Init>g__PopRandom|4_1() @ [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
+   IL_018f: ret

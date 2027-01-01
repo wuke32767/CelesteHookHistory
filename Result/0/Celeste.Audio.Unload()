@@ -1,0 +1,21 @@
+On{DWpesv8d4dY}: {UNKNOWN_DETOUR: Priority: 0}[SpeedrunTool::]Celeste.Mod.SpeedrunTool.Other.MuteInBackground.AudioOnUnload(orig_Unload)
+On{m3I2QTZAl5s}: [AudioSplitter::]Celeste.Mod.AudioSplitter.Audio.InstanceDuplicatorHooks.OnAudioUnload(orig_Unload)
+On{FMB3DSx6IYI}: [AudioSplitter::]Celeste.Mod.AudioSplitter.Module.AudioSplitterModule+AudioSplitterModuleHooks.OnAudioUnload(orig_Unload)
+   IL_0000: call System.Boolean Celeste.Mod.Everest/Flags::get_IsHeadless()
+   IL_0005: brfalse.s IL_0008
+   IL_0007: ret
+   IL_0008: ldsflda FMOD.Studio.System Celeste.Audio::system
+   IL_000d: call System.Boolean FMOD.Studio.System::isValid()
+   IL_0012: brtrue.s IL_0015
+   IL_0014: ret
+   IL_0015: ldsflda FMOD.Studio.System Celeste.Audio::system
+   IL_001a: call FMOD.RESULT FMOD.Studio.System::unloadAll()
+   IL_001f: pop
+   IL_0020: ldsflda FMOD.Studio.System Celeste.Audio::system
+   IL_0025: call FMOD.RESULT FMOD.Studio.System::release()
+   IL_002a: pop
+   IL_002b: ldsflda FMOD.Studio.System Celeste.Audio::system
+   IL_0030: initobj FMOD.Studio.System
+   IL_0036: ldc.i4.0
+   IL_0037: stsfld System.Boolean Celeste.Audio::ready
+   IL_003c: ret

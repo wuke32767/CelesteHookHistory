@@ -1,0 +1,41 @@
+On{eQoVJ5EYTyE}: {CelesteTAS: Priority: 2147483647}[CelesteTAS-EverestInterop::]TAS.Input.Commands.StunPauseCommand.DoublePauses(orig_BeforeUpdate,Scene)
+On{GNd11ozgxSs}: {LegacyHookConfig: Priority: 0}[VivHelper::]VivHelper.VivHelperModule.Scene_BeforeUpdate(orig_BeforeUpdate,Scene)
+On{6i8aH+/xVRA}: {UNKNOWN_DETOUR: Priority: 0}[LeniencyHelper::]Celeste.Mod.LeniencyHelper.Controllers.ThrowableCeilingBumpController.BeforeUpdate(orig_BeforeUpdate,Scene)
+On{7kjidndfC+o}: {UNKNOWN_DETOUR: Priority: 0}[VivHelper::]VivHelper.Module__Extensions__Etc.TeleportV2Hooks.Scene_BeforeUpdate(orig_BeforeUpdate,Scene)
+On{EYKdsOpVKYk}: {UNKNOWN_DETOUR: Priority: 0}[SpeedrunTool::]Celeste.Mod.SpeedrunTool.SaveLoad.GameFreezeManager.UnfreezeTheGame(orig_BeforeUpdate,Scene)
+On{HMUc1SklzSY}: {UNKNOWN_DETOUR: Priority: 0}[SpeedrunTool::]Celeste.Mod.SpeedrunTool.SaveLoad.StateManager.WatchPendingLoad(orig_BeforeUpdate,Scene)
+On{64QXZuX7NQM}: {UNKNOWN_DETOUR: Priority: 0}[MultiheartHelper::]Celeste.Mod.MultiheartHelper.MultiheartHelperModule.Hook_BeforeUpdate(orig_BeforeUpdate,Scene)
+On{B6eXWd1FiQE}: {CelesteCharts.Input/SpeebrunConsistencyTracker: }[SpeebrunConsistencyTracker::]Celeste.Mod.CelesteCharts.GameInput.BeforeUpdate(Action`1,Scene)
+On{3mK0id+kAS8}: [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Entities.LenientStunning.patch_Scene_BeforeUpdate(orig_BeforeUpdate,Scene)
+On{poH2RlnO6oY}: [CelesteTAS-EverestInterop::]TAS.EverestInterop.Hitboxes.HitboxOptimized.SceneOnBeforeUpdate(orig_BeforeUpdate,Scene)
+On{iM38WLZT1/4}: [CelesteTAS-EverestInterop::]TAS.EverestInterop.Hitboxes.CycleHitboxColor.SceneOnBeforeUpdate(orig_BeforeUpdate,Scene)
+On{tOD+MOWdWKk}: [BondingHelper::]Celeste.Mod.BondingHelper.Entities.MirrorEntityController.AddMirrorHook(orig_BeforeUpdate,Scene)
+IL: [Microlith57MiscellaneousMechanics::]Celeste.Mod.Microlith57Misc.Entities.FreezeTimeActiveController.manipSceneBeforeUpdate(ILContext)
+   IL_0000: ldarg.0
+   IL_0001: ldfld System.Boolean Monocle.Scene::Paused
+ + IL_10000: ldarg.0 @ [Microlith57MiscellaneousMechanics::]Celeste.Mod.Microlith57Misc.Entities.FreezeTimeActiveController.manipSceneBeforeUpdate(ILContext)
+ + IL_10001: call System.Boolean Celeste.Mod.Microlith57Misc.Entities.FreezeTimeActiveController::AppliesTo(Monocle.Scene) @ [Microlith57MiscellaneousMechanics::]Celeste.Mod.Microlith57Misc.Entities.FreezeTimeActiveController.manipSceneBeforeUpdate(ILContext)
+ + IL_10002: or @ [Microlith57MiscellaneousMechanics::]Celeste.Mod.Microlith57Misc.Entities.FreezeTimeActiveController.manipSceneBeforeUpdate(ILContext)
+   IL_0006: brtrue.s IL_001a
+   IL_0008: ldarg.0
+   IL_0009: ldarg.0
+   IL_000a: ldfld System.Single Monocle.Scene::TimeActive
+   IL_000f: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_0014: add
+   IL_0015: stfld System.Single Monocle.Scene::TimeActive
+   IL_001a: ldarg.0
+   IL_001b: ldarg.0
+   IL_001c: ldfld System.Single Monocle.Scene::RawTimeActive
+   IL_0021: call System.Single Monocle.Engine::get_RawDeltaTime()
+   IL_0026: add
+   IL_0027: stfld System.Single Monocle.Scene::RawTimeActive
+   IL_002c: ldarg.0
+   IL_002d: callvirt Monocle.EntityList Monocle.Scene::get_Entities()
+   IL_0032: callvirt System.Void Monocle.EntityList::UpdateLists()
+   IL_0037: ldarg.0
+   IL_0038: callvirt Monocle.TagLists Monocle.Scene::get_TagLists()
+   IL_003d: callvirt System.Void Monocle.TagLists::UpdateLists()
+   IL_0042: ldarg.0
+   IL_0043: callvirt Monocle.RendererList Monocle.Scene::get_RendererList()
+   IL_0048: callvirt System.Void Monocle.RendererList::UpdateLists()
+   IL_004d: ret

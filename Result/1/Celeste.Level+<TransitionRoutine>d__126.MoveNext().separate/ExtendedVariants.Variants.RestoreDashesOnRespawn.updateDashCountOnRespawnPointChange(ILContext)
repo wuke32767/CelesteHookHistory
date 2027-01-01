@@ -1,0 +1,657 @@
+[V_0] System.Int32
+[V_1] Celeste.Level
+[V_2] System.Collections.Generic.List`1/Enumerator<Monocle.Component>
+[V_3] Celeste.SoundSource
+[V_4] Microsoft.Xna.Framework.Rectangle
+[V_5] Microsoft.Xna.Framework.Vector2
+[V_6] Microsoft.Xna.Framework.Rectangle
+[V_7] Microsoft.Xna.Framework.Vector2
+[V_8] System.Collections.Generic.List`1/Enumerator<Monocle.Entity>
+[V_9] Monocle.Entity
+[V_10] Celeste.TransitionListener
+[V_11] Celeste.TransitionListener
+[V_12] Celeste.TransitionListener
+[V_13] Celeste.TransitionListener
+[V_14] Microsoft.Xna.Framework.Vector2
+[V_15] Celeste.RespawnTargetTrigger
+[V_16] Celeste.TransitionListener
+   IL_0000: ldarg.0
+   IL_0001: ldfld System.Int32 Celeste.Level/<TransitionRoutine>d__126::<>1__state
+   IL_0006: stloc.0
+   IL_0007: ldarg.0
+   IL_0008: ldfld Celeste.Level Celeste.Level/<TransitionRoutine>d__126::<>4__this
+   IL_000d: stloc.1
+   IL_000e: ldloc.0
+   IL_000f: switch IL_0026,IL_042b,IL_048d,IL_0662
+   IL_0024: ldc.i4.0
+   IL_0025: ret
+   IL_0026: ldarg.0
+   IL_0027: ldc.i4.m1
+   IL_0028: stfld System.Int32 Celeste.Level/<TransitionRoutine>d__126::<>1__state
+   IL_002d: ldarg.0
+   IL_002e: newobj System.Void Celeste.Level/<>c__DisplayClass126_0::.ctor()
+   IL_0033: stfld Celeste.Level/<>c__DisplayClass126_0 Celeste.Level/<TransitionRoutine>d__126::<>8__1
+   IL_0038: ldarg.0
+   IL_0039: ldloc.1
+   IL_003a: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
+   IL_003f: callvirt !!0 Monocle.Tracker::GetEntity<Celeste.Player>()
+   IL_0044: stfld Celeste.Player Celeste.Level/<TransitionRoutine>d__126::<player>5__2
+   IL_0049: ldarg.0
+   IL_004a: ldloc.1
+   IL_004b: ldsfld Monocle.BitTag Celeste.Tags::Persistent
+   IL_0050: call System.Int32 Monocle.BitTag::op_Implicit(Monocle.BitTag)
+   IL_0055: ldsfld Monocle.BitTag Celeste.Tags::Global
+   IL_005a: call System.Int32 Monocle.BitTag::op_Implicit(Monocle.BitTag)
+   IL_005f: or
+   IL_0060: callvirt System.Collections.Generic.List`1<Monocle.Entity> Monocle.Scene::GetEntitiesExcludingTagMask(System.Int32)
+   IL_0065: stfld System.Collections.Generic.List`1<Monocle.Entity> Celeste.Level/<TransitionRoutine>d__126::<toRemove>5__3
+   IL_006a: ldarg.0
+   IL_006b: ldfld Celeste.Level/<>c__DisplayClass126_0 Celeste.Level/<TransitionRoutine>d__126::<>8__1
+   IL_0070: ldloc.1
+   IL_0071: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
+   IL_0076: callvirt System.Collections.Generic.List`1<Monocle.Component> Monocle.Tracker::GetComponentsCopy<Celeste.TransitionListener>()
+   IL_007b: stfld System.Collections.Generic.List`1<Monocle.Component> Celeste.Level/<>c__DisplayClass126_0::transitionOut
+   IL_0080: ldarg.0
+   IL_0081: ldfld Celeste.Player Celeste.Level/<TransitionRoutine>d__126::<player>5__2
+   IL_0086: callvirt System.Void Celeste.Player::CleanUpTriggers()
+   IL_008b: ldloc.1
+   IL_008c: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
+   IL_0091: callvirt System.Collections.Generic.List`1<Monocle.Component> Monocle.Tracker::GetComponents<Celeste.SoundSource>()
+   IL_0096: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
+   IL_009b: stloc.2
+   IL_009c: br.s IL_00bb
+   IL_009e: ldloca.s V_2
+   IL_00a0: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Component>::get_Current()
+   IL_00a5: castclass Celeste.SoundSource
+   IL_00aa: stloc.3
+   IL_00ab: ldloc.3
+   IL_00ac: ldfld System.Boolean Celeste.SoundSource::DisposeOnTransition
+   IL_00b1: brfalse.s IL_00bb
+   IL_00b3: ldloc.3
+   IL_00b4: ldc.i4.1
+   IL_00b5: callvirt Celeste.SoundSource Celeste.SoundSource::Stop(System.Boolean)
+   IL_00ba: pop
+   IL_00bb: ldloca.s V_2
+   IL_00bd: call System.Boolean System.Collections.Generic.List`1/Enumerator<Monocle.Component>::MoveNext()
+   IL_00c2: brtrue.s IL_009e
+   IL_00c4: leave.s IL_00d4
+   IL_00c6: ldloca.s V_2
+   IL_00c8: constrained. System.Collections.Generic.List`1/Enumerator<Monocle.Component>
+   IL_00ce: callvirt System.Void System.IDisposable::Dispose()
+   IL_00d3: endfinally
+   IL_00d4: ldloc.1
+   IL_00d5: ldloc.1
+   IL_00d6: callvirt Microsoft.Xna.Framework.Rectangle Celeste.Level::get_Bounds()
+   IL_00db: newobj System.Void System.Nullable`1<Microsoft.Xna.Framework.Rectangle>::.ctor(!0)
+   IL_00e0: callvirt System.Void Celeste.Level::set_PreviousBounds(System.Nullable`1<Microsoft.Xna.Framework.Rectangle>)
+   IL_00e5: ldloc.1
+   IL_00e6: ldfld Celeste.Session Celeste.Level::Session
+   IL_00eb: ldarg.0
+   IL_00ec: ldfld Celeste.LevelData Celeste.Level/<TransitionRoutine>d__126::next
+   IL_00f1: ldfld System.String Celeste.LevelData::Name
+   IL_00f6: stfld System.String Celeste.Session::Level
+   IL_00fb: ldloc.1
+   IL_00fc: ldfld Celeste.Session Celeste.Level::Session
+   IL_0101: ldc.i4.0
+   IL_0102: stfld System.Boolean Celeste.Session::FirstLevel
+   IL_0107: ldloc.1
+   IL_0108: ldfld Celeste.Session Celeste.Level::Session
+   IL_010d: ldc.i4.0
+   IL_010e: stfld System.Int32 Celeste.Session::DeathsInCurrentLevel
+   IL_0113: ldloc.1
+   IL_0114: ldc.i4.0
+   IL_0115: ldc.i4.0
+   IL_0116: callvirt System.Void Celeste.Level::LoadLevel(Celeste.Player/IntroTypes,System.Boolean)
+   IL_011b: call FMOD.Studio.EventInstance Celeste.Audio::get_CurrentAmbienceEventInstance()
+   IL_0120: ldstr "has_conveyors"
+   IL_0125: ldloc.1
+   IL_0126: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
+   IL_012b: callvirt System.Collections.Generic.List`1<Monocle.Entity> Monocle.Tracker::GetEntities<Celeste.WallBooster>()
+   IL_0130: callvirt System.Int32 System.Collections.Generic.List`1<Monocle.Entity>::get_Count()
+   IL_0135: ldc.i4.0
+   IL_0136: cgt
+   IL_0138: conv.r4
+   IL_0139: call System.Void Celeste.Audio::SetParameter(FMOD.Studio.EventInstance,System.String,System.Single)
+   IL_013e: ldarg.0
+   IL_013f: ldloc.1
+   IL_0140: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
+   IL_0145: callvirt System.Collections.Generic.List`1<Monocle.Component> Monocle.Tracker::GetComponentsCopy<Celeste.TransitionListener>()
+   IL_014a: stfld System.Collections.Generic.List`1<Monocle.Component> Celeste.Level/<TransitionRoutine>d__126::<transitionIn>5__4
+   IL_014f: ldarg.0
+   IL_0150: ldfld System.Collections.Generic.List`1<Monocle.Component> Celeste.Level/<TransitionRoutine>d__126::<transitionIn>5__4
+   IL_0155: ldarg.0
+   IL_0156: ldfld Celeste.Level/<>c__DisplayClass126_0 Celeste.Level/<TransitionRoutine>d__126::<>8__1
+   IL_015b: ldftn System.Boolean Celeste.Level/<>c__DisplayClass126_0::<TransitionRoutine>b__0(Monocle.Component)
+   IL_0161: newobj System.Void System.Predicate`1<Monocle.Component>::.ctor(System.Object,System.IntPtr)
+   IL_0166: callvirt System.Int32 System.Collections.Generic.List`1<Monocle.Component>::RemoveAll(System.Predicate`1<!0>)
+   IL_016b: pop
+   IL_016c: call System.Void Celeste.Level::_GCCollect()
+   IL_0171: ldarg.0
+   IL_0172: ldc.r4 0
+   IL_0177: stfld System.Single Celeste.Level/<TransitionRoutine>d__126::<cameraAt>5__5
+   IL_017c: ldarg.0
+   IL_017d: ldloc.1
+   IL_017e: ldfld Monocle.Camera Celeste.Level::Camera
+   IL_0183: callvirt Microsoft.Xna.Framework.Vector2 Monocle.Camera::get_Position()
+   IL_0188: stfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::<cameraFrom>5__6
+   IL_018d: ldarg.0
+   IL_018e: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::direction
+   IL_0193: ldc.r4 4
+   IL_0198: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Multiply(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_019d: stloc.s V_5
+   IL_019f: ldarg.0
+   IL_01a0: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::direction
+   IL_01a5: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_UnitY()
+   IL_01aa: call System.Boolean Microsoft.Xna.Framework.Vector2::op_Equality(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_01af: brfalse.s IL_01c3
+   IL_01b1: ldarg.0
+   IL_01b2: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::direction
+   IL_01b7: ldc.r4 12
+   IL_01bc: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Multiply(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_01c1: stloc.s V_5
+   IL_01c3: ldarg.0
+   IL_01c4: ldarg.0
+   IL_01c5: ldfld Celeste.Player Celeste.Level/<TransitionRoutine>d__126::<player>5__2
+   IL_01ca: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_01cf: stfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::<playerTo>5__7
+   IL_01d4: br.s IL_01ea
+   IL_01d6: ldarg.0
+   IL_01d7: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::<playerTo>5__7
+   IL_01dc: ldflda System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_01e1: dup
+   IL_01e2: ldind.r4
+   IL_01e3: ldc.r4 1
+   IL_01e8: sub
+   IL_01e9: stind.r4
+   IL_01ea: ldarg.0
+   IL_01eb: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::direction
+   IL_01f0: ldfld System.Single Microsoft.Xna.Framework.Vector2::X
+   IL_01f5: ldc.r4 0
+   IL_01fa: beq.s IL_0232
+   IL_01fc: ldarg.0
+   IL_01fd: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::<playerTo>5__7
+   IL_0202: ldfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_0207: ldloc.1
+   IL_0208: callvirt Microsoft.Xna.Framework.Rectangle Celeste.Level::get_Bounds()
+   IL_020d: stloc.s V_6
+   IL_020f: ldloca.s V_6
+   IL_0211: call System.Int32 Microsoft.Xna.Framework.Rectangle::get_Bottom()
+   IL_0216: conv.r4
+   IL_0217: bge.s IL_01d6
+   IL_0219: br.s IL_0232
+   IL_021b: ldarg.0
+   IL_021c: ldarg.0
+   IL_021d: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::<playerTo>5__7
+   IL_0222: ldarg.0
+   IL_0223: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::direction
+   IL_0228: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_022d: stfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::<playerTo>5__7
+   IL_0232: ldloc.1
+   IL_0233: ldarg.0
+   IL_0234: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::<playerTo>5__7
+   IL_0239: ldloc.s V_5
+   IL_023b: callvirt System.Boolean Celeste.Level::IsInBounds(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0240: brfalse.s IL_021b
+   IL_0242: ldarg.0
+   IL_0243: ldloc.1
+   IL_0244: ldarg.0
+   IL_0245: ldfld Celeste.Player Celeste.Level/<TransitionRoutine>d__126::<player>5__2
+   IL_024a: ldarg.0
+   IL_024b: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::<playerTo>5__7
+   IL_0250: callvirt Microsoft.Xna.Framework.Vector2 Celeste.Level::GetFullCameraTargetAt(Celeste.Player,Microsoft.Xna.Framework.Vector2)
+   IL_0255: stfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::<cameraTo>5__8
+   IL_025a: ldarg.0
+   IL_025b: ldfld Celeste.Player Celeste.Level/<TransitionRoutine>d__126::<player>5__2
+   IL_0260: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_0265: stloc.s V_7
+   IL_0267: ldarg.0
+   IL_0268: ldfld Celeste.Player Celeste.Level/<TransitionRoutine>d__126::<player>5__2
+   IL_026d: ldarg.0
+   IL_026e: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::<playerTo>5__7
+   IL_0273: stfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_0278: ldarg.0
+   IL_0279: ldfld Celeste.Player Celeste.Level/<TransitionRoutine>d__126::<player>5__2
+   IL_027e: callvirt System.Collections.Generic.List`1<Monocle.Entity> Monocle.Entity::CollideAll<Celeste.WindTrigger>()
+   IL_0283: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Entity>::GetEnumerator()
+   IL_0288: stloc.s V_8
+   IL_028a: br.s IL_02bd
+   IL_028c: ldloca.s V_8
+   IL_028e: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Entity>::get_Current()
+   IL_0293: stloc.s V_9
+   IL_0295: ldarg.0
+   IL_0296: ldfld System.Collections.Generic.List`1<Monocle.Entity> Celeste.Level/<TransitionRoutine>d__126::<toRemove>5__3
+   IL_029b: ldloc.s V_9
+   IL_029d: callvirt System.Boolean System.Collections.Generic.List`1<Monocle.Entity>::Contains(!0)
+   IL_02a2: brtrue.s IL_02bd
+   IL_02a4: ldloc.1
+   IL_02a5: ldfld Celeste.WindController Celeste.Level::windController
+   IL_02aa: ldloc.s V_9
+   IL_02ac: isinst Celeste.WindTrigger
+   IL_02b1: ldfld Celeste.WindController/Patterns Celeste.WindTrigger::Pattern
+   IL_02b6: callvirt System.Void Celeste.WindController::SetPattern(Celeste.WindController/Patterns)
+   IL_02bb: leave.s IL_02d6
+   IL_02bd: ldloca.s V_8
+   IL_02bf: call System.Boolean System.Collections.Generic.List`1/Enumerator<Monocle.Entity>::MoveNext()
+   IL_02c4: brtrue.s IL_028c
+   IL_02c6: leave.s IL_02d6
+   IL_02c8: ldloca.s V_8
+   IL_02ca: constrained. System.Collections.Generic.List`1/Enumerator<Monocle.Entity>
+   IL_02d0: callvirt System.Void System.IDisposable::Dispose()
+   IL_02d5: endfinally
+   IL_02d6: ldloc.1
+   IL_02d7: ldfld Celeste.WindController Celeste.Level::windController
+   IL_02dc: callvirt System.Void Celeste.WindController::SetStartPattern()
+   IL_02e1: ldarg.0
+   IL_02e2: ldfld Celeste.Player Celeste.Level/<TransitionRoutine>d__126::<player>5__2
+   IL_02e7: ldloc.s V_7
+   IL_02e9: stfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_02ee: ldarg.0
+   IL_02ef: ldfld Celeste.Level/<>c__DisplayClass126_0 Celeste.Level/<TransitionRoutine>d__126::<>8__1
+   IL_02f4: ldfld System.Collections.Generic.List`1<Monocle.Component> Celeste.Level/<>c__DisplayClass126_0::transitionOut
+   IL_02f9: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
+   IL_02fe: stloc.2
+   IL_02ff: br.s IL_0324
+   IL_0301: ldloca.s V_2
+   IL_0303: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Component>::get_Current()
+   IL_0308: castclass Celeste.TransitionListener
+   IL_030d: stloc.s V_10
+   IL_030f: ldloc.s V_10
+   IL_0311: ldfld System.Action Celeste.TransitionListener::OnOutBegin
+   IL_0316: brfalse.s IL_0324
+   IL_0318: ldloc.s V_10
+   IL_031a: ldfld System.Action Celeste.TransitionListener::OnOutBegin
+   IL_031f: callvirt System.Void System.Action::Invoke()
+   IL_0324: ldloca.s V_2
+   IL_0326: call System.Boolean System.Collections.Generic.List`1/Enumerator<Monocle.Component>::MoveNext()
+   IL_032b: brtrue.s IL_0301
+   IL_032d: leave.s IL_033d
+   IL_032f: ldloca.s V_2
+   IL_0331: constrained. System.Collections.Generic.List`1/Enumerator<Monocle.Component>
+   IL_0337: callvirt System.Void System.IDisposable::Dispose()
+   IL_033c: endfinally
+   IL_033d: ldarg.0
+   IL_033e: ldfld System.Collections.Generic.List`1<Monocle.Component> Celeste.Level/<TransitionRoutine>d__126::<transitionIn>5__4
+   IL_0343: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
+   IL_0348: stloc.2
+   IL_0349: br.s IL_036e
+   IL_034b: ldloca.s V_2
+   IL_034d: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Component>::get_Current()
+   IL_0352: castclass Celeste.TransitionListener
+   IL_0357: stloc.s V_11
+   IL_0359: ldloc.s V_11
+   IL_035b: ldfld System.Action Celeste.TransitionListener::OnInBegin
+   IL_0360: brfalse.s IL_036e
+   IL_0362: ldloc.s V_11
+   IL_0364: ldfld System.Action Celeste.TransitionListener::OnInBegin
+   IL_0369: callvirt System.Void System.Action::Invoke()
+   IL_036e: ldloca.s V_2
+   IL_0370: call System.Boolean System.Collections.Generic.List`1/Enumerator<Monocle.Component>::MoveNext()
+   IL_0375: brtrue.s IL_034b
+   IL_0377: leave.s IL_0387
+   IL_0379: ldloca.s V_2
+   IL_037b: constrained. System.Collections.Generic.List`1/Enumerator<Monocle.Component>
+   IL_0381: callvirt System.Void System.IDisposable::Dispose()
+   IL_0386: endfinally
+   IL_0387: ldarg.0
+   IL_0388: ldloc.1
+   IL_0389: ldfld Celeste.LightingRenderer Celeste.Level::Lighting
+   IL_038e: ldfld System.Single Celeste.LightingRenderer::Alpha
+   IL_0393: stfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingStart>5__9
+   IL_0398: ldarg.0
+   IL_0399: ldloc.1
+   IL_039a: ldfld System.Boolean Celeste.Level::DarkRoom
+   IL_039f: brtrue.s IL_03b5
+   IL_03a1: ldloc.1
+   IL_03a2: ldfld System.Single Celeste.Level::BaseLightingAlpha
+   IL_03a7: ldloc.1
+   IL_03a8: ldfld Celeste.Session Celeste.Level::Session
+   IL_03ad: ldfld System.Single Celeste.Session::LightingAlphaAdd
+   IL_03b2: add
+   IL_03b3: br.s IL_03c0
+   IL_03b5: ldloc.1
+   IL_03b6: ldfld Celeste.Session Celeste.Level::Session
+   IL_03bb: ldfld System.Single Celeste.Session::DarkRoomAlpha
+   IL_03c0: stfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingEnd>5__10
+   IL_03c5: ldarg.0
+   IL_03c6: ldarg.0
+   IL_03c7: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingStart>5__9
+   IL_03cc: ldloc.1
+   IL_03cd: ldfld Celeste.Session Celeste.Level::Session
+   IL_03d2: ldfld System.Single Celeste.Session::DarkRoomAlpha
+   IL_03d7: bge.s IL_03f1
+   IL_03d9: ldarg.0
+   IL_03da: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingEnd>5__10
+   IL_03df: ldloc.1
+   IL_03e0: ldfld Celeste.Session Celeste.Level::Session
+   IL_03e5: ldfld System.Single Celeste.Session::DarkRoomAlpha
+   IL_03ea: clt.un
+   IL_03ec: ldc.i4.0
+   IL_03ed: ceq
+   IL_03ef: br.s IL_03f2
+   IL_03f1: ldc.i4.1
+   IL_03f2: stfld System.Boolean Celeste.Level/<TransitionRoutine>d__126::<lightingWait>5__11
+   IL_03f7: ldarg.0
+   IL_03f8: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingEnd>5__10
+   IL_03fd: ldarg.0
+   IL_03fe: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingStart>5__9
+   IL_0403: cgt
+   IL_0405: ldarg.0
+   IL_0406: ldfld System.Boolean Celeste.Level/<TransitionRoutine>d__126::<lightingWait>5__11
+   IL_040b: and
+   IL_040c: brfalse.s IL_0471
+   IL_040e: ldstr "event:/game/05_mirror_temple/room_lightlevel_down"
+   IL_0413: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String)
+   IL_0418: pop
+   IL_0419: br.s IL_045e
+   IL_041b: ldarg.0
+   IL_041c: ldnull
+   IL_041d: stfld System.Object Celeste.Level/<TransitionRoutine>d__126::<>2__current
+   IL_0422: ldarg.0
+   IL_0423: ldc.i4.1
+   IL_0424: stfld System.Int32 Celeste.Level/<TransitionRoutine>d__126::<>1__state
+   IL_0429: ldc.i4.1
+   IL_042a: ret
+   IL_042b: ldarg.0
+   IL_042c: ldc.i4.m1
+   IL_042d: stfld System.Int32 Celeste.Level/<TransitionRoutine>d__126::<>1__state
+   IL_0432: ldloc.1
+   IL_0433: ldfld Celeste.LightingRenderer Celeste.Level::Lighting
+   IL_0438: ldloc.1
+   IL_0439: ldfld Celeste.LightingRenderer Celeste.Level::Lighting
+   IL_043e: ldfld System.Single Celeste.LightingRenderer::Alpha
+   IL_0443: ldarg.0
+   IL_0444: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingEnd>5__10
+   IL_0449: ldc.r4 2
+   IL_044e: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_0453: mul
+   IL_0454: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
+   IL_0459: stfld System.Single Celeste.LightingRenderer::Alpha
+   IL_045e: ldloc.1
+   IL_045f: ldfld Celeste.LightingRenderer Celeste.Level::Lighting
+   IL_0464: ldfld System.Single Celeste.LightingRenderer::Alpha
+   IL_0469: ldarg.0
+   IL_046a: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingEnd>5__10
+   IL_046f: bne.un.s IL_041b
+   IL_0471: ldarg.0
+   IL_0472: ldc.i4.0
+   IL_0473: stfld System.Boolean Celeste.Level/<TransitionRoutine>d__126::<cameraFinished>5__12
+   IL_0478: br IL_0602
+   IL_047d: ldarg.0
+   IL_047e: ldnull
+   IL_047f: stfld System.Object Celeste.Level/<TransitionRoutine>d__126::<>2__current
+   IL_0484: ldarg.0
+   IL_0485: ldc.i4.2
+   IL_0486: stfld System.Int32 Celeste.Level/<TransitionRoutine>d__126::<>1__state
+   IL_048b: ldc.i4.1
+   IL_048c: ret
+   IL_048d: ldarg.0
+   IL_048e: ldc.i4.m1
+   IL_048f: stfld System.Int32 Celeste.Level/<TransitionRoutine>d__126::<>1__state
+   IL_0494: ldarg.0
+   IL_0495: ldfld System.Boolean Celeste.Level/<TransitionRoutine>d__126::<cameraFinished>5__12
+   IL_049a: brtrue IL_0602
+   IL_049f: ldarg.0
+   IL_04a0: ldarg.0
+   IL_04a1: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<cameraAt>5__5
+   IL_04a6: ldc.r4 1
+   IL_04ab: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_04b0: ldloc.1
+   IL_04b1: ldfld System.Single Celeste.Level::NextTransitionDuration
+   IL_04b6: div
+   IL_04b7: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
+   IL_04bc: stfld System.Single Celeste.Level/<TransitionRoutine>d__126::<cameraAt>5__5
+   IL_04c1: ldarg.0
+   IL_04c2: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<cameraAt>5__5
+   IL_04c7: ldc.r4 0.9
+   IL_04cc: ble.un.s IL_04e1
+   IL_04ce: ldloc.1
+   IL_04cf: ldfld Monocle.Camera Celeste.Level::Camera
+   IL_04d4: ldarg.0
+   IL_04d5: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::<cameraTo>5__8
+   IL_04da: callvirt System.Void Monocle.Camera::set_Position(Microsoft.Xna.Framework.Vector2)
+   IL_04df: br.s IL_050d
+   IL_04e1: ldloc.1
+   IL_04e2: ldfld Monocle.Camera Celeste.Level::Camera
+   IL_04e7: ldarg.0
+   IL_04e8: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::<cameraFrom>5__6
+   IL_04ed: ldarg.0
+   IL_04ee: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::<cameraTo>5__8
+   IL_04f3: ldsfld Monocle.Ease/Easer Monocle.Ease::CubeOut
+   IL_04f8: ldarg.0
+   IL_04f9: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<cameraAt>5__5
+   IL_04fe: callvirt System.Single Monocle.Ease/Easer::Invoke(System.Single)
+   IL_0503: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::Lerp(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_0508: callvirt System.Void Monocle.Camera::set_Position(Microsoft.Xna.Framework.Vector2)
+   IL_050d: ldarg.0
+   IL_050e: ldfld System.Boolean Celeste.Level/<TransitionRoutine>d__126::<lightingWait>5__11
+   IL_0513: brtrue.s IL_0549
+   IL_0515: ldarg.0
+   IL_0516: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingStart>5__9
+   IL_051b: ldarg.0
+   IL_051c: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingEnd>5__10
+   IL_0521: bge.un.s IL_0549
+   IL_0523: ldloc.1
+   IL_0524: ldfld Celeste.LightingRenderer Celeste.Level::Lighting
+   IL_0529: ldarg.0
+   IL_052a: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingStart>5__9
+   IL_052f: ldarg.0
+   IL_0530: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingEnd>5__10
+   IL_0535: ldarg.0
+   IL_0536: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingStart>5__9
+   IL_053b: sub
+   IL_053c: ldarg.0
+   IL_053d: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<cameraAt>5__5
+   IL_0542: mul
+   IL_0543: add
+   IL_0544: stfld System.Single Celeste.LightingRenderer::Alpha
+   IL_0549: ldarg.0
+   IL_054a: ldfld Celeste.Level/<>c__DisplayClass126_0 Celeste.Level/<TransitionRoutine>d__126::<>8__1
+   IL_054f: ldfld System.Collections.Generic.List`1<Monocle.Component> Celeste.Level/<>c__DisplayClass126_0::transitionOut
+   IL_0554: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
+   IL_0559: stloc.2
+   IL_055a: br.s IL_0585
+   IL_055c: ldloca.s V_2
+   IL_055e: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Component>::get_Current()
+   IL_0563: castclass Celeste.TransitionListener
+   IL_0568: stloc.s V_12
+   IL_056a: ldloc.s V_12
+   IL_056c: ldfld System.Action`1<System.Single> Celeste.TransitionListener::OnOut
+   IL_0571: brfalse.s IL_0585
+   IL_0573: ldloc.s V_12
+   IL_0575: ldfld System.Action`1<System.Single> Celeste.TransitionListener::OnOut
+   IL_057a: ldarg.0
+   IL_057b: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<cameraAt>5__5
+   IL_0580: callvirt System.Void System.Action`1<System.Single>::Invoke(!0)
+   IL_0585: ldloca.s V_2
+   IL_0587: call System.Boolean System.Collections.Generic.List`1/Enumerator<Monocle.Component>::MoveNext()
+   IL_058c: brtrue.s IL_055c
+   IL_058e: leave.s IL_059e
+   IL_0590: ldloca.s V_2
+   IL_0592: constrained. System.Collections.Generic.List`1/Enumerator<Monocle.Component>
+   IL_0598: callvirt System.Void System.IDisposable::Dispose()
+   IL_059d: endfinally
+   IL_059e: ldarg.0
+   IL_059f: ldfld System.Collections.Generic.List`1<Monocle.Component> Celeste.Level/<TransitionRoutine>d__126::<transitionIn>5__4
+   IL_05a4: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
+   IL_05a9: stloc.2
+   IL_05aa: br.s IL_05d5
+   IL_05ac: ldloca.s V_2
+   IL_05ae: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Component>::get_Current()
+   IL_05b3: castclass Celeste.TransitionListener
+   IL_05b8: stloc.s V_13
+   IL_05ba: ldloc.s V_13
+   IL_05bc: ldfld System.Action`1<System.Single> Celeste.TransitionListener::OnIn
+   IL_05c1: brfalse.s IL_05d5
+   IL_05c3: ldloc.s V_13
+   IL_05c5: ldfld System.Action`1<System.Single> Celeste.TransitionListener::OnIn
+   IL_05ca: ldarg.0
+   IL_05cb: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<cameraAt>5__5
+   IL_05d0: callvirt System.Void System.Action`1<System.Single>::Invoke(!0)
+   IL_05d5: ldloca.s V_2
+   IL_05d7: call System.Boolean System.Collections.Generic.List`1/Enumerator<Monocle.Component>::MoveNext()
+   IL_05dc: brtrue.s IL_05ac
+   IL_05de: leave.s IL_05ee
+   IL_05e0: ldloca.s V_2
+   IL_05e2: constrained. System.Collections.Generic.List`1/Enumerator<Monocle.Component>
+   IL_05e8: callvirt System.Void System.IDisposable::Dispose()
+   IL_05ed: endfinally
+   IL_05ee: ldarg.0
+   IL_05ef: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<cameraAt>5__5
+   IL_05f4: ldc.r4 1
+   IL_05f9: blt.un.s IL_0602
+   IL_05fb: ldarg.0
+   IL_05fc: ldc.i4.1
+   IL_05fd: stfld System.Boolean Celeste.Level/<TransitionRoutine>d__126::<cameraFinished>5__12
+   IL_0602: ldarg.0
+   IL_0603: ldfld Celeste.Player Celeste.Level/<TransitionRoutine>d__126::<player>5__2
+   IL_0608: ldarg.0
+   IL_0609: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::<playerTo>5__7
+   IL_060e: ldarg.0
+   IL_060f: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Level/<TransitionRoutine>d__126::direction
+   IL_0614: callvirt System.Boolean Celeste.Player::TransitionTo(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0619: brfalse IL_047d
+   IL_061e: ldarg.0
+   IL_061f: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<cameraAt>5__5
+   IL_0624: ldc.r4 1
+   IL_0629: blt IL_047d
+   IL_062e: ldarg.0
+   IL_062f: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingEnd>5__10
+   IL_0634: ldarg.0
+   IL_0635: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingStart>5__9
+   IL_063a: clt
+   IL_063c: ldarg.0
+   IL_063d: ldfld System.Boolean Celeste.Level/<TransitionRoutine>d__126::<lightingWait>5__11
+   IL_0642: and
+   IL_0643: brfalse.s IL_06a8
+   IL_0645: ldstr "event:/game/05_mirror_temple/room_lightlevel_up"
+   IL_064a: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String)
+   IL_064f: pop
+   IL_0650: br.s IL_0695
+   IL_0652: ldarg.0
+   IL_0653: ldnull
+   IL_0654: stfld System.Object Celeste.Level/<TransitionRoutine>d__126::<>2__current
+   IL_0659: ldarg.0
+   IL_065a: ldc.i4.3
+   IL_065b: stfld System.Int32 Celeste.Level/<TransitionRoutine>d__126::<>1__state
+   IL_0660: ldc.i4.1
+   IL_0661: ret
+   IL_0662: ldarg.0
+   IL_0663: ldc.i4.m1
+   IL_0664: stfld System.Int32 Celeste.Level/<TransitionRoutine>d__126::<>1__state
+   IL_0669: ldloc.1
+   IL_066a: ldfld Celeste.LightingRenderer Celeste.Level::Lighting
+   IL_066f: ldloc.1
+   IL_0670: ldfld Celeste.LightingRenderer Celeste.Level::Lighting
+   IL_0675: ldfld System.Single Celeste.LightingRenderer::Alpha
+   IL_067a: ldarg.0
+   IL_067b: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingEnd>5__10
+   IL_0680: ldc.r4 2
+   IL_0685: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_068a: mul
+   IL_068b: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
+   IL_0690: stfld System.Single Celeste.LightingRenderer::Alpha
+   IL_0695: ldloc.1
+   IL_0696: ldfld Celeste.LightingRenderer Celeste.Level::Lighting
+   IL_069b: ldfld System.Single Celeste.LightingRenderer::Alpha
+   IL_06a0: ldarg.0
+   IL_06a1: ldfld System.Single Celeste.Level/<TransitionRoutine>d__126::<lightingEnd>5__10
+   IL_06a6: bne.un.s IL_0652
+   IL_06a8: ldloc.1
+   IL_06a9: ldarg.0
+   IL_06aa: ldfld System.Collections.Generic.List`1<Monocle.Entity> Celeste.Level/<TransitionRoutine>d__126::<toRemove>5__3
+   IL_06af: callvirt System.Void Celeste.Level::UnloadEntities(System.Collections.Generic.List`1<Monocle.Entity>)
+   IL_06b4: ldloc.1
+   IL_06b5: callvirt Monocle.EntityList Monocle.Scene::get_Entities()
+   IL_06ba: callvirt System.Void Monocle.EntityList::UpdateLists()
+   IL_06bf: ldloc.1
+   IL_06c0: callvirt Microsoft.Xna.Framework.Rectangle Celeste.Level::get_Bounds()
+   IL_06c5: stloc.s V_4
+   IL_06c7: ldloca.s V_4
+   IL_06c9: ldc.i4.s 16
+   IL_06cb: ldc.i4.s 16
+   IL_06cd: call System.Void Microsoft.Xna.Framework.Rectangle::Inflate(System.Int32,System.Int32)
+   IL_06d2: ldloc.1
+   IL_06d3: ldfld Monocle.ParticleSystem Celeste.Level::Particles
+   IL_06d8: ldloc.s V_4
+   IL_06da: ldc.i4.0
+   IL_06db: callvirt System.Void Monocle.ParticleSystem::ClearRect(Microsoft.Xna.Framework.Rectangle,System.Boolean)
+   IL_06e0: ldloc.1
+   IL_06e1: ldfld Monocle.ParticleSystem Celeste.Level::ParticlesBG
+   IL_06e6: ldloc.s V_4
+   IL_06e8: ldc.i4.0
+   IL_06e9: callvirt System.Void Monocle.ParticleSystem::ClearRect(Microsoft.Xna.Framework.Rectangle,System.Boolean)
+   IL_06ee: ldloc.1
+   IL_06ef: ldfld Monocle.ParticleSystem Celeste.Level::ParticlesFG
+   IL_06f4: ldloc.s V_4
+   IL_06f6: ldc.i4.0
+   IL_06f7: callvirt System.Void Monocle.ParticleSystem::ClearRect(Microsoft.Xna.Framework.Rectangle,System.Boolean)
+   IL_06fc: ldarg.0
+   IL_06fd: ldfld Celeste.Player Celeste.Level/<TransitionRoutine>d__126::<player>5__2
+   IL_0702: callvirt !!0 Monocle.Entity::CollideFirst<Celeste.RespawnTargetTrigger>()
+   IL_0707: stloc.s V_15
+   IL_0709: ldloc.s V_15
+   IL_070b: brtrue.s IL_071c
+   IL_070d: ldarg.0
+   IL_070e: ldfld Celeste.Player Celeste.Level/<TransitionRoutine>d__126::<player>5__2
+   IL_0713: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_0718: stloc.s V_14
+   IL_071a: br.s IL_0725
+   IL_071c: ldloc.s V_15
+   IL_071e: ldfld Microsoft.Xna.Framework.Vector2 Celeste.RespawnTargetTrigger::Target
+   IL_0723: stloc.s V_14
+   IL_0725: ldloc.1
+   IL_0726: ldfld Celeste.Session Celeste.Level::Session
+   IL_072b: ldloc.1
+   IL_072c: ldfld Celeste.Session Celeste.Level::Session
+   IL_0731: callvirt Celeste.LevelData Celeste.Session::get_LevelData()
+   IL_0736: ldfld System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2> Celeste.LevelData::Spawns
+   IL_073b: ldloc.s V_14
+   IL_073d: call Microsoft.Xna.Framework.Vector2 Monocle.Calc::ClosestTo(System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>,Microsoft.Xna.Framework.Vector2)
+   IL_0742: newobj System.Void System.Nullable`1<Microsoft.Xna.Framework.Vector2>::.ctor(!0)
+ + IL_10000: call System.Void ExtendedVariants.Variants.RestoreDashesOnRespawn::saveDashCountOnLastRespawn() @ [ExtendedVariantMode::]ExtendedVariants.Variants.RestoreDashesOnRespawn.updateDashCountOnRespawnPointChange(ILContext)
+   IL_0747: stfld System.Nullable`1<Microsoft.Xna.Framework.Vector2> Celeste.Session::RespawnPoint
+   IL_074c: ldarg.0
+   IL_074d: ldfld Celeste.Player Celeste.Level/<TransitionRoutine>d__126::<player>5__2
+   IL_0752: callvirt System.Void Celeste.Player::OnTransition()
+   IL_0757: ldarg.0
+   IL_0758: ldfld System.Collections.Generic.List`1<Monocle.Component> Celeste.Level/<TransitionRoutine>d__126::<transitionIn>5__4
+   IL_075d: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
+   IL_0762: stloc.2
+   IL_0763: br.s IL_0788
+   IL_0765: ldloca.s V_2
+   IL_0767: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Component>::get_Current()
+   IL_076c: castclass Celeste.TransitionListener
+   IL_0771: stloc.s V_16
+   IL_0773: ldloc.s V_16
+   IL_0775: ldfld System.Action Celeste.TransitionListener::OnInEnd
+   IL_077a: brfalse.s IL_0788
+   IL_077c: ldloc.s V_16
+   IL_077e: ldfld System.Action Celeste.TransitionListener::OnInEnd
+   IL_0783: callvirt System.Void System.Action::Invoke()
+   IL_0788: ldloca.s V_2
+   IL_078a: call System.Boolean System.Collections.Generic.List`1/Enumerator<Monocle.Component>::MoveNext()
+   IL_078f: brtrue.s IL_0765
+   IL_0791: leave.s IL_07a1
+   IL_0793: ldloca.s V_2
+   IL_0795: constrained. System.Collections.Generic.List`1/Enumerator<Monocle.Component>
+   IL_079b: callvirt System.Void System.IDisposable::Dispose()
+   IL_07a0: endfinally
+   IL_07a1: ldloc.1
+   IL_07a2: ldfld Celeste.Session Celeste.Level::Session
+   IL_07a7: callvirt Celeste.LevelData Celeste.Session::get_LevelData()
+   IL_07ac: ldfld System.Boolean Celeste.LevelData::DelayAltMusic
+   IL_07b1: brfalse.s IL_07cd
+   IL_07b3: ldloc.1
+   IL_07b4: ldfld Celeste.Session Celeste.Level::Session
+   IL_07b9: callvirt Celeste.LevelData Celeste.Session::get_LevelData()
+   IL_07be: ldfld System.String Celeste.LevelData::AltMusic
+   IL_07c3: call System.String Celeste.SFX::EventnameByHandle(System.String)
+   IL_07c8: call System.Void Celeste.Audio::SetAltMusic(System.String)
+   IL_07cd: ldloc.1
+   IL_07ce: ldc.r4 0.65
+   IL_07d3: stfld System.Single Celeste.Level::NextTransitionDuration
+   IL_07d8: ldloc.1
+   IL_07d9: ldnull
+   IL_07da: stfld Monocle.Coroutine Celeste.Level::transition
+   IL_07df: ldc.i4.0
+   IL_07e0: ret

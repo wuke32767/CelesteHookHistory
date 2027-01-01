@@ -1,0 +1,26 @@
+On{ZFBApJad3wI}: [CelesteTAS-EverestInterop::]TAS.EverestInterop.AutoMute.AudioOnSetAltMusic(orig_SetAltMusic,String)
+   IL_0000: ldarg.0
+   IL_0001: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_0006: brfalse.s IL_0029
+   IL_0008: ldsfld FMOD.Studio.EventInstance Celeste.Audio::mainDownSnapshot
+   IL_000d: call System.Void Celeste.Audio::EndSnapshot(FMOD.Studio.EventInstance)
+   IL_0012: ldsfld FMOD.Studio.EventInstance Celeste.Audio::currentAltMusicEvent
+   IL_0017: ldc.i4.1
+   IL_0018: call System.Void Celeste.Audio::Stop(FMOD.Studio.EventInstance,System.Boolean)
+   IL_001d: ldsflda FMOD.Studio.EventInstance Celeste.Audio::currentAltMusicEvent
+   IL_0022: initobj FMOD.Studio.EventInstance
+   IL_0028: ret
+   IL_0029: ldsfld FMOD.Studio.EventInstance Celeste.Audio::currentAltMusicEvent
+   IL_002e: call System.String Celeste.Audio::GetEventName(FMOD.Studio.EventInstance)
+   IL_0033: ldarg.0
+   IL_0034: ldc.i4.5
+   IL_0035: callvirt System.Boolean System.String::Equals(System.String,System.StringComparison)
+   IL_003a: brtrue.s IL_0057
+   IL_003c: call System.Void Celeste.Audio::StartMainDownSnapshot()
+   IL_0041: ldsfld FMOD.Studio.EventInstance Celeste.Audio::currentAltMusicEvent
+   IL_0046: ldc.i4.1
+   IL_0047: call System.Void Celeste.Audio::Stop(FMOD.Studio.EventInstance,System.Boolean)
+   IL_004c: ldarg.0
+   IL_004d: call FMOD.Studio.EventInstance Celeste.Audio::Loop(System.String)
+   IL_0052: stsfld FMOD.Studio.EventInstance Celeste.Audio::currentAltMusicEvent
+   IL_0057: ret

@@ -1,0 +1,11 @@
+ + IL_10000: call System.Boolean TAS.Gameplay.Optimization.FastForwardOptimization::get_IgnoreGarbageCollect() @ [CelesteTAS-EverestInterop::]TAS.Gameplay.Optimization.FastForwardOptimization.SkipGC(ILContext)
+ + IL_10001: brtrue IL_000a @ [CelesteTAS-EverestInterop::]TAS.Gameplay.Optimization.FastForwardOptimization.SkipGC(ILContext)
+   IL_0000: call System.Void System.GC::Collect()
+   IL_0005: call System.Void System.GC::WaitForPendingFinalizers()
+   IL_000a: ldarg.0
+   IL_000b: callvirt System.Void Monocle.Engine::SkipNextLongFrame()
+   IL_0010: ldc.r4 1
+   IL_0015: stsfld System.Single Monocle.Engine::TimeRate
+   IL_001a: ldc.i4.0
+   IL_001b: stsfld System.Boolean Monocle.Engine::DashAssistFreeze
+   IL_0020: ret

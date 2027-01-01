@@ -1,0 +1,33 @@
+IL: [BreadHelper::]Celeste.Mod.BreadHelper.Entities.RumbleController.RumbleHook(ILContext)
+[V_0] System.Single
+   IL_0000: ldc.r4 1
+   IL_0005: stloc.0
+   IL_0006: ldsfld Celeste.Settings Celeste.Settings::Instance
+   IL_000b: ldfld Celeste.RumbleAmount Celeste.Settings::Rumble
+   IL_0010: ldc.i4.1
+   IL_0011: bne.un.s IL_0019
+   IL_0013: ldc.r4 0.5
+   IL_0018: stloc.0
+   IL_0019: ldsfld Celeste.Settings Celeste.Settings::Instance
+   IL_001e: ldfld Celeste.RumbleAmount Celeste.Settings::Rumble
+ + IL_10000: call System.Int32 Celeste.Mod.BreadHelper.Entities.RumbleController::RumbleSkip(System.Int32) @ [BreadHelper::]Celeste.Mod.BreadHelper.Entities.RumbleController.RumbleHook(ILContext)
+   IL_0023: brfalse.s IL_0054
+   IL_0025: call Monocle.MInput/GamePadData[] Monocle.MInput::get_GamePads()
+   IL_002a: ldlen
+   IL_002b: brfalse.s IL_0054
+   IL_002d: ldsfld System.Boolean Monocle.MInput::Disabled
+   IL_0032: brtrue.s IL_0054
+   IL_0034: call Monocle.MInput/GamePadData[] Monocle.MInput::get_GamePads()
+   IL_0039: call System.Int32 Celeste.Input::get_Gamepad()
+   IL_003e: ldelem.ref
+   IL_003f: ldsfld System.Single[] Celeste.Input::rumbleStrengths
+   IL_0044: ldarg.0
+   IL_0045: ldelem.r4
+   IL_0046: ldloc.0
+ + IL_10001: call System.Single Celeste.Mod.BreadHelper.Entities.RumbleController::DetermineRumbleMod(System.Single) @ [BreadHelper::]Celeste.Mod.BreadHelper.Entities.RumbleController.RumbleHook(ILContext)
+   IL_0047: mul
+   IL_0048: ldsfld System.Single[] Celeste.Input::rumbleLengths
+   IL_004d: ldarg.1
+   IL_004e: ldelem.r4
+   IL_004f: callvirt System.Void Monocle.MInput/GamePadData::Rumble(System.Single,System.Single)
+   IL_0054: ret

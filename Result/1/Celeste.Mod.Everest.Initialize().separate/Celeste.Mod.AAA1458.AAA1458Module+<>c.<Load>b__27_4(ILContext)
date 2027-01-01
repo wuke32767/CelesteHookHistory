@@ -1,0 +1,81 @@
+[V_0] System.IO.DirectoryInfo
+[V_1] System.Collections.Generic.List`1/Enumerator<Celeste.Mod.EverestModule>
+   IL_0000: ldsfld System.Boolean Celeste.Mod.Everest/Content::_DumpAll
+   IL_0005: brfalse.s IL_000c
+   IL_0007: call System.Void Celeste.Mod.Everest/Content::DumpAll()
+   IL_000c: ldsfld Celeste.Celeste Celeste.Celeste::Instance
+   IL_0011: call System.Void Celeste.Mod.TextInput::Initialize(Microsoft.Xna.Framework.Game)
+   IL_0016: call System.Runtime.InteropServices.OSPlatform System.Runtime.InteropServices.OSPlatform::get_Windows()
+   IL_001b: call System.Boolean System.Runtime.InteropServices.RuntimeInformation::IsOSPlatform(System.Runtime.InteropServices.OSPlatform)
+   IL_0020: brfalse.s IL_007a
+   IL_0022: call System.String Celeste.Mod.Everest::get_PathGame()
+   IL_0027: ldstr "orig"
+   IL_002c: ldstr "Saves"
+   IL_0031: call System.String System.IO.Path::Combine(System.String,System.String,System.String)
+   IL_0036: newobj System.Void System.IO.DirectoryInfo::.ctor(System.String)
+   IL_003b: stloc.0
+   IL_003c: ldloc.0
+   IL_003d: callvirt System.Boolean System.IO.FileSystemInfo::get_Exists()
+   IL_0042: brfalse.s IL_0072
+   IL_0044: ldloc.0
+   IL_0045: ldc.i4.0
+   IL_0046: callvirt System.IO.FileSystemInfo System.IO.FileSystemInfo::ResolveLinkTarget(System.Boolean)
+   IL_004b: dup
+   IL_004c: brtrue.s IL_0052
+   IL_004e: pop
+   IL_004f: ldnull
+   IL_0050: br.s IL_0057
+   IL_0052: callvirt System.String System.IO.FileSystemInfo::get_FullName()
+   IL_0057: call System.String Celeste.Mod.Everest::NormalizePath(System.String)
+   IL_005c: ldstr "Saves"
+   IL_0061: call System.String Celeste.UserIO::GetSavePath(System.String)
+   IL_0066: call System.String Celeste.Mod.Everest::NormalizePath(System.String)
+   IL_006b: call System.Boolean System.String::op_Equality(System.String,System.String)
+   IL_0070: br.s IL_0073
+   IL_0072: ldc.i4.0
+   IL_0073: call System.Void Celeste.Mod.Everest::set_ShareVanillaSaveFiles(System.Boolean)
+   IL_0078: br.s IL_008e
+   IL_007a: ldstr "EVEREST_SAVEPATH"
+   IL_007f: call System.String System.Environment::GetEnvironmentVariable(System.String)
+   IL_0084: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_0089: call System.Void Celeste.Mod.Everest::set_ShareVanillaSaveFiles(System.Boolean)
+   IL_008e: call System.Void Celeste.Mod.AutoSplitter::Init()
+   IL_0093: ldsfld Celeste.Celeste Celeste.Celeste::Instance
+   IL_0098: callvirt Microsoft.Xna.Framework.GameComponentCollection Microsoft.Xna.Framework.Game::get_Components()
+   IL_009d: ldsfld Celeste.Mod.MainThreadHelper Celeste.Mod.MainThreadHelper::Instance
+   IL_00a2: callvirt System.Void System.Collections.ObjectModel.Collection`1<Microsoft.Xna.Framework.IGameComponent>::Add(!0)
+   IL_00a7: ldsfld Celeste.Celeste Celeste.Celeste::Instance
+   IL_00ac: callvirt Microsoft.Xna.Framework.GameComponentCollection Microsoft.Xna.Framework.Game::get_Components()
+   IL_00b1: ldsfld Celeste.Mod.STAThreadHelper Celeste.Mod.STAThreadHelper::Instance
+   IL_00b6: callvirt System.Void System.Collections.ObjectModel.Collection`1<Microsoft.Xna.Framework.IGameComponent>::Add(!0)
+   IL_00bb: ldsfld System.Collections.Generic.List`1<Celeste.Mod.EverestModule> Celeste.Mod.Everest::_Modules
+   IL_00c0: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.Mod.EverestModule>::GetEnumerator()
+   IL_00c5: stloc.1
+   IL_00c6: br.s IL_00d4
+   IL_00c8: ldloca.s V_1
+   IL_00ca: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.Mod.EverestModule>::get_Current()
+ - IL_00cf: callvirt System.Void Celeste.Mod.EverestModule::Initialize() @ [AAA1458::]Celeste.Mod.AAA1458.AAA1458Module+<>c.<Load>b__27_4(ILContext)
+ + IL_10000: call System.Void Celeste.Mod.AAA1458.AAA1458Module::<Load>g__PCallInitialize|27_7(Celeste.Mod.EverestModule) @ [AAA1458::]Celeste.Mod.AAA1458.AAA1458Module+<>c.<Load>b__27_4(ILContext)
+   IL_00d4: ldloca.s V_1
+   IL_00d6: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.Mod.EverestModule>::MoveNext()
+   IL_00db: brtrue.s IL_00c8
+   IL_00dd: leave.s IL_00ed
+   IL_00df: ldloca.s V_1
+   IL_00e1: constrained. System.Collections.Generic.List`1/Enumerator<Celeste.Mod.EverestModule>
+   IL_00e7: callvirt System.Void System.IDisposable::Dispose()
+   IL_00ec: endfinally
+   IL_00ed: ldc.i4.1
+   IL_00ee: stsfld System.Boolean Celeste.Mod.Everest::_Initialized
+   IL_00f3: call System.Void Celeste.Mod.DecalRegistry::LoadDecalRegistry()
+   IL_00f8: ldsfld Celeste.Celeste Celeste.Celeste::Instance
+   IL_00fd: ldsfld System.EventHandler`1<System.EventArgs> Celeste.Mod.Everest/<>O::<3>__Dispose
+   IL_0102: dup
+   IL_0103: brtrue.s IL_0118
+   IL_0105: pop
+   IL_0106: ldnull
+   IL_0107: ldftn System.Void Celeste.Mod.Everest::Dispose(System.Object,System.EventArgs)
+   IL_010d: newobj System.Void System.EventHandler`1<System.EventArgs>::.ctor(System.Object,System.IntPtr)
+   IL_0112: dup
+   IL_0113: stsfld System.EventHandler`1<System.EventArgs> Celeste.Mod.Everest/<>O::<3>__Dispose
+   IL_0118: callvirt System.Void Microsoft.Xna.Framework.Game::add_Disposed(System.EventHandler`1<System.EventArgs>)
+   IL_011d: ret

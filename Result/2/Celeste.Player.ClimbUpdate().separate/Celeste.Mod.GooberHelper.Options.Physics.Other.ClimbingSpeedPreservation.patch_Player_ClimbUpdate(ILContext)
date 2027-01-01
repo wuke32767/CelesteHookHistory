@@ -1,0 +1,425 @@
+[V_0] Celeste.WallBooster
+[V_1] System.Single
+[V_2] System.Boolean
+   IL_0000: ldarg.0
+   IL_0001: ldarg.0
+   IL_0002: ldfld System.Single Celeste.Player::climbNoMoveTimer
+   IL_0007: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_000c: sub
+   IL_000d: stfld System.Single Celeste.Player::climbNoMoveTimer
+   IL_0012: ldarg.0
+   IL_0013: ldfld System.Boolean Celeste.Player::onGround
+   IL_0018: brfalse.s IL_0025
+   IL_001a: ldarg.0
+   IL_001b: ldc.r4 110
+   IL_0020: stfld System.Single Celeste.Player::Stamina
+   IL_0025: ldsfld Monocle.VirtualButton Celeste.Input::Jump
+   IL_002a: callvirt System.Boolean Monocle.VirtualButton::get_Pressed()
+   IL_002f: brfalse.s IL_0067
+   IL_0031: ldarg.0
+   IL_0032: callvirt System.Boolean Celeste.Player::get_Ducking()
+   IL_0037: brfalse.s IL_0041
+   IL_0039: ldarg.0
+   IL_003a: callvirt System.Boolean Celeste.Player::get_CanUnDuck()
+   IL_003f: brfalse.s IL_0067
+   IL_0041: ldarg.0
+   IL_0042: ldfld System.Int32 Celeste.Player::moveX
+   IL_0047: ldarg.0
+   IL_0048: ldfld Celeste.Facings Celeste.Player::Facing
+   IL_004d: neg
+   IL_004e: bne.un.s IL_005f
+   IL_0050: ldarg.0
+   IL_0051: ldarg.0
+   IL_0052: ldfld Celeste.Facings Celeste.Player::Facing
+   IL_0057: neg
+   IL_0058: callvirt System.Void Celeste.Player::WallJump(System.Int32)
+   IL_005d: br.s IL_0065
+   IL_005f: ldarg.0
+   IL_0060: callvirt System.Void Celeste.Player::ClimbJump()
+   IL_0065: ldc.i4.0
+   IL_0066: ret
+   IL_0067: ldarg.0
+   IL_0068: callvirt System.Boolean Celeste.Player::get_CanDash()
+   IL_006d: brfalse.s IL_008d
+   IL_006f: ldarg.0
+   IL_0070: ldarg.0
+   IL_0071: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_0076: ldarg.0
+   IL_0077: callvirt Microsoft.Xna.Framework.Vector2 Celeste.Player::get_LiftBoost()
+   IL_007c: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0081: stfld Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_0086: ldarg.0
+   IL_0087: callvirt System.Int32 Celeste.Player::StartDash()
+   IL_008c: ret
+   IL_008d: call System.Boolean Celeste.Input::get_GrabCheck()
+   IL_0092: brtrue.s IL_00bf
+   IL_0094: ldarg.0
+   IL_0095: ldarg.0
+   IL_0096: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_009b: ldarg.0
+   IL_009c: callvirt Microsoft.Xna.Framework.Vector2 Celeste.Player::get_LiftBoost()
+   IL_00a1: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_00a6: stfld Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_00ab: ldarg.0
+   IL_00ac: ldstr "event:/char/madeline/grab_letgo"
+   IL_00b1: ldnull
+   IL_00b2: ldc.r4 0
+   IL_00b7: callvirt FMOD.Studio.EventInstance Celeste.Player::Play(System.String,System.String,System.Single)
+   IL_00bc: pop
+   IL_00bd: ldc.i4.0
+   IL_00be: ret
+   IL_00bf: ldarg.0
+   IL_00c0: ldarg.0
+   IL_00c1: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_00c6: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_UnitX()
+   IL_00cb: ldarg.0
+   IL_00cc: ldfld Celeste.Facings Celeste.Player::Facing
+   IL_00d1: conv.r4
+   IL_00d2: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Multiply(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_00d7: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_00dc: call System.Boolean Monocle.Entity::CollideCheck<Celeste.Solid>(Microsoft.Xna.Framework.Vector2)
+   IL_00e1: brtrue.s IL_0130
+   IL_00e3: ldarg.0
+   IL_00e4: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_00e9: ldfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_00ee: ldc.r4 0
+   IL_00f3: bge.un.s IL_012e
+   IL_00f5: ldarg.0
+   IL_00f6: ldfld System.Boolean Celeste.Player::wallBoosting
+   IL_00fb: brfalse.s IL_0128
+   IL_00fd: ldarg.0
+   IL_00fe: ldarg.0
+   IL_00ff: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_0104: ldarg.0
+   IL_0105: callvirt Microsoft.Xna.Framework.Vector2 Celeste.Player::get_LiftBoost()
+   IL_010a: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_010f: stfld Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_0114: ldarg.0
+   IL_0115: ldstr "event:/char/madeline/grab_letgo"
+   IL_011a: ldnull
+   IL_011b: ldc.r4 0
+   IL_0120: callvirt FMOD.Studio.EventInstance Celeste.Player::Play(System.String,System.String,System.Single)
+   IL_0125: pop
+   IL_0126: br.s IL_012e
+   IL_0128: ldarg.0
+   IL_0129: callvirt System.Void Celeste.Player::ClimbHop()
+   IL_012e: ldc.i4.0
+   IL_012f: ret
+   IL_0130: ldarg.0
+   IL_0131: callvirt Celeste.WallBooster Celeste.Player::WallBoosterCheck()
+   IL_0136: stloc.0
+   IL_0137: ldarg.0
+   IL_0138: ldfld System.Single Celeste.Player::climbNoMoveTimer
+   IL_013d: ldc.r4 0
+   IL_0142: bgt.un IL_01ee
+   IL_0147: ldloc.0
+   IL_0148: brfalse IL_01ee
+   IL_014d: ldarg.0
+   IL_014e: ldc.i4.1
+   IL_014f: stfld System.Boolean Celeste.Player::wallBoosting
+   IL_0154: ldarg.0
+   IL_0155: ldflda FMOD.Studio.EventInstance Celeste.Player::conveyorLoopSfx
+   IL_015a: call System.Boolean FMOD.Studio.EventInstance::isValid()
+   IL_015f: brtrue.s IL_0181
+   IL_0161: ldarg.0
+   IL_0162: ldstr "event:/game/09_core/conveyor_activate"
+   IL_0167: ldarg.0
+   IL_0168: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_016d: ldstr "end"
+   IL_0172: ldc.r4 0
+   IL_0177: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String,Microsoft.Xna.Framework.Vector2,System.String,System.Single)
+   IL_017c: stfld FMOD.Studio.EventInstance Celeste.Player::conveyorLoopSfx
+   IL_0181: ldarg.0
+   IL_0182: ldfld FMOD.Studio.EventInstance Celeste.Player::conveyorLoopSfx
+   IL_0187: ldarg.0
+   IL_0188: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_018d: call System.Void Celeste.Audio::Position(FMOD.Studio.EventInstance,Microsoft.Xna.Framework.Vector2)
+   IL_0192: ldarg.0
+   IL_0193: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_0198: ldarg.0
+   IL_0199: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_019e: ldfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_01a3: ldc.r4 -160
+   IL_01a8: ldc.r4 600
+   IL_01ad: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_01b2: mul
+   IL_01b3: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
+   IL_01b8: stfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_01bd: ldarg.0
+   IL_01be: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_UnitY()
+   IL_01c3: ldarg.0
+   IL_01c4: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_01c9: ldfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_01ce: ldc.r4 -80
+   IL_01d3: call System.Single System.Math::Max(System.Single,System.Single)
+   IL_01d8: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Multiply(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_01dd: call System.Void Celeste.Actor::set_LiftSpeed(Microsoft.Xna.Framework.Vector2)
+   IL_01e2: ldc.i4.0
+   IL_01e3: ldc.i4.0
+   IL_01e4: call System.Void Celeste.Input::Rumble(Celeste.RumbleStrength,Celeste.RumbleLength)
+   IL_01e9: br IL_03a3
+   IL_01ee: ldarg.0
+   IL_01ef: ldc.i4.0
+   IL_01f0: stfld System.Boolean Celeste.Player::wallBoosting
+   IL_01f5: ldarg.0
+   IL_01f6: ldflda FMOD.Studio.EventInstance Celeste.Player::conveyorLoopSfx
+   IL_01fb: call System.Boolean FMOD.Studio.EventInstance::isValid()
+   IL_0200: brfalse.s IL_0231
+   IL_0202: ldarg.0
+   IL_0203: ldflda FMOD.Studio.EventInstance Celeste.Player::conveyorLoopSfx
+   IL_0208: ldstr "end"
+   IL_020d: ldc.r4 1
+   IL_0212: ldc.i4.0
+   IL_0213: call FMOD.RESULT FMOD.Studio.EventInstance::setParameterByName(System.String,System.Single,System.Boolean)
+   IL_0218: pop
+   IL_0219: ldarg.0
+   IL_021a: ldflda FMOD.Studio.EventInstance Celeste.Player::conveyorLoopSfx
+   IL_021f: call FMOD.RESULT FMOD.Studio.EventInstance::release()
+   IL_0224: pop
+   IL_0225: ldarg.0
+   IL_0226: ldflda FMOD.Studio.EventInstance Celeste.Player::conveyorLoopSfx
+   IL_022b: initobj FMOD.Studio.EventInstance
+   IL_0231: ldc.r4 0
+   IL_0236: stloc.1
+   IL_0237: ldc.i4.0
+   IL_0238: stloc.2
+   IL_0239: ldarg.0
+   IL_023a: ldfld System.Single Celeste.Player::climbNoMoveTimer
+   IL_023f: ldc.r4 0
+   IL_0244: bgt.un IL_0358
+   IL_0249: ldarg.0
+   IL_024a: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_024f: ldarg.0
+   IL_0250: ldarg.0
+   IL_0251: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_0256: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_UnitX()
+   IL_025b: ldarg.0
+   IL_025c: ldfld Celeste.Facings Celeste.Player::Facing
+   IL_0261: conv.r4
+   IL_0262: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Multiply(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_0267: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_026c: call System.Boolean Celeste.ClimbBlocker::Check(Monocle.Scene,Monocle.Entity,Microsoft.Xna.Framework.Vector2)
+   IL_0271: brfalse.s IL_027a
+   IL_0273: ldc.i4.1
+   IL_0274: stloc.2
+   IL_0275: br IL_035a
+   IL_027a: ldsfld Monocle.VirtualIntegerAxis Celeste.Input::MoveY
+   IL_027f: ldfld System.Int32 Monocle.VirtualIntegerAxis::Value
+   IL_0284: ldc.i4.m1
+   IL_0285: bne.un IL_0301
+   IL_028a: ldc.r4 -45
+ + IL_10000: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Other.ClimbingSpeedPreservation.patch_Player_ClimbUpdate(ILContext)
+ + IL_10001: call System.Single Celeste.Mod.GooberHelper.Options.Physics.Other.ClimbingSpeedPreservation::overrideUpwardsSpeed(System.Single,Celeste.Player) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Other.ClimbingSpeedPreservation.patch_Player_ClimbUpdate(ILContext)
+   IL_028f: stloc.1
+   IL_0290: ldarg.0
+   IL_0291: ldarg.0
+   IL_0292: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_0297: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_UnitY()
+   IL_029c: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Subtraction(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_02a1: call System.Boolean Monocle.Entity::CollideCheck<Celeste.Solid>(Microsoft.Xna.Framework.Vector2)
+   IL_02a6: brtrue.s IL_02bd
+   IL_02a8: ldarg.0
+   IL_02a9: callvirt System.Boolean Celeste.Player::ClimbHopBlockedCheck()
+   IL_02ae: brfalse.s IL_02ec
+   IL_02b0: ldarg.0
+   IL_02b1: ldc.r4 -1
+   IL_02b6: callvirt System.Boolean Celeste.Player::SlipCheck(System.Single)
+   IL_02bb: brfalse.s IL_02ec
+   IL_02bd: ldarg.0
+   IL_02be: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_02c3: ldfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_02c8: ldc.r4 0
+   IL_02cd: bge.un.s IL_02df
+   IL_02cf: ldarg.0
+   IL_02d0: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_02d5: ldc.r4 0
+   IL_02da: stfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_02df: ldc.r4 0
+   IL_02e4: stloc.1
+   IL_02e5: ldc.i4.1
+   IL_02e6: stloc.2
+   IL_02e7: br IL_035a
+   IL_02ec: ldarg.0
+   IL_02ed: ldc.r4 0
+   IL_02f2: callvirt System.Boolean Celeste.Player::SlipCheck(System.Single)
+   IL_02f7: brfalse.s IL_035a
+   IL_02f9: ldarg.0
+   IL_02fa: callvirt System.Void Celeste.Player::ClimbHop()
+   IL_02ff: ldc.i4.0
+   IL_0300: ret
+   IL_0301: ldsfld Monocle.VirtualIntegerAxis Celeste.Input::MoveY
+   IL_0306: ldfld System.Int32 Monocle.VirtualIntegerAxis::Value
+   IL_030b: ldc.i4.1
+   IL_030c: bne.un.s IL_0354
+   IL_030e: ldc.r4 80
+ + IL_10002: ldarg.0 @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Other.ClimbingSpeedPreservation.patch_Player_ClimbUpdate(ILContext)
+ + IL_10003: call System.Single Celeste.Mod.GooberHelper.Options.Physics.Other.ClimbingSpeedPreservation::overrideDownwardsSpeed(System.Single,Celeste.Player) @ [GooberHelper::]Celeste.Mod.GooberHelper.Options.Physics.Other.ClimbingSpeedPreservation.patch_Player_ClimbUpdate(ILContext)
+   IL_0313: stloc.1
+   IL_0314: ldarg.0
+   IL_0315: ldfld System.Boolean Celeste.Player::onGround
+   IL_031a: brfalse.s IL_0346
+   IL_031c: ldarg.0
+   IL_031d: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_0322: ldfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_0327: ldc.r4 0
+   IL_032c: ble.un.s IL_033e
+   IL_032e: ldarg.0
+   IL_032f: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_0334: ldc.r4 0
+   IL_0339: stfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_033e: ldc.r4 0
+   IL_0343: stloc.1
+   IL_0344: br.s IL_035a
+   IL_0346: ldarg.0
+   IL_0347: ldarg.0
+   IL_0348: ldfld Celeste.Facings Celeste.Player::Facing
+   IL_034d: callvirt System.Void Celeste.Player::CreateWallSlideParticles(System.Int32)
+   IL_0352: br.s IL_035a
+   IL_0354: ldc.i4.1
+   IL_0355: stloc.2
+   IL_0356: br.s IL_035a
+   IL_0358: ldc.i4.1
+   IL_0359: stloc.2
+   IL_035a: ldarg.0
+   IL_035b: ldloc.1
+   IL_035c: call System.Int32 System.Math::Sign(System.Single)
+   IL_0361: stfld System.Int32 Celeste.Player::lastClimbMove
+   IL_0366: ldloc.2
+   IL_0367: brfalse.s IL_037c
+   IL_0369: ldarg.0
+   IL_036a: ldc.r4 0
+   IL_036f: callvirt System.Boolean Celeste.Player::SlipCheck(System.Single)
+   IL_0374: brfalse.s IL_037c
+   IL_0376: ldc.r4 30
+   IL_037b: stloc.1
+   IL_037c: ldarg.0
+   IL_037d: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_0382: ldarg.0
+   IL_0383: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_0388: ldfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_038d: ldloc.1
+   IL_038e: ldc.r4 900
+   IL_0393: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_0398: mul
+   IL_0399: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
+   IL_039e: stfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_03a3: ldsfld Monocle.VirtualIntegerAxis Celeste.Input::MoveY
+   IL_03a8: ldfld System.Int32 Monocle.VirtualIntegerAxis::Value
+   IL_03ad: ldc.i4.1
+   IL_03ae: beq.s IL_03f6
+   IL_03b0: ldarg.0
+   IL_03b1: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_03b6: ldfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_03bb: ldc.r4 0
+   IL_03c0: ble.un.s IL_03f6
+   IL_03c2: ldarg.0
+   IL_03c3: ldarg.0
+   IL_03c4: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_03c9: ldarg.0
+   IL_03ca: ldfld Celeste.Facings Celeste.Player::Facing
+   IL_03cf: conv.r4
+   IL_03d0: ldc.r4 1
+   IL_03d5: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_03da: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_03df: call System.Boolean Monocle.Entity::CollideCheck<Celeste.Solid>(Microsoft.Xna.Framework.Vector2)
+   IL_03e4: brtrue.s IL_03f6
+   IL_03e6: ldarg.0
+   IL_03e7: ldflda Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_03ec: ldc.r4 0
+   IL_03f1: stfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_03f6: ldarg.0
+   IL_03f7: ldfld System.Single Celeste.Player::climbNoMoveTimer
+   IL_03fc: ldc.r4 0
+   IL_0401: bgt.un IL_04ed
+   IL_0406: ldarg.0
+   IL_0407: ldfld System.Int32 Celeste.Player::lastClimbMove
+   IL_040c: ldc.i4.m1
+   IL_040d: bne.un IL_0492
+   IL_0412: ldarg.0
+   IL_0413: ldarg.0
+   IL_0414: ldfld System.Single Celeste.Player::Stamina
+   IL_0419: ldc.r4 45.454544
+   IL_041e: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_0423: mul
+   IL_0424: sub
+   IL_0425: stfld System.Single Celeste.Player::Stamina
+   IL_042a: ldarg.0
+   IL_042b: ldfld System.Single Celeste.Player::Stamina
+   IL_0430: ldc.r4 20
+   IL_0435: bgt.un.s IL_044b
+   IL_0437: ldarg.0
+   IL_0438: ldfld Monocle.Sprite Celeste.Player::sweatSprite
+   IL_043d: ldstr "danger"
+   IL_0442: ldc.i4.0
+   IL_0443: ldc.i4.0
+   IL_0444: callvirt System.Void Monocle.Sprite::Play(System.String,System.Boolean,System.Boolean)
+   IL_0449: br.s IL_0474
+   IL_044b: ldarg.0
+   IL_044c: ldfld Monocle.Sprite Celeste.Player::sweatSprite
+   IL_0451: callvirt System.String Monocle.Sprite::get_CurrentAnimationID()
+   IL_0456: ldstr "climbLoop"
+   IL_045b: call System.Boolean System.String::op_Inequality(System.String,System.String)
+   IL_0460: brfalse.s IL_0474
+   IL_0462: ldarg.0
+   IL_0463: ldfld Monocle.Sprite Celeste.Player::sweatSprite
+   IL_0468: ldstr "climb"
+   IL_046d: ldc.i4.0
+   IL_046e: ldc.i4.0
+   IL_046f: callvirt System.Void Monocle.Sprite::Play(System.String,System.Boolean,System.Boolean)
+   IL_0474: ldarg.0
+   IL_0475: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_047a: ldc.r4 0.2
+   IL_047f: callvirt System.Boolean Monocle.Scene::OnInterval(System.Single)
+   IL_0484: brfalse IL_04f8
+   IL_0489: ldc.i4.3
+   IL_048a: ldc.i4.0
+   IL_048b: call System.Void Celeste.Input::Rumble(Celeste.RumbleStrength,Celeste.RumbleLength)
+   IL_0490: br.s IL_04f8
+   IL_0492: ldarg.0
+   IL_0493: ldfld System.Int32 Celeste.Player::lastClimbMove
+   IL_0498: brtrue.s IL_04b2
+   IL_049a: ldarg.0
+   IL_049b: ldarg.0
+   IL_049c: ldfld System.Single Celeste.Player::Stamina
+   IL_04a1: ldc.r4 10
+   IL_04a6: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_04ab: mul
+   IL_04ac: sub
+   IL_04ad: stfld System.Single Celeste.Player::Stamina
+   IL_04b2: ldarg.0
+   IL_04b3: ldfld System.Boolean Celeste.Player::onGround
+   IL_04b8: brtrue.s IL_04e0
+   IL_04ba: ldarg.0
+   IL_04bb: ldstr "still"
+   IL_04c0: callvirt System.Void Celeste.Player::PlaySweatEffectDangerOverride(System.String)
+   IL_04c5: ldarg.0
+   IL_04c6: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_04cb: ldc.r4 0.8
+   IL_04d0: callvirt System.Boolean Monocle.Scene::OnInterval(System.Single)
+   IL_04d5: brfalse.s IL_04f8
+   IL_04d7: ldc.i4.3
+   IL_04d8: ldc.i4.0
+   IL_04d9: call System.Void Celeste.Input::Rumble(Celeste.RumbleStrength,Celeste.RumbleLength)
+   IL_04de: br.s IL_04f8
+   IL_04e0: ldarg.0
+   IL_04e1: ldstr "idle"
+   IL_04e6: callvirt System.Void Celeste.Player::PlaySweatEffectDangerOverride(System.String)
+   IL_04eb: br.s IL_04f8
+   IL_04ed: ldarg.0
+   IL_04ee: ldstr "idle"
+   IL_04f3: callvirt System.Void Celeste.Player::PlaySweatEffectDangerOverride(System.String)
+   IL_04f8: ldarg.0
+   IL_04f9: ldfld System.Single Celeste.Player::Stamina
+   IL_04fe: ldc.r4 0
+   IL_0503: bgt.un.s IL_051e
+   IL_0505: ldarg.0
+   IL_0506: ldarg.0
+   IL_0507: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_050c: ldarg.0
+   IL_050d: callvirt Microsoft.Xna.Framework.Vector2 Celeste.Player::get_LiftBoost()
+   IL_0512: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0517: stfld Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
+   IL_051c: ldc.i4.0
+   IL_051d: ret
+   IL_051e: ldc.i4.1
+   IL_051f: ret

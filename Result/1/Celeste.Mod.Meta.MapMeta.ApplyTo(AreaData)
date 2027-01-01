@@ -1,0 +1,594 @@
+On{ghHnDNT/Xd8}: {UNKNOWN_DETOUR: Priority: 0}[VivHelper::]VivHelper.VivHelperModule.parseCustomWipes(orig_ApplyTo,MapMeta,AreaData)
+On{BUMTSJ/WyWc}: {MaddieHelpingHand_Default: }[MaxHelpingHand::]Celeste.Mod.MaxHelpingHand.Module.CustomWipe.onParseScreenWipe(Action`2,MapMeta,AreaData)
+[V_0] Celeste.ModeProperties[]
+[V_1] Celeste.Mod.Meta.MapMeta
+[V_2] System.Nullable`1<System.Boolean>
+[V_3] System.Nullable`1<System.Int32>
+[V_4] System.Nullable`1<Celeste.Player/IntroTypes>
+[V_5] System.String
+[V_6] System.Action`3<Monocle.Scene,System.Boolean,System.Action>
+[V_7] Celeste.Mod.Meta.MapMeta/<>c__DisplayClass135_0
+[V_8] System.Type
+[V_9] System.Nullable`1<System.Single>
+[V_10] System.Nullable`1<Celeste.Session/CoreModes>
+[V_11] System.Nullable`1<Celeste.MountainCamera>
+[V_12] System.Nullable`1<Celeste.MountainCamera>
+[V_13] System.Nullable`1<Microsoft.Xna.Framework.Vector3>
+[V_14] System.Nullable`1<Microsoft.Xna.Framework.Vector3>
+[V_15] System.Int32
+   IL_0000: ldarg.0
+   IL_0001: callvirt System.String Celeste.Mod.Meta.MapMeta::get_Icon()
+   IL_0006: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_000b: brtrue.s IL_002b
+   IL_000d: ldsfld Monocle.Atlas Celeste.GFX::Gui
+   IL_0012: ldarg.0
+   IL_0013: callvirt System.String Celeste.Mod.Meta.MapMeta::get_Icon()
+   IL_0018: callvirt System.Boolean Monocle.Atlas::Has(System.String)
+   IL_001d: brfalse.s IL_002b
+   IL_001f: ldarg.1
+   IL_0020: ldarg.0
+   IL_0021: callvirt System.String Celeste.Mod.Meta.MapMeta::get_Icon()
+   IL_0026: stfld System.String Celeste.AreaData::Icon
+   IL_002b: ldarg.0
+   IL_002c: callvirt System.Nullable`1<System.Boolean> Celeste.Mod.Meta.MapMeta::get_Interlude()
+   IL_0031: stloc.2
+   IL_0032: ldloca.s V_2
+   IL_0034: call System.Boolean System.Nullable`1<System.Boolean>::get_HasValue()
+   IL_0039: brfalse.s IL_004f
+   IL_003b: ldarg.1
+   IL_003c: ldarg.0
+   IL_003d: callvirt System.Nullable`1<System.Boolean> Celeste.Mod.Meta.MapMeta::get_Interlude()
+   IL_0042: stloc.2
+   IL_0043: ldloca.s V_2
+   IL_0045: call !0 System.Nullable`1<System.Boolean>::get_Value()
+   IL_004a: callvirt System.Void Celeste.AreaData::set_Interlude_Safe(System.Boolean)
+   IL_004f: ldarg.0
+   IL_0050: callvirt System.Nullable`1<System.Int32> Celeste.Mod.Meta.MapMeta::get_CassetteCheckpointIndex()
+   IL_0055: stloc.3
+   IL_0056: ldloca.s V_3
+   IL_0058: call System.Boolean System.Nullable`1<System.Int32>::get_HasValue()
+   IL_005d: brfalse.s IL_0073
+   IL_005f: ldarg.1
+   IL_0060: ldarg.0
+   IL_0061: callvirt System.Nullable`1<System.Int32> Celeste.Mod.Meta.MapMeta::get_CassetteCheckpointIndex()
+   IL_0066: stloc.3
+   IL_0067: ldloca.s V_3
+   IL_0069: call !0 System.Nullable`1<System.Int32>::get_Value()
+   IL_006e: stfld System.Int32 Celeste.AreaData::CassetteCheckpointIndex
+   IL_0073: ldarg.0
+   IL_0074: callvirt System.String Celeste.Mod.Meta.MapMeta::get_TitleBaseColor()
+   IL_0079: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_007e: brtrue.s IL_0091
+   IL_0080: ldarg.1
+   IL_0081: ldarg.0
+   IL_0082: callvirt System.String Celeste.Mod.Meta.MapMeta::get_TitleBaseColor()
+   IL_0087: call Microsoft.Xna.Framework.Color Monocle.Calc::HexToColor(System.String)
+   IL_008c: stfld Microsoft.Xna.Framework.Color Celeste.AreaData::TitleBaseColor
+   IL_0091: ldarg.0
+   IL_0092: callvirt System.String Celeste.Mod.Meta.MapMeta::get_TitleAccentColor()
+   IL_0097: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_009c: brtrue.s IL_00af
+   IL_009e: ldarg.1
+   IL_009f: ldarg.0
+   IL_00a0: callvirt System.String Celeste.Mod.Meta.MapMeta::get_TitleAccentColor()
+   IL_00a5: call Microsoft.Xna.Framework.Color Monocle.Calc::HexToColor(System.String)
+   IL_00aa: stfld Microsoft.Xna.Framework.Color Celeste.AreaData::TitleAccentColor
+   IL_00af: ldarg.0
+   IL_00b0: callvirt System.String Celeste.Mod.Meta.MapMeta::get_TitleTextColor()
+   IL_00b5: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_00ba: brtrue.s IL_00cd
+   IL_00bc: ldarg.1
+   IL_00bd: ldarg.0
+   IL_00be: callvirt System.String Celeste.Mod.Meta.MapMeta::get_TitleTextColor()
+   IL_00c3: call Microsoft.Xna.Framework.Color Monocle.Calc::HexToColor(System.String)
+   IL_00c8: stfld Microsoft.Xna.Framework.Color Celeste.AreaData::TitleTextColor
+   IL_00cd: ldarg.0
+   IL_00ce: callvirt System.Nullable`1<Celeste.Player/IntroTypes> Celeste.Mod.Meta.MapMeta::get_IntroType()
+   IL_00d3: stloc.s V_4
+   IL_00d5: ldloca.s V_4
+   IL_00d7: call System.Boolean System.Nullable`1<Celeste.Player/IntroTypes>::get_HasValue()
+   IL_00dc: brfalse.s IL_00f3
+   IL_00de: ldarg.1
+   IL_00df: ldarg.0
+   IL_00e0: callvirt System.Nullable`1<Celeste.Player/IntroTypes> Celeste.Mod.Meta.MapMeta::get_IntroType()
+   IL_00e5: stloc.s V_4
+   IL_00e7: ldloca.s V_4
+   IL_00e9: call !0 System.Nullable`1<Celeste.Player/IntroTypes>::get_Value()
+   IL_00ee: stfld Celeste.Player/IntroTypes Celeste.AreaData::IntroType
+   IL_00f3: ldarg.0
+   IL_00f4: callvirt System.Nullable`1<System.Boolean> Celeste.Mod.Meta.MapMeta::get_Dreaming()
+   IL_00f9: stloc.2
+   IL_00fa: ldloca.s V_2
+   IL_00fc: call System.Boolean System.Nullable`1<System.Boolean>::get_HasValue()
+   IL_0101: brfalse.s IL_0117
+   IL_0103: ldarg.1
+   IL_0104: ldarg.0
+   IL_0105: callvirt System.Nullable`1<System.Boolean> Celeste.Mod.Meta.MapMeta::get_Dreaming()
+   IL_010a: stloc.2
+   IL_010b: ldloca.s V_2
+   IL_010d: call !0 System.Nullable`1<System.Boolean>::get_Value()
+   IL_0112: stfld System.Boolean Celeste.AreaData::Dreaming
+   IL_0117: ldarg.0
+   IL_0118: callvirt System.String Celeste.Mod.Meta.MapMeta::get_ColorGrade()
+   IL_011d: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_0122: brtrue.s IL_0130
+   IL_0124: ldarg.1
+   IL_0125: ldarg.0
+   IL_0126: callvirt System.String Celeste.Mod.Meta.MapMeta::get_ColorGrade()
+   IL_012b: stfld System.String Celeste.AreaData::ColorGrade
+   IL_0130: ldarg.0
+   IL_0131: callvirt System.String Celeste.Mod.Meta.MapMeta::get_Wipe()
+   IL_0136: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_013b: brtrue IL_0206
+   IL_0140: ldarg.0
+   IL_0141: callvirt System.String Celeste.Mod.Meta.MapMeta::get_Wipe()
+   IL_0146: stloc.s V_5
+   IL_0148: ldloc.s V_5
+   IL_014a: call System.Action`3<Monocle.Scene,System.Boolean,System.Action> Celeste.Mod.Everest/Events/MapMeta::ParseWipe(System.String)
+   IL_014f: stloc.s V_6
+   IL_0151: ldloc.s V_6
+   IL_0153: brfalse.s IL_0162
+   IL_0155: ldarg.1
+   IL_0156: ldloc.s V_6
+   IL_0158: stfld System.Action`3<Monocle.Scene,System.Boolean,System.Action> Celeste.AreaData::Wipe
+   IL_015d: br IL_0206
+   IL_0162: ldsfld System.Collections.Generic.Dictionary`2<System.String,System.Action`3<Monocle.Scene,System.Boolean,System.Action>> Celeste.AreaData::WipeLoaders
+   IL_0167: ldloc.s V_5
+   IL_0169: ldloca.s V_6
+   IL_016b: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.String,System.Action`3<Monocle.Scene,System.Boolean,System.Action>>::TryGetValue(!0,!1&)
+   IL_0170: brfalse.s IL_0183
+   IL_0172: ldloc.s V_6
+   IL_0174: brfalse.s IL_0183
+   IL_0176: ldarg.1
+   IL_0177: ldloc.s V_6
+   IL_0179: stfld System.Action`3<Monocle.Scene,System.Boolean,System.Action> Celeste.AreaData::Wipe
+   IL_017e: br IL_0206
+   IL_0183: newobj System.Void Celeste.Mod.Meta.MapMeta/<>c__DisplayClass135_0::.ctor()
+   IL_0188: stloc.s V_7
+   IL_018a: call System.Reflection.Assembly Celeste.Mod.Helpers.FakeAssembly::GetFakeEntryAssembly()
+   IL_018f: ldloc.s V_5
+   IL_0191: callvirt System.Type System.Reflection.Assembly::GetType(System.String)
+   IL_0196: stloc.s V_8
+   IL_0198: ldloc.s V_7
+   IL_019a: ldloc.s V_8
+   IL_019c: brtrue.s IL_01a1
+   IL_019e: ldnull
+   IL_019f: br.s IL_01d5
+   IL_01a1: ldloc.s V_8
+   IL_01a3: ldc.i4.3
+   IL_01a4: newarr System.Type
+   IL_01a9: dup
+   IL_01aa: ldc.i4.0
+   IL_01ab: ldtoken Monocle.Scene
+   IL_01b0: call System.Type System.Type::GetTypeFromHandle(System.RuntimeTypeHandle)
+   IL_01b5: stelem.ref
+   IL_01b6: dup
+   IL_01b7: ldc.i4.1
+   IL_01b8: ldtoken System.Boolean
+   IL_01bd: call System.Type System.Type::GetTypeFromHandle(System.RuntimeTypeHandle)
+   IL_01c2: stelem.ref
+   IL_01c3: dup
+   IL_01c4: ldc.i4.2
+   IL_01c5: ldtoken System.Action
+   IL_01ca: call System.Type System.Type::GetTypeFromHandle(System.RuntimeTypeHandle)
+   IL_01cf: stelem.ref
+   IL_01d0: callvirt System.Reflection.ConstructorInfo System.Type::GetConstructor(System.Type[])
+   IL_01d5: stfld System.Reflection.ConstructorInfo Celeste.Mod.Meta.MapMeta/<>c__DisplayClass135_0::ctor
+   IL_01da: ldloc.s V_8
+   IL_01dc: ldnull
+   IL_01dd: call System.Boolean System.Type::op_Inequality(System.Type,System.Type)
+   IL_01e2: brfalse.s IL_0206
+   IL_01e4: ldloc.s V_7
+   IL_01e6: ldfld System.Reflection.ConstructorInfo Celeste.Mod.Meta.MapMeta/<>c__DisplayClass135_0::ctor
+   IL_01eb: ldnull
+   IL_01ec: call System.Boolean System.Reflection.ConstructorInfo::op_Inequality(System.Reflection.ConstructorInfo,System.Reflection.ConstructorInfo)
+   IL_01f1: brfalse.s IL_0206
+   IL_01f3: ldarg.1
+   IL_01f4: ldloc.s V_7
+   IL_01f6: ldftn System.Void Celeste.Mod.Meta.MapMeta/<>c__DisplayClass135_0::<ApplyTo>b__1(Monocle.Scene,System.Boolean,System.Action)
+   IL_01fc: newobj System.Void System.Action`3<Monocle.Scene,System.Boolean,System.Action>::.ctor(System.Object,System.IntPtr)
+   IL_0201: stfld System.Action`3<Monocle.Scene,System.Boolean,System.Action> Celeste.AreaData::Wipe
+   IL_0206: ldarg.0
+   IL_0207: callvirt System.Nullable`1<System.Single> Celeste.Mod.Meta.MapMeta::get_DarknessAlpha()
+   IL_020c: stloc.s V_9
+   IL_020e: ldloca.s V_9
+   IL_0210: call System.Boolean System.Nullable`1<System.Single>::get_HasValue()
+   IL_0215: brfalse.s IL_022c
+   IL_0217: ldarg.1
+   IL_0218: ldarg.0
+   IL_0219: callvirt System.Nullable`1<System.Single> Celeste.Mod.Meta.MapMeta::get_DarknessAlpha()
+   IL_021e: stloc.s V_9
+   IL_0220: ldloca.s V_9
+   IL_0222: call !0 System.Nullable`1<System.Single>::get_Value()
+   IL_0227: stfld System.Single Celeste.AreaData::DarknessAlpha
+   IL_022c: ldarg.0
+   IL_022d: callvirt System.Nullable`1<System.Single> Celeste.Mod.Meta.MapMeta::get_BloomBase()
+   IL_0232: stloc.s V_9
+   IL_0234: ldloca.s V_9
+   IL_0236: call System.Boolean System.Nullable`1<System.Single>::get_HasValue()
+   IL_023b: brfalse.s IL_0252
+   IL_023d: ldarg.1
+   IL_023e: ldarg.0
+   IL_023f: callvirt System.Nullable`1<System.Single> Celeste.Mod.Meta.MapMeta::get_BloomBase()
+   IL_0244: stloc.s V_9
+   IL_0246: ldloca.s V_9
+   IL_0248: call !0 System.Nullable`1<System.Single>::get_Value()
+   IL_024d: stfld System.Single Celeste.AreaData::BloomBase
+   IL_0252: ldarg.0
+   IL_0253: callvirt System.Nullable`1<System.Single> Celeste.Mod.Meta.MapMeta::get_BloomStrength()
+   IL_0258: stloc.s V_9
+   IL_025a: ldloca.s V_9
+   IL_025c: call System.Boolean System.Nullable`1<System.Single>::get_HasValue()
+   IL_0261: brfalse.s IL_0278
+   IL_0263: ldarg.1
+   IL_0264: ldarg.0
+   IL_0265: callvirt System.Nullable`1<System.Single> Celeste.Mod.Meta.MapMeta::get_BloomStrength()
+   IL_026a: stloc.s V_9
+   IL_026c: ldloca.s V_9
+   IL_026e: call !0 System.Nullable`1<System.Single>::get_Value()
+   IL_0273: stfld System.Single Celeste.AreaData::BloomStrength
+   IL_0278: ldarg.0
+   IL_0279: callvirt System.String Celeste.Mod.Meta.MapMeta::get_Jumpthru()
+   IL_027e: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_0283: brtrue.s IL_0291
+   IL_0285: ldarg.1
+   IL_0286: ldarg.0
+   IL_0287: callvirt System.String Celeste.Mod.Meta.MapMeta::get_Jumpthru()
+   IL_028c: stfld System.String Celeste.AreaData::Jumpthru
+   IL_0291: ldarg.0
+   IL_0292: callvirt System.Nullable`1<Celeste.Session/CoreModes> Celeste.Mod.Meta.MapMeta::get_CoreMode()
+   IL_0297: stloc.s V_10
+   IL_0299: ldloca.s V_10
+   IL_029b: call System.Boolean System.Nullable`1<Celeste.Session/CoreModes>::get_HasValue()
+   IL_02a0: brfalse.s IL_02b7
+   IL_02a2: ldarg.1
+   IL_02a3: ldarg.0
+   IL_02a4: callvirt System.Nullable`1<Celeste.Session/CoreModes> Celeste.Mod.Meta.MapMeta::get_CoreMode()
+   IL_02a9: stloc.s V_10
+   IL_02ab: ldloca.s V_10
+   IL_02ad: call !0 System.Nullable`1<Celeste.Session/CoreModes>::get_Value()
+   IL_02b2: stfld Celeste.Session/CoreModes Celeste.AreaData::CoreMode
+   IL_02b7: ldarg.0
+   IL_02b8: callvirt System.String Celeste.Mod.Meta.MapMeta::get_CassetteNoteColor()
+   IL_02bd: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_02c2: brtrue.s IL_02d5
+   IL_02c4: ldarg.1
+   IL_02c5: ldarg.0
+   IL_02c6: callvirt System.String Celeste.Mod.Meta.MapMeta::get_CassetteNoteColor()
+   IL_02cb: call Microsoft.Xna.Framework.Color Monocle.Calc::HexToColor(System.String)
+   IL_02d0: stfld Microsoft.Xna.Framework.Color Celeste.AreaData::CassseteNoteColor
+   IL_02d5: ldarg.0
+   IL_02d6: callvirt System.String Celeste.Mod.Meta.MapMeta::get_CassetteSong()
+   IL_02db: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_02e0: brtrue.s IL_02ee
+   IL_02e2: ldarg.1
+   IL_02e3: ldarg.0
+   IL_02e4: callvirt System.String Celeste.Mod.Meta.MapMeta::get_CassetteSong()
+   IL_02e9: stfld System.String Celeste.AreaData::CassetteSong
+   IL_02ee: ldarg.1
+   IL_02ef: ldarg.0
+   IL_02f0: callvirt Celeste.Mod.Meta.MapMetaMountain Celeste.Mod.Meta.MapMeta::get_Mountain()
+   IL_02f5: dup
+   IL_02f6: brtrue.s IL_0305
+   IL_02f8: pop
+   IL_02f9: ldloca.s V_12
+   IL_02fb: initobj System.Nullable`1<Celeste.MountainCamera>
+   IL_0301: ldloc.s V_12
+   IL_0303: br.s IL_0324
+   IL_0305: callvirt Celeste.Mod.Meta.MapMetaMountainCamera Celeste.Mod.Meta.MapMetaMountain::get_Idle()
+   IL_030a: dup
+   IL_030b: brtrue.s IL_031a
+   IL_030d: pop
+   IL_030e: ldloca.s V_12
+   IL_0310: initobj System.Nullable`1<Celeste.MountainCamera>
+   IL_0316: ldloc.s V_12
+   IL_0318: br.s IL_0324
+   IL_031a: callvirt Celeste.MountainCamera Celeste.Mod.Meta.MapMetaMountainCamera::Convert()
+   IL_031f: newobj System.Void System.Nullable`1<Celeste.MountainCamera>::.ctor(!0)
+   IL_0324: stloc.s V_11
+   IL_0326: ldloca.s V_11
+   IL_0328: call System.Boolean System.Nullable`1<Celeste.MountainCamera>::get_HasValue()
+   IL_032d: brtrue.s IL_0337
+   IL_032f: ldarg.1
+   IL_0330: ldfld Celeste.MountainCamera Celeste.AreaData::MountainIdle
+   IL_0335: br.s IL_033e
+   IL_0337: ldloca.s V_11
+   IL_0339: call !0 System.Nullable`1<Celeste.MountainCamera>::GetValueOrDefault()
+   IL_033e: stfld Celeste.MountainCamera Celeste.AreaData::MountainIdle
+   IL_0343: ldarg.1
+   IL_0344: ldarg.0
+   IL_0345: callvirt Celeste.Mod.Meta.MapMetaMountain Celeste.Mod.Meta.MapMeta::get_Mountain()
+   IL_034a: dup
+   IL_034b: brtrue.s IL_035a
+   IL_034d: pop
+   IL_034e: ldloca.s V_12
+   IL_0350: initobj System.Nullable`1<Celeste.MountainCamera>
+   IL_0356: ldloc.s V_12
+   IL_0358: br.s IL_0379
+   IL_035a: callvirt Celeste.Mod.Meta.MapMetaMountainCamera Celeste.Mod.Meta.MapMetaMountain::get_Select()
+   IL_035f: dup
+   IL_0360: brtrue.s IL_036f
+   IL_0362: pop
+   IL_0363: ldloca.s V_12
+   IL_0365: initobj System.Nullable`1<Celeste.MountainCamera>
+   IL_036b: ldloc.s V_12
+   IL_036d: br.s IL_0379
+   IL_036f: callvirt Celeste.MountainCamera Celeste.Mod.Meta.MapMetaMountainCamera::Convert()
+   IL_0374: newobj System.Void System.Nullable`1<Celeste.MountainCamera>::.ctor(!0)
+   IL_0379: stloc.s V_11
+   IL_037b: ldloca.s V_11
+   IL_037d: call System.Boolean System.Nullable`1<Celeste.MountainCamera>::get_HasValue()
+   IL_0382: brtrue.s IL_038c
+   IL_0384: ldarg.1
+   IL_0385: ldfld Celeste.MountainCamera Celeste.AreaData::MountainSelect
+   IL_038a: br.s IL_0393
+   IL_038c: ldloca.s V_11
+   IL_038e: call !0 System.Nullable`1<Celeste.MountainCamera>::GetValueOrDefault()
+   IL_0393: stfld Celeste.MountainCamera Celeste.AreaData::MountainSelect
+   IL_0398: ldarg.1
+   IL_0399: ldarg.0
+   IL_039a: callvirt Celeste.Mod.Meta.MapMetaMountain Celeste.Mod.Meta.MapMeta::get_Mountain()
+   IL_039f: dup
+   IL_03a0: brtrue.s IL_03af
+   IL_03a2: pop
+   IL_03a3: ldloca.s V_12
+   IL_03a5: initobj System.Nullable`1<Celeste.MountainCamera>
+   IL_03ab: ldloc.s V_12
+   IL_03ad: br.s IL_03ce
+   IL_03af: callvirt Celeste.Mod.Meta.MapMetaMountainCamera Celeste.Mod.Meta.MapMetaMountain::get_Zoom()
+   IL_03b4: dup
+   IL_03b5: brtrue.s IL_03c4
+   IL_03b7: pop
+   IL_03b8: ldloca.s V_12
+   IL_03ba: initobj System.Nullable`1<Celeste.MountainCamera>
+   IL_03c0: ldloc.s V_12
+   IL_03c2: br.s IL_03ce
+   IL_03c4: callvirt Celeste.MountainCamera Celeste.Mod.Meta.MapMetaMountainCamera::Convert()
+   IL_03c9: newobj System.Void System.Nullable`1<Celeste.MountainCamera>::.ctor(!0)
+   IL_03ce: stloc.s V_11
+   IL_03d0: ldloca.s V_11
+   IL_03d2: call System.Boolean System.Nullable`1<Celeste.MountainCamera>::get_HasValue()
+   IL_03d7: brtrue.s IL_03e1
+   IL_03d9: ldarg.1
+   IL_03da: ldfld Celeste.MountainCamera Celeste.AreaData::MountainZoom
+   IL_03df: br.s IL_03e8
+   IL_03e1: ldloca.s V_11
+   IL_03e3: call !0 System.Nullable`1<Celeste.MountainCamera>::GetValueOrDefault()
+   IL_03e8: stfld Celeste.MountainCamera Celeste.AreaData::MountainZoom
+   IL_03ed: ldarg.1
+   IL_03ee: ldarg.0
+   IL_03ef: callvirt Celeste.Mod.Meta.MapMetaMountain Celeste.Mod.Meta.MapMeta::get_Mountain()
+   IL_03f4: dup
+   IL_03f5: brtrue.s IL_0404
+   IL_03f7: pop
+   IL_03f8: ldloca.s V_14
+   IL_03fa: initobj System.Nullable`1<Microsoft.Xna.Framework.Vector3>
+   IL_0400: ldloc.s V_14
+   IL_0402: br.s IL_041e
+   IL_0404: callvirt System.Single[] Celeste.Mod.Meta.MapMetaMountain::get_Cursor()
+   IL_0409: dup
+   IL_040a: brtrue.s IL_0419
+   IL_040c: pop
+   IL_040d: ldloca.s V_14
+   IL_040f: initobj System.Nullable`1<Microsoft.Xna.Framework.Vector3>
+   IL_0415: ldloc.s V_14
+   IL_0417: br.s IL_041e
+   IL_0419: call System.Nullable`1<Microsoft.Xna.Framework.Vector3> Celeste.Mod.Extensions::ToVector3(System.Single[])
+   IL_041e: stloc.s V_13
+   IL_0420: ldloca.s V_13
+   IL_0422: call System.Boolean System.Nullable`1<Microsoft.Xna.Framework.Vector3>::get_HasValue()
+   IL_0427: brtrue.s IL_0431
+   IL_0429: ldarg.1
+   IL_042a: ldfld Microsoft.Xna.Framework.Vector3 Celeste.AreaData::MountainCursor
+   IL_042f: br.s IL_0438
+   IL_0431: ldloca.s V_13
+   IL_0433: call !0 System.Nullable`1<Microsoft.Xna.Framework.Vector3>::GetValueOrDefault()
+   IL_0438: stfld Microsoft.Xna.Framework.Vector3 Celeste.AreaData::MountainCursor
+   IL_043d: ldarg.1
+   IL_043e: ldarg.0
+   IL_043f: callvirt Celeste.Mod.Meta.MapMetaMountain Celeste.Mod.Meta.MapMeta::get_Mountain()
+   IL_0444: dup
+   IL_0445: brtrue.s IL_0450
+   IL_0447: pop
+   IL_0448: ldarg.1
+   IL_0449: ldfld System.Int32 Celeste.AreaData::MountainState
+   IL_044e: br.s IL_0455
+   IL_0450: callvirt System.Int32 Celeste.Mod.Meta.MapMetaMountain::get_State()
+   IL_0455: stfld System.Int32 Celeste.AreaData::MountainState
+   IL_045a: ldarg.1
+   IL_045b: ldfld Celeste.ModeProperties[] Celeste.AreaData::Mode
+   IL_0460: stloc.0
+   IL_0461: ldarg.1
+   IL_0462: ldarg.0
+   IL_0463: callvirt Celeste.Mod.Meta.MapMetaModeProperties[] Celeste.Mod.Meta.MapMeta::get_Modes()
+   IL_0468: call Celeste.ModeProperties[] Celeste.Mod.Meta.MapMeta::Convert(Celeste.Mod.Meta.MapMetaModeProperties[])
+   IL_046d: dup
+   IL_046e: brtrue.s IL_0472
+   IL_0470: pop
+   IL_0471: ldloc.0
+   IL_0472: stfld Celeste.ModeProperties[] Celeste.AreaData::Mode
+   IL_0477: ldloc.0
+   IL_0478: brfalse.s IL_04b0
+   IL_047a: ldc.i4.0
+   IL_047b: stloc.s V_15
+   IL_047d: br.s IL_049d
+   IL_047f: ldarg.1
+   IL_0480: ldfld Celeste.ModeProperties[] Celeste.AreaData::Mode
+   IL_0485: ldloc.s V_15
+   IL_0487: ldelem.ref
+   IL_0488: brtrue.s IL_0497
+   IL_048a: ldarg.1
+   IL_048b: ldfld Celeste.ModeProperties[] Celeste.AreaData::Mode
+   IL_0490: ldloc.s V_15
+   IL_0492: ldloc.0
+   IL_0493: ldloc.s V_15
+   IL_0495: ldelem.ref
+   IL_0496: stelem.ref
+   IL_0497: ldloc.s V_15
+   IL_0499: ldc.i4.1
+   IL_049a: add
+   IL_049b: stloc.s V_15
+   IL_049d: ldloc.s V_15
+   IL_049f: ldarg.1
+   IL_04a0: ldfld Celeste.ModeProperties[] Celeste.AreaData::Mode
+   IL_04a5: ldlen
+   IL_04a6: conv.i4
+   IL_04a7: bge.s IL_04b0
+   IL_04a9: ldloc.s V_15
+   IL_04ab: ldloc.0
+   IL_04ac: ldlen
+   IL_04ad: conv.i4
+   IL_04ae: blt.s IL_047f
+   IL_04b0: ldarg.1
+   IL_04b1: ldfld Celeste.Mod.Meta.MapMeta Celeste.AreaData::Meta
+   IL_04b6: stloc.1
+   IL_04b7: ldloc.1
+   IL_04b8: brtrue.s IL_04c2
+   IL_04ba: ldarg.1
+   IL_04bb: ldarg.0
+   IL_04bc: stfld Celeste.Mod.Meta.MapMeta Celeste.AreaData::Meta
+   IL_04c1: ret
+   IL_04c2: ldarg.0
+   IL_04c3: callvirt System.String Celeste.Mod.Meta.MapMeta::get_Parent()
+   IL_04c8: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_04cd: brtrue.s IL_04db
+   IL_04cf: ldloc.1
+   IL_04d0: ldarg.0
+   IL_04d1: callvirt System.String Celeste.Mod.Meta.MapMeta::get_Parent()
+   IL_04d6: callvirt System.Void Celeste.Mod.Meta.MapMeta::set_Parent(System.String)
+   IL_04db: ldarg.0
+   IL_04dc: callvirt System.String Celeste.Mod.Meta.MapMeta::get_PostcardSoundID()
+   IL_04e1: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_04e6: brtrue.s IL_04f4
+   IL_04e8: ldloc.1
+   IL_04e9: ldarg.0
+   IL_04ea: callvirt System.String Celeste.Mod.Meta.MapMeta::get_PostcardSoundID()
+   IL_04ef: callvirt System.Void Celeste.Mod.Meta.MapMeta::set_PostcardSoundID(System.String)
+   IL_04f4: ldarg.0
+   IL_04f5: callvirt System.String Celeste.Mod.Meta.MapMeta::get_ForegroundTiles()
+   IL_04fa: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_04ff: brtrue.s IL_050d
+   IL_0501: ldloc.1
+   IL_0502: ldarg.0
+   IL_0503: callvirt System.String Celeste.Mod.Meta.MapMeta::get_ForegroundTiles()
+   IL_0508: callvirt System.Void Celeste.Mod.Meta.MapMeta::set_ForegroundTiles(System.String)
+   IL_050d: ldarg.0
+   IL_050e: callvirt System.String Celeste.Mod.Meta.MapMeta::get_BackgroundTiles()
+   IL_0513: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_0518: brtrue.s IL_0526
+   IL_051a: ldloc.1
+   IL_051b: ldarg.0
+   IL_051c: callvirt System.String Celeste.Mod.Meta.MapMeta::get_BackgroundTiles()
+   IL_0521: callvirt System.Void Celeste.Mod.Meta.MapMeta::set_BackgroundTiles(System.String)
+   IL_0526: ldarg.0
+   IL_0527: callvirt System.String Celeste.Mod.Meta.MapMeta::get_AnimatedTiles()
+   IL_052c: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_0531: brtrue.s IL_053f
+   IL_0533: ldloc.1
+   IL_0534: ldarg.0
+   IL_0535: callvirt System.String Celeste.Mod.Meta.MapMeta::get_AnimatedTiles()
+   IL_053a: callvirt System.Void Celeste.Mod.Meta.MapMeta::set_AnimatedTiles(System.String)
+   IL_053f: ldarg.0
+   IL_0540: callvirt System.String Celeste.Mod.Meta.MapMeta::get_Sprites()
+   IL_0545: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_054a: brtrue.s IL_0558
+   IL_054c: ldloc.1
+   IL_054d: ldarg.0
+   IL_054e: callvirt System.String Celeste.Mod.Meta.MapMeta::get_Sprites()
+   IL_0553: callvirt System.Void Celeste.Mod.Meta.MapMeta::set_Sprites(System.String)
+   IL_0558: ldarg.0
+   IL_0559: callvirt System.String Celeste.Mod.Meta.MapMeta::get_Portraits()
+   IL_055e: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_0563: brtrue.s IL_0571
+   IL_0565: ldloc.1
+   IL_0566: ldarg.0
+   IL_0567: callvirt System.String Celeste.Mod.Meta.MapMeta::get_Portraits()
+   IL_056c: callvirt System.Void Celeste.Mod.Meta.MapMeta::set_Portraits(System.String)
+   IL_0571: ldarg.0
+   IL_0572: callvirt System.String Celeste.Mod.Meta.MapMeta::get_SceneryTiles()
+   IL_0577: call System.Boolean System.String::IsNullOrEmpty(System.String)
+   IL_057c: brtrue.s IL_058a
+   IL_057e: ldloc.1
+   IL_057f: ldarg.0
+   IL_0580: callvirt System.String Celeste.Mod.Meta.MapMeta::get_SceneryTiles()
+   IL_0585: callvirt System.Void Celeste.Mod.Meta.MapMeta::set_SceneryTiles(System.String)
+   IL_058a: ldarg.0
+   IL_058b: callvirt System.Nullable`1<System.Boolean> Celeste.Mod.Meta.MapMeta::get_OverrideASideMeta()
+   IL_0590: stloc.2
+   IL_0591: ldloca.s V_2
+   IL_0593: call System.Boolean System.Nullable`1<System.Boolean>::get_HasValue()
+   IL_0598: brfalse.s IL_05a6
+   IL_059a: ldloc.1
+   IL_059b: ldarg.0
+   IL_059c: callvirt System.Nullable`1<System.Boolean> Celeste.Mod.Meta.MapMeta::get_OverrideASideMeta()
+   IL_05a1: callvirt System.Void Celeste.Mod.Meta.MapMeta::set_OverrideASideMeta(System.Nullable`1<System.Boolean>)
+   IL_05a6: ldarg.0
+   IL_05a7: callvirt Celeste.Mod.Meta.MapMetaModeProperties[] Celeste.Mod.Meta.MapMeta::get_Modes()
+   IL_05ac: dup
+   IL_05ad: brtrue.s IL_05b3
+   IL_05af: pop
+   IL_05b0: ldc.i4.0
+   IL_05b1: br.s IL_05b5
+   IL_05b3: ldlen
+   IL_05b4: conv.i4
+   IL_05b5: brfalse.s IL_05ef
+   IL_05b7: ldarg.0
+   IL_05b8: callvirt Celeste.Mod.Meta.MapMetaModeProperties[] Celeste.Mod.Meta.MapMeta::get_Modes()
+   IL_05bd: ldsfld System.Func`2<Celeste.Mod.Meta.MapMetaModeProperties,System.Boolean> Celeste.Mod.Meta.MapMeta/<>c::<>9__135_0
+   IL_05c2: dup
+   IL_05c3: brtrue.s IL_05dc
+   IL_05c5: pop
+   IL_05c6: ldsfld Celeste.Mod.Meta.MapMeta/<>c Celeste.Mod.Meta.MapMeta/<>c::<>9
+   IL_05cb: ldftn System.Boolean Celeste.Mod.Meta.MapMeta/<>c::<ApplyTo>b__135_0(Celeste.Mod.Meta.MapMetaModeProperties)
+   IL_05d1: newobj System.Void System.Func`2<Celeste.Mod.Meta.MapMetaModeProperties,System.Boolean>::.ctor(System.Object,System.IntPtr)
+   IL_05d6: dup
+   IL_05d7: stsfld System.Func`2<Celeste.Mod.Meta.MapMetaModeProperties,System.Boolean> Celeste.Mod.Meta.MapMeta/<>c::<>9__135_0
+   IL_05dc: call System.Boolean System.Linq.Enumerable::Any<Celeste.Mod.Meta.MapMetaModeProperties>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,System.Boolean>)
+   IL_05e1: brfalse.s IL_05ef
+   IL_05e3: ldloc.1
+   IL_05e4: ldarg.0
+   IL_05e5: callvirt Celeste.Mod.Meta.MapMetaModeProperties[] Celeste.Mod.Meta.MapMeta::get_Modes()
+   IL_05ea: callvirt System.Void Celeste.Mod.Meta.MapMeta::set_Modes(Celeste.Mod.Meta.MapMetaModeProperties[])
+   IL_05ef: ldarg.0
+   IL_05f0: callvirt Celeste.Mod.Meta.MapMetaMountain Celeste.Mod.Meta.MapMeta::get_Mountain()
+   IL_05f5: brfalse.s IL_0603
+   IL_05f7: ldloc.1
+   IL_05f8: ldarg.0
+   IL_05f9: callvirt Celeste.Mod.Meta.MapMetaMountain Celeste.Mod.Meta.MapMeta::get_Mountain()
+   IL_05fe: callvirt System.Void Celeste.Mod.Meta.MapMeta::set_Mountain(Celeste.Mod.Meta.MapMetaMountain)
+   IL_0603: ldarg.0
+   IL_0604: callvirt Celeste.Mod.Meta.MapMetaCompleteScreen Celeste.Mod.Meta.MapMeta::get_CompleteScreen()
+   IL_0609: brfalse.s IL_0617
+   IL_060b: ldloc.1
+   IL_060c: ldarg.0
+   IL_060d: callvirt Celeste.Mod.Meta.MapMetaCompleteScreen Celeste.Mod.Meta.MapMeta::get_CompleteScreen()
+   IL_0612: callvirt System.Void Celeste.Mod.Meta.MapMeta::set_CompleteScreen(Celeste.Mod.Meta.MapMetaCompleteScreen)
+   IL_0617: ldarg.0
+   IL_0618: callvirt Celeste.Mod.Meta.MapMetaCompleteScreen Celeste.Mod.Meta.MapMeta::get_LoadingVignetteScreen()
+   IL_061d: brfalse.s IL_062b
+   IL_061f: ldloc.1
+   IL_0620: ldarg.0
+   IL_0621: callvirt Celeste.Mod.Meta.MapMetaCompleteScreen Celeste.Mod.Meta.MapMeta::get_LoadingVignetteScreen()
+   IL_0626: callvirt System.Void Celeste.Mod.Meta.MapMeta::set_LoadingVignetteScreen(Celeste.Mod.Meta.MapMetaCompleteScreen)
+   IL_062b: ldarg.0
+   IL_062c: callvirt Celeste.Mod.Meta.MapMetaTextVignette Celeste.Mod.Meta.MapMeta::get_LoadingVignetteText()
+   IL_0631: brfalse.s IL_063f
+   IL_0633: ldloc.1
+   IL_0634: ldarg.0
+   IL_0635: callvirt Celeste.Mod.Meta.MapMetaTextVignette Celeste.Mod.Meta.MapMeta::get_LoadingVignetteText()
+   IL_063a: callvirt System.Void Celeste.Mod.Meta.MapMeta::set_LoadingVignetteText(Celeste.Mod.Meta.MapMetaTextVignette)
+   IL_063f: ldarg.0
+   IL_0640: callvirt Celeste.Mod.Meta.MapMetaCassetteModifier Celeste.Mod.Meta.MapMeta::get_CassetteModifier()
+   IL_0645: brfalse.s IL_0653
+   IL_0647: ldloc.1
+   IL_0648: ldarg.0
+   IL_0649: callvirt Celeste.Mod.Meta.MapMetaCassetteModifier Celeste.Mod.Meta.MapMeta::get_CassetteModifier()
+   IL_064e: callvirt System.Void Celeste.Mod.Meta.MapMeta::set_CassetteModifier(Celeste.Mod.Meta.MapMetaCassetteModifier)
+   IL_0653: ldarg.0
+   IL_0654: callvirt Celeste.Mod.Meta.MapMetaPostcard Celeste.Mod.Meta.MapMeta::get_Postcard()
+   IL_0659: brfalse.s IL_0667
+   IL_065b: ldloc.1
+   IL_065c: ldarg.0
+   IL_065d: callvirt Celeste.Mod.Meta.MapMetaPostcard Celeste.Mod.Meta.MapMeta::get_Postcard()
+   IL_0662: callvirt System.Void Celeste.Mod.Meta.MapMeta::set_Postcard(Celeste.Mod.Meta.MapMetaPostcard)
+   IL_0667: ret

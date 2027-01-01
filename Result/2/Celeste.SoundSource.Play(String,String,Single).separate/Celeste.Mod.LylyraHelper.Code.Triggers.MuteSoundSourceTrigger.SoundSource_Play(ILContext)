@@ -1,0 +1,71 @@
+[V_0] FMOD.Studio.EventDescription
+[V_1] Microsoft.Xna.Framework.Vector2
+   IL_0000: ldarg.0
+   IL_0001: ldc.i4.1
+   IL_0002: callvirt Celeste.SoundSource Celeste.SoundSource::Stop(System.Boolean)
+   IL_0007: pop
+   IL_0008: ldarg.0
+   IL_0009: ldarg.1
+   IL_000a: stfld System.String Celeste.SoundSource::EventName
+   IL_000f: ldarg.1
+   IL_0010: call FMOD.Studio.EventDescription Celeste.Audio::GetEventDescription(System.String)
+   IL_0015: stloc.0
+   IL_0016: ldloca.s V_0
+   IL_0018: call System.Boolean FMOD.Studio.EventDescription::isValid()
+   IL_001d: brfalse.s IL_0049
+   IL_001f: ldloca.s V_0
+   IL_0021: ldarg.0
+   IL_0022: ldflda FMOD.Studio.EventInstance Celeste.SoundSource::instance
+   IL_0027: call FMOD.RESULT FMOD.Studio.EventDescription::createInstance(FMOD.Studio.EventInstance&)
+   IL_002c: pop
+   IL_002d: ldloca.s V_0
+   IL_002f: ldarg.0
+   IL_0030: ldflda System.Boolean Celeste.SoundSource::is3D
+   IL_0035: call FMOD.RESULT FMOD.Studio.EventDescription::is3D(System.Boolean&)
+   IL_003a: pop
+   IL_003b: ldloca.s V_0
+   IL_003d: ldarg.0
+   IL_003e: ldflda System.Boolean Celeste.SoundSource::isOneshot
+   IL_0043: call FMOD.RESULT FMOD.Studio.EventDescription::isOneshot(System.Boolean&)
+   IL_0048: pop
+   IL_0049: ldarg.0
+   IL_004a: ldflda FMOD.Studio.EventInstance Celeste.SoundSource::instance
+   IL_004f: call System.Boolean FMOD.Studio.EventInstance::isValid()
+   IL_0054: brfalse.s IL_00b0
+   IL_0056: ldarg.0
+   IL_0057: ldfld System.Boolean Celeste.SoundSource::is3D
+   IL_005c: brfalse.s IL_008b
+   IL_005e: ldarg.0
+   IL_005f: ldfld Microsoft.Xna.Framework.Vector2 Celeste.SoundSource::Position
+   IL_0064: stloc.1
+   IL_0065: ldarg.0
+   IL_0066: call Monocle.Entity Monocle.Component::get_Entity()
+   IL_006b: brfalse.s IL_007f
+   IL_006d: ldloc.1
+   IL_006e: ldarg.0
+   IL_006f: call Monocle.Entity Monocle.Component::get_Entity()
+   IL_0074: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_0079: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_007e: stloc.1
+   IL_007f: ldarg.0
+   IL_0080: ldfld FMOD.Studio.EventInstance Celeste.SoundSource::instance
+   IL_0085: ldloc.1
+   IL_0086: call System.Void Celeste.Audio::Position(FMOD.Studio.EventInstance,Microsoft.Xna.Framework.Vector2)
+   IL_008b: ldarg.2
+   IL_008c: brfalse.s IL_009d
+   IL_008e: ldarg.0
+   IL_008f: ldflda FMOD.Studio.EventInstance Celeste.SoundSource::instance
+   IL_0094: ldarg.2
+   IL_0095: ldarg.3
+   IL_0096: ldc.i4.0
+   IL_0097: call FMOD.RESULT FMOD.Studio.EventInstance::setParameterByName(System.String,System.Single,System.Boolean)
+   IL_009c: pop
+   IL_009d: ldarg.0
+   IL_009e: ldflda FMOD.Studio.EventInstance Celeste.SoundSource::instance
+   IL_00a3: call FMOD.RESULT FMOD.Studio.EventInstance::start()
+   IL_00a8: pop
+   IL_00a9: ldarg.0
+   IL_00aa: ldc.i4.1
+   IL_00ab: callvirt System.Void Celeste.SoundSource::set_Playing(System.Boolean)
+   IL_00b0: ldarg.0
+   IL_00b1: ret

@@ -1,0 +1,11 @@
+On{Vqc1yB18Wno}: [AudioSplitter::]Celeste.Mod.AudioSplitter.Audio.OutputDeviceManager+OutputDeviceManagerHooks.OnAudioUpdate(orig_Update)
+On{/CQMFgtnzEc}: [AudioSplitter::]Celeste.Mod.AudioSplitter.Audio.AudioDuplicator+AudioDuplicatorHooks.OnAudioUpdate(orig_Update)
+   IL_0000: ldsflda FMOD.Studio.System Celeste.Audio::system
+   IL_0005: call System.Boolean FMOD.Studio.System::isValid()
+   IL_000a: brfalse.s IL_0022
+   IL_000c: ldsfld System.Boolean Celeste.Audio::ready
+   IL_0011: brfalse.s IL_0022
+   IL_0013: ldsflda FMOD.Studio.System Celeste.Audio::system
+   IL_0018: call FMOD.RESULT FMOD.Studio.System::update()
+   IL_001d: call System.Void Celeste.Audio::CheckFmod(FMOD.RESULT)
+   IL_0022: ret

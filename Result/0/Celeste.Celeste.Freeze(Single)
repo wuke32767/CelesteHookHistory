@@ -1,0 +1,31 @@
+On{dLo5MmB9qy0}: {VivHelper: Priority: 2147483647, Before: *}[VivHelper::]VivHelper.Entities.ExplodeLaunchModifier._DisableFreeze(orig_Freeze,Single)
+On{7Cnsu+MuWdU}: {UNKNOWN_DETOUR: Priority: 0}[LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.ExtendBufferOnFreezeAndPickup.ExtendBufferTimer(orig_Freeze,Single)
+On{QcwQKkKhYf0}: {UNKNOWN_DETOUR: Priority: 0}[LeniencyHelper::]Celeste.Mod.LeniencyHelper.Tweaks.DashCDIgnoreFFrames.UpdateDashCDOnFreeze(orig_Freeze,Single)
+On{CSwwrW8OTJI}: {UNKNOWN_DETOUR: Priority: 0}[XaphanHelper::]Celeste.Mod.XaphanHelper.Managers.TimeManager.OnCelesteFreeze(orig_Freeze,Single)
+On{BfKqoVWaL/w}: {UNKNOWN_DETOUR: Priority: 0}[audiohelper::]Celeste.Mod.audiohelper.audiohelperModule.CCBMFreeze(orig_Freeze,Single)
+On{HK32i6Lk3Eg}: {ExtendedVariantMode_BeforeAll: Priority: -2147483648}[ExtendedVariantMode::]ExtendedVariants.Variants.NoFreezeFrames.onCelesteFreeze(orig_Freeze,Single)
+On{zFwi6n6/AHk}: {YaoiHelper_FlagSequence: }[YaoiHelper::]Crackerberries.YaoiHelper.Triggers.FlagSequence.on_CelesteFreeze_AdvanceFlagSequenceTimer(orig_Freeze,Single)
+On{wsffIbblc4I}: [GooberHelper::]Celeste.Mod.GooberHelper.Options.GeneralHooks.RefillFreeze.patch_Celeste_Freeze(orig_Freeze,Single)
+On{Lfe8JXBtoi8}: [auspicioushelper::]Celeste.Mod.auspicioushelper.TemplateCassetteManager.onFreeze(orig_Freeze,Single)
+On{ghJYC2Acbb0}: [FreezeFramesToggler::]Celeste.Mod.FreezeFramesToggler.FreezeFramesTogglerModule.OnCelesteFreeze(orig_Freeze,Single)
+IL: [TASHelper::]Celeste.Mod.TASHelper.Gameplay.CassetteBlockHelper.ILCelesteFreeze(ILContext)
+[V_0] Celeste.CassetteBlockManager
+   IL_0000: ldsfld System.Single Monocle.Engine::FreezeTimer
+   IL_0005: ldarg.0
+   IL_0006: bge.un.s IL_002f
+   IL_0008: ldarg.0
+   IL_0009: stsfld System.Single Monocle.Engine::FreezeTimer
+   IL_000e: call Monocle.Scene Monocle.Engine::get_Scene()
+   IL_0013: brfalse.s IL_002f
+ + IL_10000: ldarg.0 @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.CassetteBlockHelper.ILCelesteFreeze(ILContext)
+ + IL_10001: call System.Void Celeste.Mod.TASHelper.Gameplay.CassetteBlockHelper::Vanilla_AdvanceCasstteBlockVisualizer(System.Single) @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.CassetteBlockHelper.ILCelesteFreeze(ILContext)
+   IL_0015: call Monocle.Scene Monocle.Engine::get_Scene()
+   IL_001a: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
+   IL_001f: callvirt !!0 Monocle.Tracker::GetEntity<Celeste.CassetteBlockManager>()
+   IL_0024: stloc.0
+   IL_0025: ldloc.0
+   IL_0026: brfalse.s IL_002f
+   IL_0028: ldloc.0
+   IL_0029: ldarg.0
+   IL_002a: callvirt System.Void Celeste.CassetteBlockManager::AdvanceMusic(System.Single)
+   IL_002f: ret

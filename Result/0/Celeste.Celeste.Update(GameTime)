@@ -1,0 +1,22 @@
+On{wnvxAbDKhno}: {CelesteTAS: Priority: 2147483647}[CelesteTAS-EverestInterop::]TAS.Playback.Core.On_Celeste_Update(orig_Update,Celeste,GameTime)
+On{ev6F7+DOT/0}: {UNKNOWN_DETOUR: Priority: 0}[AltEnterFullscreen::]Celeste.Mod.AltEnterFullscreen.AltEnterFullscreenModule.Celeste_Update(orig_Update,Celeste,GameTime)
+On{eKidxP+hWSk}: [Private_Headful::]Celeste.Mod.Private_Headful.Private_HeadfulModule.Celeste_Update(orig_Update,Celeste,GameTime)
+On{NjnVvWBlMn4}: [CelesteTAS-EverestInterop::]TAS.EverestInterop.AutoMute.CelesteOnUpdate(orig_Update,Celeste,GameTime)
+On{HzheCyyP/Mw}: [CelesteTAS-EverestInterop::]TAS.Gameplay.ForceAllowAccessibilityTools.On_Celeste_Update(orig_Update,Celeste,GameTime)
+On{hbF1Pu+lWAk}: [DaxHelper::]Celeste.Mod.DaxHelper.DaxHelperModule.Celeste_Update(orig_Update,Celeste,GameTime)
+On{P2fDljj23pI}: [TASRecorder::]Celeste.Mod.TASRecorder.VideoCapture.On_Celeste_Update(orig_Celeste_Update,Celeste,GameTime)
+On{nNkZJqawrKM}: [ProgrammaticInput::]Celeste.Mod.ProgrammaticInput.ProgrammaticInputModule.Celeste_Update(orig_Update,Celeste,GameTime)
+   IL_0000: call System.Void Celeste.Network::Update()
+   IL_0005: ldsfld Monocle.Coroutine Celeste.Celeste::SaveRoutine
+   IL_000a: brfalse.s IL_0016
+   IL_000c: ldsfld Monocle.Coroutine Celeste.Celeste::SaveRoutine
+   IL_0011: callvirt System.Void Monocle.Component::Update()
+   IL_0016: ldarg.0
+   IL_0017: ldfld Celeste.AutoSplitterInfo Celeste.Celeste::AutoSplitterInfo
+   IL_001c: callvirt System.Void Celeste.AutoSplitterInfo::Update()
+   IL_0021: call System.Void Celeste.Audio::Update()
+   IL_0026: ldarg.0
+   IL_0027: ldarg.1
+   IL_0028: call System.Void Monocle.Engine::Update(Microsoft.Xna.Framework.GameTime)
+   IL_002d: call System.Void Celeste.Input::UpdateGrab()
+   IL_0032: ret

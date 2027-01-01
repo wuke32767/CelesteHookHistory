@@ -1,0 +1,15 @@
+On{YLsjVYQX8jY}: {UNKNOWN_DETOUR: Priority: 0}[AltLevelsHelper::]AltLevelsHelper.Entry.Spikes_IsRiding_JumpThru(orig_IsRiding_JumpThru,Spikes,JumpThru)
+On{qkYAy5LfAwQ}: [FlaglinesAndSuch::]FlaglinesAndSuch.StandBox.BoxRidingSpike(orig_IsRiding_JumpThru,Spikes,JumpThru)
+   IL_0000: ldarg.0
+   IL_0001: ldfld Celeste.Spikes/Directions Celeste.Spikes::Direction
+   IL_0006: brfalse.s IL_000a
+   IL_0008: ldc.i4.0
+   IL_0009: ret
+   IL_000a: ldarg.0
+   IL_000b: ldarg.1
+   IL_000c: ldarg.0
+   IL_000d: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_0012: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_UnitY()
+   IL_0017: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_001c: call System.Boolean Monocle.Entity::CollideCheck(Monocle.Entity,Microsoft.Xna.Framework.Vector2)
+   IL_0021: ret

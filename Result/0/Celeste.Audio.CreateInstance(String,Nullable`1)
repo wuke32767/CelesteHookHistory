@@ -1,0 +1,35 @@
+On{j9mqhOx9SDY}: {UNKNOWN_DETOUR: Priority: 0}[VivHelper::]VivHelper.Entities.EntityMuterComponent.Audio_CreateInstance(orig_CreateInstance,String,Nullable`1)
+On{BbaNlG+e1ig}: [SorbetHelper::]Celeste.Mod.SorbetHelper.Entities.ReturnBubbleTweaksController.On_Audio_CreateInstance(orig_CreateInstance,String,Nullable`1)
+[V_0] FMOD.Studio.EventDescription
+[V_1] FMOD.Studio.EventInstance
+[V_2] System.Boolean
+[V_3] FMOD.Studio.EventInstance
+   IL_0000: ldarg.0
+   IL_0001: call FMOD.Studio.EventDescription Celeste.Audio::GetEventDescription(System.String)
+   IL_0006: stloc.0
+   IL_0007: ldloca.s V_0
+   IL_0009: call System.Boolean FMOD.Studio.EventDescription::isValid()
+   IL_000e: brfalse.s IL_003f
+   IL_0010: ldloca.s V_0
+   IL_0012: ldloca.s V_1
+   IL_0014: call FMOD.RESULT FMOD.Studio.EventDescription::createInstance(FMOD.Studio.EventInstance&)
+   IL_0019: pop
+   IL_001a: ldloca.s V_0
+   IL_001c: ldloca.s V_2
+   IL_001e: call FMOD.RESULT FMOD.Studio.EventDescription::is3D(System.Boolean&)
+   IL_0023: pop
+   IL_0024: ldloc.2
+   IL_0025: brfalse.s IL_003d
+   IL_0027: ldarga.s position
+   IL_0029: call System.Boolean System.Nullable`1<Microsoft.Xna.Framework.Vector2>::get_HasValue()
+   IL_002e: brfalse.s IL_003d
+   IL_0030: ldloc.1
+   IL_0031: ldarga.s position
+   IL_0033: call !0 System.Nullable`1<Microsoft.Xna.Framework.Vector2>::get_Value()
+   IL_0038: call System.Void Celeste.Audio::Position(FMOD.Studio.EventInstance,Microsoft.Xna.Framework.Vector2)
+   IL_003d: ldloc.1
+   IL_003e: ret
+   IL_003f: ldloca.s V_3
+   IL_0041: initobj FMOD.Studio.EventInstance
+   IL_0047: ldloc.3
+   IL_0048: ret

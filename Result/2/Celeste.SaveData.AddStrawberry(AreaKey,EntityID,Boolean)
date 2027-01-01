@@ -1,0 +1,70 @@
+On{Pae6qT0viXE}: {UNKNOWN_DETOUR: Priority: 0}[ConditionHelper::]Celeste.Mod.ConditionHelper.ConditionWatcher.SaveData_AddStrawberry(orig_AddStrawberry_AreaKey_EntityID_bool,SaveData,AreaKey,EntityID,Boolean)
+On{/1RE/8ZX7xM}: {UNKNOWN_DETOUR: Priority: 0}[CollabUtils2::]Celeste.Mod.CollabUtils2.Entities.StrawberryHooks.onSaveDataAddStrawberry(orig_AddStrawberry_AreaKey_EntityID_bool,SaveData,AreaKey,EntityID,Boolean)
+On{M5unW2ZMVw8}: {UNKNOWN_DETOUR: Priority: 0}[ChroniaPointsGame::]ChroniaPointsGame.ChroniaGame.PointsSystem.BerryAdding(orig_AddStrawberry_AreaKey_EntityID_bool,SaveData,AreaKey,EntityID,Boolean)
+[V_0] Celeste.AreaModeStats
+   IL_0000: ldarg.0
+   IL_0001: callvirt System.Collections.Generic.List`1<Celeste.AreaStats> Celeste.SaveData::get_Areas_Safe()
+   IL_0006: ldarg.1
+   IL_0007: ldfld System.Int32 Celeste.AreaKey::ID
+   IL_000c: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
+   IL_0011: ldfld Celeste.AreaModeStats[] Celeste.AreaStats::Modes
+   IL_0016: ldarg.1
+   IL_0017: ldfld Celeste.AreaMode Celeste.AreaKey::Mode
+   IL_001c: ldelem.ref
+   IL_001d: stloc.0
+   IL_001e: ldloc.0
+   IL_001f: ldfld System.Collections.Generic.HashSet`1<Celeste.EntityID> Celeste.AreaModeStats::Strawberries
+   IL_0024: ldarg.2
+   IL_0025: callvirt System.Boolean System.Collections.Generic.HashSet`1<Celeste.EntityID>::Contains(!0)
+   IL_002a: brtrue.s IL_009a
+   IL_002c: ldloc.0
+   IL_002d: ldfld System.Collections.Generic.HashSet`1<Celeste.EntityID> Celeste.AreaModeStats::Strawberries
+   IL_0032: ldarg.2
+   IL_0033: callvirt System.Boolean System.Collections.Generic.HashSet`1<Celeste.EntityID>::Add(!0)
+   IL_0038: pop
+   IL_0039: ldloc.0
+   IL_003a: dup
+   IL_003b: ldfld System.Int32 Celeste.AreaModeStats::TotalStrawberries
+   IL_0040: ldc.i4.1
+   IL_0041: add
+   IL_0042: stfld System.Int32 Celeste.AreaModeStats::TotalStrawberries
+   IL_0047: ldarg.0
+   IL_0048: ldarg.0
+   IL_0049: callvirt System.Int32 Celeste.SaveData::get_TotalStrawberries_Safe()
+   IL_004e: ldc.i4.1
+   IL_004f: add
+   IL_0050: callvirt System.Void Celeste.SaveData::set_TotalStrawberries_Safe(System.Int32)
+   IL_0055: ldarg.3
+   IL_0056: brfalse.s IL_0066
+   IL_0058: ldarg.0
+   IL_0059: ldarg.0
+   IL_005a: ldfld System.Int32 Celeste.SaveData::TotalGoldenStrawberries
+   IL_005f: ldc.i4.1
+   IL_0060: add
+   IL_0061: stfld System.Int32 Celeste.SaveData::TotalGoldenStrawberries
+   IL_0066: ldarg.0
+   IL_0067: callvirt System.Int32 Celeste.SaveData::get_TotalStrawberries_Safe()
+   IL_006c: ldc.i4.s 30
+   IL_006e: blt.s IL_0076
+   IL_0070: ldc.i4.7
+   IL_0071: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_0076: ldarg.0
+   IL_0077: callvirt System.Int32 Celeste.SaveData::get_TotalStrawberries_Safe()
+   IL_007c: ldc.i4.s 80
+   IL_007e: blt.s IL_0086
+   IL_0080: ldc.i4.8
+   IL_0081: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_0086: ldarg.0
+   IL_0087: callvirt System.Int32 Celeste.SaveData::get_TotalStrawberries_Safe()
+   IL_008c: ldc.i4 175
+   IL_0091: blt.s IL_009a
+   IL_0093: ldc.i4.s 9
+   IL_0095: call System.Void Celeste.Achievements::Register(Celeste.Achievement)
+   IL_009a: ldarg.3
+   IL_009b: brtrue.s IL_00a0
+   IL_009d: ldc.i4.2
+   IL_009e: br.s IL_00a1
+   IL_00a0: ldc.i4.3
+   IL_00a1: ldc.i4.1
+   IL_00a2: call System.Void Celeste.Stats::Increment(Celeste.Stat,System.Int32)
+   IL_00a7: ret

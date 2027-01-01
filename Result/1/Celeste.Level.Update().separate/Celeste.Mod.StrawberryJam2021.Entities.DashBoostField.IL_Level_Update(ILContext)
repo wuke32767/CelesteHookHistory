@@ -1,0 +1,729 @@
+[V_0] System.Int32
+[V_1] System.Int32
+[V_2] System.Boolean
+[V_3] System.Collections.Generic.List`1/Enumerator<Monocle.Entity>
+[V_4] Monocle.Entity
+[V_5] Monocle.Entity
+[V_6] Monocle.Entity
+[V_7] System.Collections.Generic.List`1/Enumerator<Monocle.Component>
+[V_8] Celeste.PostUpdateHook
+[V_9] Monocle.Component
+[V_10] System.Single
+[V_11] System.Int32
+[V_12] System.Single
+[V_13] System.Single
+[V_14] System.Nullable`1<Microsoft.Xna.Framework.Vector2>
+   IL_0000: ldarg.0
+   IL_0001: call System.Void Celeste.Mod.Everest/Events/Level::BeforeUpdate(Celeste.Level)
+   IL_0006: ldarg.0
+   IL_0007: call System.Boolean Celeste.Level::CheckForErrors()
+   IL_000c: brfalse.s IL_0015
+   IL_000e: ldarg.0
+   IL_000f: call System.Void Celeste.Mod.Everest/Events/Level::AfterUpdate(Celeste.Level)
+   IL_0014: ret
+   IL_0015: ldarg.0
+   IL_0016: call System.Void Celeste.Level::FixChaserStatesTimeStamp()
+   IL_001b: ldarg.0
+   IL_001c: ldfld System.Single Celeste.Level::unpauseTimer
+   IL_0021: ldc.r4 0
+   IL_0026: ble.un.s IL_0047
+   IL_0028: ldarg.0
+   IL_0029: ldarg.0
+   IL_002a: ldfld System.Single Celeste.Level::unpauseTimer
+   IL_002f: call System.Single Monocle.Engine::get_RawDeltaTime()
+   IL_0034: sub
+   IL_0035: stfld System.Single Celeste.Level::unpauseTimer
+   IL_003a: ldarg.0
+   IL_003b: callvirt System.Void Celeste.Level::UpdateTime()
+   IL_0040: ldarg.0
+   IL_0041: call System.Void Celeste.Mod.Everest/Events/Level::AfterUpdate(Celeste.Level)
+   IL_0046: ret
+   IL_0047: ldarg.0
+   IL_0048: callvirt Celeste.Overlay Celeste.Level::get_Overlay()
+   IL_004d: brfalse.s IL_006c
+   IL_004f: ldarg.0
+   IL_0050: callvirt Celeste.Overlay Celeste.Level::get_Overlay()
+   IL_0055: callvirt System.Void Monocle.Entity::Update()
+   IL_005a: ldarg.0
+   IL_005b: call Monocle.EntityList Monocle.Scene::get_Entities()
+   IL_0060: callvirt System.Void Monocle.EntityList::UpdateLists()
+   IL_0065: ldarg.0
+   IL_0066: call System.Void Celeste.Mod.Everest/Events/Level::AfterUpdate(Celeste.Level)
+   IL_006b: ret
+   IL_006c: ldc.i4.s 10
+   IL_006e: stloc.0
+   IL_006f: ldarg.0
+   IL_0070: ldfld System.Boolean Celeste.Level::InCutscene
+   IL_0075: brtrue.s IL_00a4
+   IL_0077: ldarg.0
+   IL_0078: call Monocle.Tracker Monocle.Scene::get_Tracker()
+   IL_007d: callvirt !!0 Monocle.Tracker::GetEntity<Celeste.Player>()
+   IL_0082: brfalse.s IL_00a4
+   IL_0084: ldarg.0
+   IL_0085: ldfld Celeste.ScreenWipe Celeste.Level::Wipe
+   IL_008a: brtrue.s IL_00a4
+   IL_008c: ldarg.0
+   IL_008d: ldfld System.Boolean Celeste.Level::Frozen
+   IL_0092: brtrue.s IL_00a4
+   IL_0094: ldsfld Celeste.SaveData Celeste.SaveData::Instance
+   IL_0099: ldflda Celeste.Assists Celeste.SaveData::Assists
+   IL_009e: ldfld System.Int32 Celeste.Assists::GameSpeed
+   IL_00a3: stloc.0
+   IL_00a4: ldloc.0
+   IL_00a5: conv.r4
+   IL_00a6: ldc.r4 10
+   IL_00ab: div
+ + IL_10000: ldarg.0 @ [StrawberryJam2021::]Celeste.Mod.StrawberryJam2021.Entities.DashBoostField.IL_Level_Update(ILContext)
+ + IL_10001: call System.Single Celeste.Mod.StrawberryJam2021.Entities.DashBoostField::ModifyTimeRate(System.Single,Celeste.Level) @ [StrawberryJam2021::]Celeste.Mod.StrawberryJam2021.Entities.DashBoostField.IL_Level_Update(ILContext)
+   IL_00ac: stsfld System.Single Monocle.Engine::TimeRateB
+   IL_00b1: ldloc.0
+   IL_00b2: ldc.i4.s 10
+   IL_00b4: beq IL_014b
+   IL_00b9: ldsflda FMOD.Studio.EventInstance Celeste.Level::AssistSpeedSnapshot
+   IL_00be: call System.Boolean FMOD.Studio.EventInstance::isValid()
+   IL_00c3: brfalse.s IL_00d0
+   IL_00c5: ldsfld System.Int32 Celeste.Level::AssistSpeedSnapshotValue
+   IL_00ca: ldloc.0
+   IL_00cb: beq IL_0172
+   IL_00d0: ldsfld FMOD.Studio.EventInstance Celeste.Level::AssistSpeedSnapshot
+   IL_00d5: call System.Void Celeste.Audio::ReleaseSnapshot(FMOD.Studio.EventInstance)
+   IL_00da: ldsflda FMOD.Studio.EventInstance Celeste.Level::AssistSpeedSnapshot
+   IL_00df: initobj FMOD.Studio.EventInstance
+   IL_00e5: ldloc.0
+   IL_00e6: stsfld System.Int32 Celeste.Level::AssistSpeedSnapshotValue
+   IL_00eb: ldsfld System.Int32 Celeste.Level::AssistSpeedSnapshotValue
+   IL_00f0: ldc.i4.s 10
+   IL_00f2: bge.s IL_011b
+   IL_00f4: ldstr "snapshot:/assist_game_speed/assist_speed_"
+   IL_00f9: ldsfld System.Int32 Celeste.Level::AssistSpeedSnapshotValue
+   IL_00fe: ldc.i4.s 10
+   IL_0100: mul
+   IL_0101: stloc.1
+   IL_0102: ldloca.s V_1
+   IL_0104: call System.String System.Int32::ToString()
+   IL_0109: call System.String System.String::Concat(System.String,System.String)
+   IL_010e: ldc.i4.1
+   IL_010f: call FMOD.Studio.EventInstance Celeste.Audio::CreateSnapshot(System.String,System.Boolean)
+   IL_0114: stsfld FMOD.Studio.EventInstance Celeste.Level::AssistSpeedSnapshot
+   IL_0119: br.s IL_0172
+   IL_011b: ldsfld System.Int32 Celeste.Level::AssistSpeedSnapshotValue
+   IL_0120: ldc.i4.s 16
+   IL_0122: bgt.s IL_0172
+   IL_0124: ldstr "snapshot:/variant_speed/variant_speed_"
+   IL_0129: ldsfld System.Int32 Celeste.Level::AssistSpeedSnapshotValue
+   IL_012e: ldc.i4.s 10
+   IL_0130: mul
+   IL_0131: stloc.1
+   IL_0132: ldloca.s V_1
+   IL_0134: call System.String System.Int32::ToString()
+   IL_0139: call System.String System.String::Concat(System.String,System.String)
+   IL_013e: ldc.i4.1
+   IL_013f: call FMOD.Studio.EventInstance Celeste.Audio::CreateSnapshot(System.String,System.Boolean)
+   IL_0144: stsfld FMOD.Studio.EventInstance Celeste.Level::AssistSpeedSnapshot
+   IL_0149: br.s IL_0172
+   IL_014b: ldsflda FMOD.Studio.EventInstance Celeste.Level::AssistSpeedSnapshot
+   IL_0150: call System.Boolean FMOD.Studio.EventInstance::isValid()
+   IL_0155: brfalse.s IL_0172
+   IL_0157: ldsfld FMOD.Studio.EventInstance Celeste.Level::AssistSpeedSnapshot
+   IL_015c: call System.Void Celeste.Audio::ReleaseSnapshot(FMOD.Studio.EventInstance)
+   IL_0161: ldsflda FMOD.Studio.EventInstance Celeste.Level::AssistSpeedSnapshot
+   IL_0166: initobj FMOD.Studio.EventInstance
+   IL_016c: ldc.i4.m1
+   IL_016d: stsfld System.Int32 Celeste.Level::AssistSpeedSnapshotValue
+   IL_0172: ldarg.0
+   IL_0173: ldfld System.Boolean Celeste.Level::wasPaused
+   IL_0178: brfalse.s IL_0188
+   IL_017a: ldarg.0
+   IL_017b: ldfld System.Boolean Monocle.Scene::Paused
+   IL_0180: brtrue.s IL_0188
+   IL_0182: ldarg.0
+   IL_0183: callvirt System.Void Celeste.Level::EndPauseEffects()
+   IL_0188: ldarg.0
+   IL_0189: callvirt System.Boolean Celeste.Level::get_CanPause()
+   IL_018e: brfalse.s IL_01b1
+   IL_0190: ldsfld Monocle.VirtualButton Celeste.Input::QuickRestart
+   IL_0195: callvirt System.Boolean Monocle.VirtualButton::get_Pressed()
+   IL_019a: brfalse.s IL_01b1
+   IL_019c: ldsfld Monocle.VirtualButton Celeste.Input::QuickRestart
+   IL_01a1: callvirt System.Void Monocle.VirtualButton::ConsumeBuffer()
+   IL_01a6: ldarg.0
+   IL_01a7: ldc.i4.0
+   IL_01a8: ldc.i4.0
+   IL_01a9: ldc.i4.1
+   IL_01aa: callvirt System.Void Celeste.Level::Pause(System.Int32,System.Boolean,System.Boolean)
+   IL_01af: br.s IL_01ee
+   IL_01b1: ldarg.0
+   IL_01b2: callvirt System.Boolean Celeste.Level::get_CanPause()
+   IL_01b7: brfalse.s IL_01ee
+   IL_01b9: ldsfld Monocle.VirtualButton Celeste.Input::Pause
+   IL_01be: callvirt System.Boolean Monocle.VirtualButton::get_Pressed()
+   IL_01c3: brtrue.s IL_01d1
+   IL_01c5: ldsfld Monocle.VirtualButton Celeste.Input::ESC
+   IL_01ca: callvirt System.Boolean Monocle.VirtualButton::get_Pressed()
+   IL_01cf: brfalse.s IL_01ee
+   IL_01d1: ldsfld Monocle.VirtualButton Celeste.Input::Pause
+   IL_01d6: callvirt System.Void Monocle.VirtualButton::ConsumeBuffer()
+   IL_01db: ldsfld Monocle.VirtualButton Celeste.Input::ESC
+   IL_01e0: callvirt System.Void Monocle.VirtualButton::ConsumeBuffer()
+   IL_01e5: ldarg.0
+   IL_01e6: ldc.i4.0
+   IL_01e7: ldc.i4.0
+   IL_01e8: ldc.i4.0
+   IL_01e9: callvirt System.Void Celeste.Level::Pause(System.Int32,System.Boolean,System.Boolean)
+   IL_01ee: ldarg.0
+   IL_01ef: ldfld System.Boolean Celeste.Level::wasPaused
+   IL_01f4: brfalse.s IL_0205
+   IL_01f6: ldarg.0
+   IL_01f7: ldfld System.Boolean Monocle.Scene::Paused
+   IL_01fc: brtrue.s IL_0205
+   IL_01fe: ldarg.0
+   IL_01ff: ldc.i4.0
+   IL_0200: stfld System.Boolean Celeste.Level::wasPaused
+   IL_0205: ldarg.0
+   IL_0206: ldfld System.Boolean Monocle.Scene::Paused
+   IL_020b: brfalse.s IL_021a
+   IL_020d: ldarg.0
+   IL_020e: ldc.r4 0
+   IL_0213: stfld System.Single Celeste.Level::wasPausedTimer
+   IL_0218: br.s IL_022c
+   IL_021a: ldarg.0
+   IL_021b: ldarg.0
+   IL_021c: ldfld System.Single Celeste.Level::wasPausedTimer
+   IL_0221: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_0226: add
+   IL_0227: stfld System.Single Celeste.Level::wasPausedTimer
+   IL_022c: ldarg.0
+   IL_022d: callvirt System.Void Celeste.Level::UpdateTime()
+   IL_0232: ldarg.0
+   IL_0233: ldfld Monocle.Coroutine Celeste.Level::saving
+   IL_0238: brfalse.s IL_0245
+   IL_023a: ldarg.0
+   IL_023b: ldfld Monocle.Coroutine Celeste.Level::saving
+   IL_0240: callvirt System.Void Monocle.Component::Update()
+   IL_0245: ldarg.0
+   IL_0246: ldfld System.Boolean Monocle.Scene::Paused
+   IL_024b: brtrue.s IL_026f
+   IL_024d: ldarg.0
+   IL_024e: ldarg.0
+   IL_024f: ldfld System.Single Celeste.Level::glitchTimer
+   IL_0254: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_0259: add
+   IL_025a: stfld System.Single Celeste.Level::glitchTimer
+   IL_025f: ldarg.0
+   IL_0260: ldsfld System.Random Monocle.Calc::Random
+   IL_0265: call System.Single Monocle.Calc::NextFloat(System.Random)
+   IL_026a: stfld System.Single Celeste.Level::glitchSeed
+   IL_026f: ldarg.0
+   IL_0270: ldfld System.Boolean Celeste.Level::SkippingCutscene
+   IL_0275: brfalse.s IL_029a
+   IL_0277: ldarg.0
+   IL_0278: ldfld Monocle.Coroutine Celeste.Level::skipCoroutine
+   IL_027d: brfalse.s IL_028a
+   IL_027f: ldarg.0
+   IL_0280: ldfld Monocle.Coroutine Celeste.Level::skipCoroutine
+   IL_0285: callvirt System.Void Monocle.Component::Update()
+   IL_028a: ldarg.0
+   IL_028b: call Monocle.RendererList Monocle.Scene::get_RendererList()
+   IL_0290: callvirt System.Void Monocle.RendererList::Update()
+   IL_0295: br IL_0445
+   IL_029a: ldarg.0
+   IL_029b: callvirt System.Boolean Celeste.Level::get_FrozenOrPaused()
+   IL_02a0: brfalse IL_0381
+   IL_02a5: ldsfld System.Boolean Monocle.MInput::Disabled
+   IL_02aa: stloc.2
+   IL_02ab: ldc.i4.0
+   IL_02ac: stsfld System.Boolean Monocle.MInput::Disabled
+   IL_02b1: ldarg.0
+   IL_02b2: ldfld System.Boolean Monocle.Scene::Paused
+   IL_02b7: brtrue.s IL_02fe
+   IL_02b9: ldarg.0
+   IL_02ba: ldsfld Monocle.BitTag Celeste.Tags::FrozenUpdate
+   IL_02bf: call System.Collections.Generic.List`1<Monocle.Entity> Monocle.Scene::get_Item(Monocle.BitTag)
+   IL_02c4: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Entity>::GetEnumerator()
+   IL_02c9: stloc.3
+   IL_02ca: br.s IL_02e5
+   IL_02cc: ldloca.s V_3
+   IL_02ce: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Entity>::get_Current()
+   IL_02d3: stloc.s V_4
+   IL_02d5: ldloc.s V_4
+   IL_02d7: ldfld System.Boolean Monocle.Entity::Active
+   IL_02dc: brfalse.s IL_02e5
+   IL_02de: ldloc.s V_4
+   IL_02e0: callvirt System.Void Monocle.Entity::Update()
+   IL_02e5: ldloca.s V_3
+   IL_02e7: call System.Boolean System.Collections.Generic.List`1/Enumerator<Monocle.Entity>::MoveNext()
+   IL_02ec: brtrue.s IL_02cc
+   IL_02ee: leave.s IL_02fe
+   IL_02f0: ldloca.s V_3
+   IL_02f2: constrained. System.Collections.Generic.List`1/Enumerator<Monocle.Entity>
+   IL_02f8: callvirt System.Void System.IDisposable::Dispose()
+   IL_02fd: endfinally
+   IL_02fe: ldarg.0
+   IL_02ff: ldsfld Monocle.BitTag Celeste.Tags::PauseUpdate
+   IL_0304: call System.Collections.Generic.List`1<Monocle.Entity> Monocle.Scene::get_Item(Monocle.BitTag)
+   IL_0309: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Entity>::GetEnumerator()
+   IL_030e: stloc.3
+   IL_030f: br.s IL_032a
+   IL_0311: ldloca.s V_3
+   IL_0313: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Entity>::get_Current()
+   IL_0318: stloc.s V_5
+   IL_031a: ldloc.s V_5
+   IL_031c: ldfld System.Boolean Monocle.Entity::Active
+   IL_0321: brfalse.s IL_032a
+   IL_0323: ldloc.s V_5
+   IL_0325: callvirt System.Void Monocle.Entity::Update()
+   IL_032a: ldloca.s V_3
+   IL_032c: call System.Boolean System.Collections.Generic.List`1/Enumerator<Monocle.Entity>::MoveNext()
+   IL_0331: brtrue.s IL_0311
+   IL_0333: leave.s IL_0343
+   IL_0335: ldloca.s V_3
+   IL_0337: constrained. System.Collections.Generic.List`1/Enumerator<Monocle.Entity>
+   IL_033d: callvirt System.Void System.IDisposable::Dispose()
+   IL_0342: endfinally
+   IL_0343: ldloc.2
+   IL_0344: stsfld System.Boolean Monocle.MInput::Disabled
+   IL_0349: ldarg.0
+   IL_034a: ldfld Celeste.ScreenWipe Celeste.Level::Wipe
+   IL_034f: brfalse.s IL_035d
+   IL_0351: ldarg.0
+   IL_0352: ldfld Celeste.ScreenWipe Celeste.Level::Wipe
+   IL_0357: ldarg.0
+   IL_0358: callvirt System.Void Monocle.Renderer::Update(Monocle.Scene)
+   IL_035d: ldarg.0
+   IL_035e: ldfld Celeste.HiresSnow Celeste.Level::HiresSnow
+   IL_0363: brfalse.s IL_0371
+   IL_0365: ldarg.0
+   IL_0366: ldfld Celeste.HiresSnow Celeste.Level::HiresSnow
+   IL_036b: ldarg.0
+   IL_036c: callvirt System.Void Monocle.Renderer::Update(Monocle.Scene)
+   IL_0371: ldarg.0
+   IL_0372: call Monocle.EntityList Monocle.Scene::get_Entities()
+   IL_0377: callvirt System.Void Monocle.EntityList::UpdateLists()
+   IL_037c: br IL_0445
+   IL_0381: ldarg.0
+   IL_0382: callvirt System.Boolean Celeste.Level::get_Transitioning()
+   IL_0387: brtrue.s IL_03f7
+   IL_0389: ldarg.0
+   IL_038a: ldfld Celeste.PlayerDeadBody Celeste.Level::RetryPlayerCorpse
+   IL_038f: brtrue.s IL_039c
+   IL_0391: ldarg.0
+   IL_0392: call System.Void Monocle.Scene::Update()
+   IL_0397: br IL_0445
+   IL_039c: ldarg.0
+   IL_039d: ldfld Celeste.PlayerDeadBody Celeste.Level::RetryPlayerCorpse
+   IL_03a2: callvirt System.Void Monocle.Entity::Update()
+   IL_03a7: ldarg.0
+   IL_03a8: call Monocle.RendererList Monocle.Scene::get_RendererList()
+   IL_03ad: callvirt System.Void Monocle.RendererList::Update()
+   IL_03b2: ldarg.0
+   IL_03b3: ldsfld Monocle.BitTag Celeste.Tags::PauseUpdate
+   IL_03b8: call System.Collections.Generic.List`1<Monocle.Entity> Monocle.Scene::get_Item(Monocle.BitTag)
+   IL_03bd: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Entity>::GetEnumerator()
+   IL_03c2: stloc.3
+   IL_03c3: br.s IL_03de
+   IL_03c5: ldloca.s V_3
+   IL_03c7: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Entity>::get_Current()
+   IL_03cc: stloc.s V_6
+   IL_03ce: ldloc.s V_6
+   IL_03d0: ldfld System.Boolean Monocle.Entity::Active
+   IL_03d5: brfalse.s IL_03de
+   IL_03d7: ldloc.s V_6
+   IL_03d9: callvirt System.Void Monocle.Entity::Update()
+   IL_03de: ldloca.s V_3
+   IL_03e0: call System.Boolean System.Collections.Generic.List`1/Enumerator<Monocle.Entity>::MoveNext()
+   IL_03e5: brtrue.s IL_03c5
+   IL_03e7: leave.s IL_0445
+   IL_03e9: ldloca.s V_3
+   IL_03eb: constrained. System.Collections.Generic.List`1/Enumerator<Monocle.Entity>
+   IL_03f1: callvirt System.Void System.IDisposable::Dispose()
+   IL_03f6: endfinally
+   IL_03f7: ldarg.0
+   IL_03f8: ldsfld Monocle.BitTag Celeste.Tags::TransitionUpdate
+   IL_03fd: call System.Collections.Generic.List`1<Monocle.Entity> Monocle.Scene::get_Item(Monocle.BitTag)
+   IL_0402: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Entity>::GetEnumerator()
+   IL_0407: stloc.3
+   IL_0408: br.s IL_0416
+   IL_040a: ldloca.s V_3
+   IL_040c: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Entity>::get_Current()
+   IL_0411: callvirt System.Void Monocle.Entity::Update()
+   IL_0416: ldloca.s V_3
+   IL_0418: call System.Boolean System.Collections.Generic.List`1/Enumerator<Monocle.Entity>::MoveNext()
+   IL_041d: brtrue.s IL_040a
+   IL_041f: leave.s IL_042f
+   IL_0421: ldloca.s V_3
+   IL_0423: constrained. System.Collections.Generic.List`1/Enumerator<Monocle.Entity>
+   IL_0429: callvirt System.Void System.IDisposable::Dispose()
+   IL_042e: endfinally
+   IL_042f: ldarg.0
+   IL_0430: ldfld Monocle.Coroutine Celeste.Level::transition
+   IL_0435: callvirt System.Void Monocle.Component::Update()
+   IL_043a: ldarg.0
+   IL_043b: call Monocle.RendererList Monocle.Scene::get_RendererList()
+   IL_0440: callvirt System.Void Monocle.RendererList::Update()
+   IL_0445: ldarg.0
+   IL_0446: ldfld Celeste.HudRenderer Celeste.Level::HudRenderer
+   IL_044b: ldarg.0
+   IL_044c: ldfld Celeste.HudRenderer Celeste.Level::HudRenderer
+   IL_0451: ldfld System.Single Celeste.HudRenderer::BackgroundFade
+   IL_0456: ldarg.0
+   IL_0457: ldfld System.Boolean Monocle.Scene::Paused
+   IL_045c: brtrue.s IL_0465
+   IL_045e: ldc.r4 0
+   IL_0463: br.s IL_046a
+   IL_0465: ldc.r4 1
+   IL_046a: ldc.r4 8
+   IL_046f: call System.Single Monocle.Engine::get_RawDeltaTime()
+   IL_0474: mul
+   IL_0475: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
+   IL_047a: stfld System.Single Celeste.HudRenderer::BackgroundFade
+   IL_047f: ldarg.0
+   IL_0480: callvirt System.Boolean Celeste.Level::get_FrozenOrPaused()
+   IL_0485: brtrue.s IL_04bc
+   IL_0487: ldarg.0
+   IL_0488: ldarg.0
+   IL_0489: ldfld System.Single Celeste.Level::WindSineTimer
+   IL_048e: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_0493: add
+   IL_0494: stfld System.Single Celeste.Level::WindSineTimer
+   IL_0499: ldarg.0
+   IL_049a: ldarg.0
+   IL_049b: ldfld System.Single Celeste.Level::WindSineTimer
+   IL_04a0: conv.r8
+   IL_04a1: call System.Double System.Math::Sin(System.Double)
+   IL_04a6: ldc.r8 1
+   IL_04af: add
+   IL_04b0: conv.r4
+   IL_04b1: ldc.r4 2
+   IL_04b6: div
+   IL_04b7: stfld System.Single Celeste.Level::WindSine
+   IL_04bc: ldarg.0
+   IL_04bd: call Monocle.Tracker Monocle.Scene::get_Tracker()
+   IL_04c2: callvirt System.Collections.Generic.List`1<Monocle.Component> Monocle.Tracker::GetComponents<Celeste.PostUpdateHook>()
+   IL_04c7: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
+   IL_04cc: stloc.s V_7
+   IL_04ce: br.s IL_04f8
+   IL_04d0: ldloca.s V_7
+   IL_04d2: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Component>::get_Current()
+   IL_04d7: castclass Celeste.PostUpdateHook
+   IL_04dc: stloc.s V_8
+   IL_04de: ldloc.s V_8
+   IL_04e0: callvirt Monocle.Entity Monocle.Component::get_Entity()
+   IL_04e5: ldfld System.Boolean Monocle.Entity::Active
+   IL_04ea: brfalse.s IL_04f8
+   IL_04ec: ldloc.s V_8
+   IL_04ee: ldfld System.Action Celeste.PostUpdateHook::OnPostUpdate
+   IL_04f3: callvirt System.Void System.Action::Invoke()
+   IL_04f8: ldloca.s V_7
+   IL_04fa: call System.Boolean System.Collections.Generic.List`1/Enumerator<Monocle.Component>::MoveNext()
+   IL_04ff: brtrue.s IL_04d0
+   IL_0501: leave.s IL_0511
+   IL_0503: ldloca.s V_7
+   IL_0505: constrained. System.Collections.Generic.List`1/Enumerator<Monocle.Component>
+   IL_050b: callvirt System.Void System.IDisposable::Dispose()
+   IL_0510: endfinally
+   IL_0511: ldarg.0
+   IL_0512: ldfld System.Boolean Celeste.Level::updateHair
+   IL_0517: brfalse.s IL_0583
+   IL_0519: ldarg.0
+   IL_051a: call Monocle.Tracker Monocle.Scene::get_Tracker()
+   IL_051f: callvirt System.Collections.Generic.List`1<Monocle.Component> Monocle.Tracker::GetComponents<Celeste.PlayerHair>()
+   IL_0524: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
+   IL_0529: stloc.s V_7
+   IL_052b: br.s IL_0559
+   IL_052d: ldloca.s V_7
+   IL_052f: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Component>::get_Current()
+   IL_0534: stloc.s V_9
+   IL_0536: ldloc.s V_9
+   IL_0538: ldfld System.Boolean Monocle.Component::Active
+   IL_053d: brfalse.s IL_0559
+   IL_053f: ldloc.s V_9
+   IL_0541: callvirt Monocle.Entity Monocle.Component::get_Entity()
+   IL_0546: ldfld System.Boolean Monocle.Entity::Active
+   IL_054b: brfalse.s IL_0559
+   IL_054d: ldloc.s V_9
+   IL_054f: isinst Celeste.PlayerHair
+   IL_0554: callvirt System.Void Celeste.PlayerHair::AfterUpdate()
+   IL_0559: ldloca.s V_7
+   IL_055b: call System.Boolean System.Collections.Generic.List`1/Enumerator<Monocle.Component>::MoveNext()
+   IL_0560: brtrue.s IL_052d
+   IL_0562: leave.s IL_0572
+   IL_0564: ldloca.s V_7
+   IL_0566: constrained. System.Collections.Generic.List`1/Enumerator<Monocle.Component>
+   IL_056c: callvirt System.Void System.IDisposable::Dispose()
+   IL_0571: endfinally
+   IL_0572: ldarg.0
+   IL_0573: callvirt System.Boolean Celeste.Level::get_FrozenOrPaused()
+   IL_0578: brfalse.s IL_0592
+   IL_057a: ldarg.0
+   IL_057b: ldc.i4.0
+   IL_057c: stfld System.Boolean Celeste.Level::updateHair
+   IL_0581: br.s IL_0592
+   IL_0583: ldarg.0
+   IL_0584: callvirt System.Boolean Celeste.Level::get_FrozenOrPaused()
+   IL_0589: brtrue.s IL_0592
+   IL_058b: ldarg.0
+   IL_058c: ldc.i4.1
+   IL_058d: stfld System.Boolean Celeste.Level::updateHair
+   IL_0592: ldarg.0
+   IL_0593: ldfld System.Single Celeste.Level::shakeTimer
+   IL_0598: ldc.r4 0
+   IL_059d: ble.un IL_06c8
+   IL_05a2: ldarg.0
+   IL_05a3: ldc.r4 0.04
+   IL_05a8: call System.Boolean Monocle.Scene::OnRawInterval(System.Single)
+   IL_05ad: brfalse IL_0696
+   IL_05b2: ldarg.0
+   IL_05b3: ldfld System.Single Celeste.Level::shakeTimer
+   IL_05b8: ldc.r4 10
+   IL_05bd: mul
+   IL_05be: conv.r8
+   IL_05bf: call System.Double System.Math::Ceiling(System.Double)
+   IL_05c4: conv.i4
+   IL_05c5: stloc.s V_11
+   IL_05c7: ldarg.0
+   IL_05c8: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Level::shakeDirection
+   IL_05cd: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_Zero()
+   IL_05d2: call System.Boolean Microsoft.Xna.Framework.Vector2::op_Equality(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_05d7: brfalse.s IL_0610
+   IL_05d9: ldarg.0
+   IL_05da: ldloc.s V_11
+   IL_05dc: neg
+   IL_05dd: ldsfld System.Random Monocle.Calc::Random
+   IL_05e2: ldloc.s V_11
+   IL_05e4: ldc.i4.2
+   IL_05e5: mul
+   IL_05e6: ldc.i4.1
+   IL_05e7: add
+   IL_05e8: callvirt System.Int32 System.Random::Next(System.Int32)
+   IL_05ed: add
+   IL_05ee: conv.r4
+   IL_05ef: ldloc.s V_11
+   IL_05f1: neg
+   IL_05f2: ldsfld System.Random Monocle.Calc::Random
+   IL_05f7: ldloc.s V_11
+   IL_05f9: ldc.i4.2
+   IL_05fa: mul
+   IL_05fb: ldc.i4.1
+   IL_05fc: add
+   IL_05fd: callvirt System.Int32 System.Random::Next(System.Int32)
+   IL_0602: add
+   IL_0603: conv.r4
+   IL_0604: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_0609: callvirt System.Void Celeste.Level::set_ShakeVector(Microsoft.Xna.Framework.Vector2)
+   IL_060e: br.s IL_0654
+   IL_0610: ldarg.0
+   IL_0611: ldfld System.Int32 Celeste.Level::lastDirectionalShake
+   IL_0616: brtrue.s IL_0621
+   IL_0618: ldarg.0
+   IL_0619: ldc.i4.1
+   IL_061a: stfld System.Int32 Celeste.Level::lastDirectionalShake
+   IL_061f: br.s IL_062f
+   IL_0621: ldarg.0
+   IL_0622: ldarg.0
+   IL_0623: ldfld System.Int32 Celeste.Level::lastDirectionalShake
+   IL_0628: ldc.i4.m1
+   IL_0629: mul
+   IL_062a: stfld System.Int32 Celeste.Level::lastDirectionalShake
+   IL_062f: ldarg.0
+   IL_0630: ldarg.0
+   IL_0631: ldfld Microsoft.Xna.Framework.Vector2 Celeste.Level::shakeDirection
+   IL_0636: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_UnaryNegation(Microsoft.Xna.Framework.Vector2)
+   IL_063b: ldarg.0
+   IL_063c: ldfld System.Int32 Celeste.Level::lastDirectionalShake
+   IL_0641: conv.r4
+   IL_0642: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Multiply(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_0647: ldloc.s V_11
+   IL_0649: conv.r4
+   IL_064a: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Multiply(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_064f: callvirt System.Void Celeste.Level::set_ShakeVector(Microsoft.Xna.Framework.Vector2)
+   IL_0654: ldsfld Celeste.Settings Celeste.Settings::Instance
+   IL_0659: ldfld Celeste.ScreenshakeAmount Celeste.Settings::ScreenShake
+   IL_065e: ldc.i4.1
+   IL_065f: bne.un.s IL_0696
+   IL_0661: ldarg.0
+   IL_0662: callvirt Microsoft.Xna.Framework.Vector2 Celeste.Level::get_ShakeVector()
+   IL_0667: ldfld System.Single Microsoft.Xna.Framework.Vector2::X
+   IL_066c: call System.Int32 System.Math::Sign(System.Single)
+   IL_0671: conv.r4
+   IL_0672: stloc.s V_12
+   IL_0674: ldarg.0
+   IL_0675: callvirt Microsoft.Xna.Framework.Vector2 Celeste.Level::get_ShakeVector()
+   IL_067a: ldfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_067f: call System.Int32 System.Math::Sign(System.Single)
+   IL_0684: conv.r4
+   IL_0685: stloc.s V_13
+   IL_0687: ldarg.0
+   IL_0688: ldloc.s V_12
+   IL_068a: ldloc.s V_13
+   IL_068c: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_0691: callvirt System.Void Celeste.Level::set_ShakeVector(Microsoft.Xna.Framework.Vector2)
+   IL_0696: ldsfld Celeste.Settings Celeste.Settings::Instance
+   IL_069b: ldfld Celeste.ScreenshakeAmount Celeste.Settings::ScreenShake
+   IL_06a0: ldc.i4.1
+   IL_06a1: beq.s IL_06aa
+   IL_06a3: ldc.r4 1
+   IL_06a8: br.s IL_06af
+   IL_06aa: ldc.r4 1.5
+   IL_06af: stloc.s V_10
+   IL_06b1: ldarg.0
+   IL_06b2: ldarg.0
+   IL_06b3: ldfld System.Single Celeste.Level::shakeTimer
+   IL_06b8: call System.Single Monocle.Engine::get_RawDeltaTime()
+   IL_06bd: ldloc.s V_10
+   IL_06bf: mul
+   IL_06c0: sub
+   IL_06c1: stfld System.Single Celeste.Level::shakeTimer
+   IL_06c6: br.s IL_06d3
+   IL_06c8: ldarg.0
+   IL_06c9: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_Zero()
+   IL_06ce: callvirt System.Void Celeste.Level::set_ShakeVector(Microsoft.Xna.Framework.Vector2)
+   IL_06d3: ldarg.0
+   IL_06d4: ldfld System.Boolean Celeste.Level::doFlash
+   IL_06d9: brfalse.s IL_0712
+   IL_06db: ldarg.0
+   IL_06dc: ldarg.0
+   IL_06dd: ldfld System.Single Celeste.Level::flash
+   IL_06e2: ldc.r4 1
+   IL_06e7: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_06ec: ldc.r4 10
+   IL_06f1: mul
+   IL_06f2: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
+   IL_06f7: stfld System.Single Celeste.Level::flash
+   IL_06fc: ldarg.0
+   IL_06fd: ldfld System.Single Celeste.Level::flash
+   IL_0702: ldc.r4 1
+   IL_0707: blt.un.s IL_0740
+   IL_0709: ldarg.0
+   IL_070a: ldc.i4.0
+   IL_070b: stfld System.Boolean Celeste.Level::doFlash
+   IL_0710: br.s IL_0740
+   IL_0712: ldarg.0
+   IL_0713: ldfld System.Single Celeste.Level::flash
+   IL_0718: ldc.r4 0
+   IL_071d: ble.un.s IL_0740
+   IL_071f: ldarg.0
+   IL_0720: ldarg.0
+   IL_0721: ldfld System.Single Celeste.Level::flash
+   IL_0726: ldc.r4 0
+   IL_072b: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_0730: ldc.r4 3
+   IL_0735: mul
+   IL_0736: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
+   IL_073b: stfld System.Single Celeste.Level::flash
+   IL_0740: ldarg.0
+   IL_0741: ldfld System.String Celeste.Level::lastColorGrade
+   IL_0746: ldarg.0
+   IL_0747: ldfld Celeste.Session Celeste.Level::Session
+   IL_074c: ldfld System.String Celeste.Session::ColorGrade
+   IL_0751: call System.Boolean System.String::op_Inequality(System.String,System.String)
+   IL_0756: brfalse.s IL_07a5
+   IL_0758: ldarg.0
+   IL_0759: ldfld System.Single Celeste.Level::colorGradeEase
+   IL_075e: ldc.r4 1
+   IL_0763: blt.un.s IL_0783
+   IL_0765: ldarg.0
+   IL_0766: ldc.r4 0
+   IL_076b: stfld System.Single Celeste.Level::colorGradeEase
+   IL_0770: ldarg.0
+   IL_0771: ldarg.0
+   IL_0772: ldfld Celeste.Session Celeste.Level::Session
+   IL_0777: ldfld System.String Celeste.Session::ColorGrade
+   IL_077c: stfld System.String Celeste.Level::lastColorGrade
+   IL_0781: br.s IL_07a5
+   IL_0783: ldarg.0
+   IL_0784: ldarg.0
+   IL_0785: ldfld System.Single Celeste.Level::colorGradeEase
+   IL_078a: ldc.r4 1
+   IL_078f: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_0794: ldarg.0
+   IL_0795: ldfld System.Single Celeste.Level::colorGradeEaseSpeed
+   IL_079a: mul
+   IL_079b: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
+   IL_07a0: stfld System.Single Celeste.Level::colorGradeEase
+   IL_07a5: ldsfld Celeste.Celeste/PlayModes Celeste.Celeste::PlayMode
+   IL_07aa: ldc.i4.1
+   IL_07ab: bne.un IL_08c7
+   IL_07b0: call Celeste.Mod.Core.CoreModuleSettings Celeste.Mod.Core.CoreModule::get_Settings()
+   IL_07b5: call Celeste.Mod.ButtonBinding Celeste.Mod.Core.CoreModuleSettings::get_DebugMap()
+   IL_07ba: call System.Boolean Celeste.Mod.ButtonBinding::get_Pressed()
+   IL_07bf: brfalse.s IL_07f9
+   IL_07c1: call Monocle.Scene Monocle.Engine::get_Scene()
+   IL_07c6: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
+   IL_07cb: callvirt !!0 Monocle.Tracker::GetEntity<Celeste.KeyboardConfigUI>()
+   IL_07d0: brtrue.s IL_07f9
+   IL_07d2: call Monocle.Scene Monocle.Engine::get_Scene()
+   IL_07d7: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
+   IL_07dc: callvirt !!0 Monocle.Tracker::GetEntity<Celeste.ButtonConfigUI>()
+   IL_07e1: brtrue.s IL_07f9
+   IL_07e3: ldarg.0
+   IL_07e4: ldfld Celeste.Session Celeste.Level::Session
+   IL_07e9: ldfld Celeste.AreaKey Celeste.Session::Area
+   IL_07ee: ldc.i4.1
+   IL_07ef: newobj System.Void Celeste.Editor.MapEditor::.ctor(Celeste.AreaKey,System.Boolean)
+   IL_07f4: call System.Void Monocle.Engine::set_Scene(Monocle.Scene)
+   IL_07f9: call Monocle.MInput/KeyboardData Monocle.MInput::get_Keyboard()
+   IL_07fe: ldc.i4.s 112
+   IL_0800: callvirt System.Boolean Monocle.MInput/KeyboardData::Pressed(Microsoft.Xna.Framework.Input.Keys)
+   IL_0805: brfalse.s IL_0840
+   IL_0807: ldc.i4.1
+   IL_0808: ldc.i4.0
+   IL_0809: ldc.i4.0
+   IL_080a: ldarg.0
+   IL_080b: ldfld Celeste.Session Celeste.Level::Session
+   IL_0810: ldfld Celeste.AreaKey Celeste.Session::Area
+   IL_0815: newobj System.Void System.Nullable`1<Celeste.AreaKey>::.ctor(!0)
+   IL_081a: call System.Void Celeste.Celeste::ReloadAssets(System.Boolean,System.Boolean,System.Boolean,System.Nullable`1<Celeste.AreaKey>)
+   IL_081f: ldarg.0
+   IL_0820: ldfld Celeste.Session Celeste.Level::Session
+   IL_0825: ldloca.s V_14
+   IL_0827: initobj System.Nullable`1<Microsoft.Xna.Framework.Vector2>
+   IL_082d: ldloc.s V_14
+   IL_082f: newobj System.Void Celeste.LevelLoader::.ctor(Celeste.Session,System.Nullable`1<Microsoft.Xna.Framework.Vector2>)
+   IL_0834: call System.Void Monocle.Engine::set_Scene(Monocle.Scene)
+   IL_0839: ldarg.0
+   IL_083a: call System.Void Celeste.Mod.Everest/Events/Level::AfterUpdate(Celeste.Level)
+   IL_083f: ret
+   IL_0840: call Monocle.MInput/KeyboardData Monocle.MInput::get_Keyboard()
+   IL_0845: ldc.i4.s 113
+   IL_0847: callvirt System.Boolean Monocle.MInput/KeyboardData::Pressed(Microsoft.Xna.Framework.Input.Keys)
+   IL_084c: brfalse.s IL_0887
+   IL_084e: ldc.i4.1
+   IL_084f: ldc.i4.1
+   IL_0850: ldc.i4.0
+   IL_0851: ldarg.0
+   IL_0852: ldfld Celeste.Session Celeste.Level::Session
+   IL_0857: ldfld Celeste.AreaKey Celeste.Session::Area
+   IL_085c: newobj System.Void System.Nullable`1<Celeste.AreaKey>::.ctor(!0)
+   IL_0861: call System.Void Celeste.Celeste::ReloadAssets(System.Boolean,System.Boolean,System.Boolean,System.Nullable`1<Celeste.AreaKey>)
+   IL_0866: ldarg.0
+   IL_0867: ldfld Celeste.Session Celeste.Level::Session
+   IL_086c: ldloca.s V_14
+   IL_086e: initobj System.Nullable`1<Microsoft.Xna.Framework.Vector2>
+   IL_0874: ldloc.s V_14
+   IL_0876: newobj System.Void Celeste.LevelLoader::.ctor(Celeste.Session,System.Nullable`1<Microsoft.Xna.Framework.Vector2>)
+   IL_087b: call System.Void Monocle.Engine::set_Scene(Monocle.Scene)
+   IL_0880: ldarg.0
+   IL_0881: call System.Void Celeste.Mod.Everest/Events/Level::AfterUpdate(Celeste.Level)
+   IL_0886: ret
+   IL_0887: call Monocle.MInput/KeyboardData Monocle.MInput::get_Keyboard()
+   IL_088c: ldc.i4.s 114
+   IL_088e: callvirt System.Boolean Monocle.MInput/KeyboardData::Pressed(Microsoft.Xna.Framework.Input.Keys)
+   IL_0893: brfalse.s IL_08c7
+   IL_0895: ldc.i4.1
+   IL_0896: ldc.i4.1
+   IL_0897: ldc.i4.1
+   IL_0898: ldarg.0
+   IL_0899: ldfld Celeste.Session Celeste.Level::Session
+   IL_089e: ldfld Celeste.AreaKey Celeste.Session::Area
+   IL_08a3: newobj System.Void System.Nullable`1<Celeste.AreaKey>::.ctor(!0)
+   IL_08a8: call System.Void Celeste.Celeste::ReloadAssets(System.Boolean,System.Boolean,System.Boolean,System.Nullable`1<Celeste.AreaKey>)
+   IL_08ad: ldarg.0
+   IL_08ae: ldfld Celeste.Session Celeste.Level::Session
+   IL_08b3: ldloca.s V_14
+   IL_08b5: initobj System.Nullable`1<Microsoft.Xna.Framework.Vector2>
+   IL_08bb: ldloc.s V_14
+   IL_08bd: newobj System.Void Celeste.LevelLoader::.ctor(Celeste.Session,System.Nullable`1<Microsoft.Xna.Framework.Vector2>)
+   IL_08c2: call System.Void Monocle.Engine::set_Scene(Monocle.Scene)
+   IL_08c7: ldarg.0
+   IL_08c8: call System.Void Celeste.Mod.Everest/Events/Level::AfterUpdate(Celeste.Level)
+   IL_08cd: ret

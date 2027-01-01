@@ -1,0 +1,80 @@
+[V_0] System.Int32
+[V_1] Celeste.Textbox
+   IL_0000: ldarg.0
+   IL_0001: ldfld System.Int32 Celeste.Textbox/<SkipDialog>d__74::<>1__state
+   IL_0006: stloc.0
+   IL_0007: ldarg.0
+   IL_0008: ldfld Celeste.Textbox Celeste.Textbox/<SkipDialog>d__74::<>4__this
+   IL_000d: stloc.1
+   IL_000e: ldloc.0
+   IL_000f: brfalse.s IL_001a
+   IL_0011: ldloc.0
+   IL_0012: ldc.i4.1
+   IL_0013: beq IL_00ae
+   IL_0018: ldc.i4.0
+   IL_0019: ret
+   IL_001a: ldarg.0
+   IL_001b: ldc.i4.m1
+   IL_001c: stfld System.Int32 Celeste.Textbox/<SkipDialog>d__74::<>1__state
+   IL_0021: ldloc.1
+   IL_0022: ldfld System.Boolean Celeste.Textbox::waitingForInput
+   IL_0027: brtrue IL_009e
+   IL_002c: ldloc.1
+   IL_002d: ldfld System.Boolean Celeste.Textbox::canSkip
+   IL_0032: brfalse IL_009e
+ + IL_10000: call System.Boolean Celeste.Mod.MintChocolateHelper.CustomDialogCommands.Commands.DisableTextSkipCommand::DisableSkip() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.Commands.DisableTextSkipCommand.DisableSkipDialog(ILContext)
+ + IL_10001: brtrue IL_009e @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.Commands.DisableTextSkipCommand.DisableSkipDialog(ILContext)
+   IL_0037: ldloc.1
+   IL_0038: ldfld System.Boolean Celeste.Textbox::easingOpen
+   IL_003d: brtrue.s IL_009e
+   IL_003f: ldloc.1
+   IL_0040: ldfld System.Boolean Celeste.Textbox::easingClose
+   IL_0045: brtrue.s IL_009e
+   IL_0047: ldloc.1
+   IL_0048: callvirt System.Boolean Celeste.Textbox::ContinuePressed()
+   IL_004d: brfalse.s IL_009e
+   IL_004f: ldloc.1
+   IL_0050: callvirt System.Void Celeste.Textbox::StopTalker()
+   IL_0055: ldloc.1
+   IL_0056: ldc.i4.1
+   IL_0057: stfld System.Boolean Celeste.Textbox::disableInput
+   IL_005c: br.s IL_0069
+   IL_005e: ldloc.1
+   IL_005f: ldfld Monocle.Coroutine Celeste.Textbox::runRoutine
+   IL_0064: callvirt System.Void Monocle.Component::Update()
+   IL_0069: ldloc.1
+   IL_006a: ldfld System.Boolean Celeste.Textbox::waitingForInput
+   IL_006f: brtrue.s IL_009e
+   IL_0071: ldloc.1
+   IL_0072: ldfld System.Boolean Celeste.Textbox::canSkip
+   IL_0077: brfalse.s IL_009e
+ + IL_10002: call System.Boolean Celeste.Mod.MintChocolateHelper.CustomDialogCommands.Commands.DisableTextSkipCommand::DisableSkip() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.Commands.DisableTextSkipCommand.DisableSkipDialog(ILContext)
+ + IL_10003: brtrue IL_009e @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.Commands.DisableTextSkipCommand.DisableSkipDialog(ILContext)
+   IL_0079: ldloc.1
+   IL_007a: ldfld System.Boolean Celeste.Textbox::easingOpen
+   IL_007f: brtrue.s IL_009e
+   IL_0081: ldloc.1
+   IL_0082: ldfld System.Boolean Celeste.Textbox::easingClose
+   IL_0087: brtrue.s IL_009e
+   IL_0089: ldloc.1
+   IL_008a: ldfld System.Boolean Celeste.Textbox::isInTrigger
+   IL_008f: brtrue.s IL_009e
+   IL_0091: ldloc.1
+   IL_0092: ldfld Monocle.Coroutine Celeste.Textbox::runRoutine
+   IL_0097: callvirt System.Boolean Monocle.Coroutine::get_Finished()
+   IL_009c: brfalse.s IL_005e
+   IL_009e: ldarg.0
+   IL_009f: ldnull
+   IL_00a0: stfld System.Object Celeste.Textbox/<SkipDialog>d__74::<>2__current
+   IL_00a5: ldarg.0
+   IL_00a6: ldc.i4.1
+   IL_00a7: stfld System.Int32 Celeste.Textbox/<SkipDialog>d__74::<>1__state
+   IL_00ac: ldc.i4.1
+   IL_00ad: ret
+   IL_00ae: ldarg.0
+   IL_00af: ldc.i4.m1
+   IL_00b0: stfld System.Int32 Celeste.Textbox/<SkipDialog>d__74::<>1__state
+   IL_00b5: ldloc.1
+   IL_00b6: ldc.i4.0
+   IL_00b7: stfld System.Boolean Celeste.Textbox::disableInput
+   IL_00bc: br IL_0021

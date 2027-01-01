@@ -1,0 +1,75 @@
+On{ErhOHgNqvm0}: {UNKNOWN_DETOUR: Priority: 0}[StrawberryJam2021::]Celeste.Mod.StrawberryJam2021.Triggers.RainDensityTrigger.modRainUpdate(orig_Update,RainFG,Scene)
+[V_0] System.Boolean
+[V_1] System.Int32
+   IL_0000: ldarg.0
+   IL_0001: ldarg.1
+   IL_0002: call System.Void Celeste.Backdrop::Update(Monocle.Scene)
+   IL_0007: ldarg.0
+   IL_0008: ldarg.1
+   IL_0009: isinst Celeste.Level
+   IL_000e: call System.Boolean Celeste.Backdrop::IsVisible(Celeste.Level)
+   IL_0013: stloc.0
+   IL_0014: ldarg.1
+   IL_0015: isinst Celeste.Level
+   IL_001a: ldloc.0
+   IL_001b: stfld System.Boolean Celeste.Level::Raining
+   IL_0020: ldarg.0
+   IL_0021: ldarg.0
+   IL_0022: ldfld System.Single Celeste.RainFG::visibleFade
+   IL_0027: ldloc.0
+   IL_0028: ldc.i4.0
+   IL_0029: cgt.un
+   IL_002b: conv.r4
+   IL_002c: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_0031: ldloc.0
+   IL_0032: brtrue.s IL_003b
+   IL_0034: ldc.r4 0.25
+   IL_0039: br.s IL_0040
+   IL_003b: ldc.r4 10
+   IL_0040: mul
+   IL_0041: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
+   IL_0046: stfld System.Single Celeste.RainFG::visibleFade
+   IL_004b: ldarg.0
+   IL_004c: ldfld Celeste.Backdrop/Fader Celeste.Backdrop::FadeX
+   IL_0051: brfalse.s IL_007a
+   IL_0053: ldarg.0
+   IL_0054: ldarg.0
+   IL_0055: ldfld Celeste.Backdrop/Fader Celeste.Backdrop::FadeX
+   IL_005a: ldarg.1
+   IL_005b: isinst Celeste.Level
+   IL_0060: ldfld Monocle.Camera Celeste.Level::Camera
+   IL_0065: callvirt System.Single Monocle.Camera::get_X()
+   IL_006a: ldc.r4 160
+   IL_006f: add
+   IL_0070: callvirt System.Single Celeste.Backdrop/Fader::Value(System.Single)
+   IL_0075: stfld System.Single Celeste.RainFG::linearFade
+   IL_007a: ldc.i4.0
+   IL_007b: stloc.1
+   IL_007c: br.s IL_00be
+   IL_007e: ldarg.0
+   IL_007f: ldfld Celeste.RainFG/Particle[] Celeste.RainFG::particles
+   IL_0084: ldloc.1
+   IL_0085: ldelema Celeste.RainFG/Particle
+   IL_008a: ldflda Microsoft.Xna.Framework.Vector2 Celeste.RainFG/Particle::Position
+   IL_008f: dup
+   IL_0090: ldobj Microsoft.Xna.Framework.Vector2
+   IL_0095: ldarg.0
+   IL_0096: ldfld Celeste.RainFG/Particle[] Celeste.RainFG::particles
+   IL_009b: ldloc.1
+   IL_009c: ldelema Celeste.RainFG/Particle
+   IL_00a1: ldfld Microsoft.Xna.Framework.Vector2 Celeste.RainFG/Particle::Speed
+   IL_00a6: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_00ab: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Multiply(Microsoft.Xna.Framework.Vector2,System.Single)
+   IL_00b0: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_00b5: stobj Microsoft.Xna.Framework.Vector2
+   IL_00ba: ldloc.1
+   IL_00bb: ldc.i4.1
+   IL_00bc: add
+   IL_00bd: stloc.1
+   IL_00be: ldloc.1
+   IL_00bf: ldarg.0
+   IL_00c0: ldfld Celeste.RainFG/Particle[] Celeste.RainFG::particles
+   IL_00c5: ldlen
+   IL_00c6: conv.i4
+   IL_00c7: blt.s IL_007e
+   IL_00c9: ret

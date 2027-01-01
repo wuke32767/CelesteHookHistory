@@ -1,0 +1,51 @@
+On{Vtu3u88x6Ps}: {UNKNOWN_DETOUR: Priority: 0}[StrawberryJam2021::]Celeste.Mod.StrawberryJam2021.Triggers.ShowHitboxTrigger.SoundSourceOnDebugRender(orig_DebugRender,SoundSource,Camera)
+On{7FuInq2wmFI}: {UNKNOWN_DETOUR: Priority: 0}[CommunalHelper::]Celeste.Mod.CommunalHelper.Triggers.StrawberryJam.ShowHitboxTrigger.On_SoundSource_DebugRender(orig_DebugRender,SoundSource,Camera)
+On{UnzwI6gPQls}: [CelesteTAS-EverestInterop::]TAS.EverestInterop.Hitboxes.HitboxOptimized.SoundSource_DebugRender(orig_DebugRender,SoundSource,Camera)
+[V_0] Microsoft.Xna.Framework.Vector2
+   IL_0000: ldarg.0
+   IL_0001: ldfld Microsoft.Xna.Framework.Vector2 Celeste.SoundSource::Position
+   IL_0006: stloc.0
+   IL_0007: ldarg.0
+   IL_0008: call Monocle.Entity Monocle.Component::get_Entity()
+   IL_000d: brfalse.s IL_0021
+   IL_000f: ldloc.0
+   IL_0010: ldarg.0
+   IL_0011: call Monocle.Entity Monocle.Component::get_Entity()
+   IL_0016: ldfld Microsoft.Xna.Framework.Vector2 Monocle.Entity::Position
+   IL_001b: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
+   IL_0020: stloc.0
+   IL_0021: ldarg.0
+   IL_0022: ldflda FMOD.Studio.EventInstance Celeste.SoundSource::instance
+   IL_0027: call System.Boolean FMOD.Studio.EventInstance::isValid()
+   IL_002c: brfalse.s IL_0066
+   IL_002e: ldarg.0
+   IL_002f: callvirt System.Boolean Celeste.SoundSource::get_Playing()
+   IL_0034: brfalse.s IL_0066
+   IL_0036: ldloc.0
+   IL_0037: ldc.r4 4
+   IL_003c: ldarg.0
+   IL_003d: call Monocle.Scene Monocle.Component::get_Scene()
+   IL_0042: ldfld System.Single Monocle.Scene::RawTimeActive
+   IL_0047: ldc.r4 2
+   IL_004c: mul
+   IL_004d: ldc.r4 1
+   IL_0052: rem
+   IL_0053: ldc.r4 16
+   IL_0058: mul
+   IL_0059: add
+   IL_005a: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::get_BlueViolet()
+   IL_005f: ldc.i4.s 16
+   IL_0061: call System.Void Monocle.Draw::Circle(Microsoft.Xna.Framework.Vector2,System.Single,Microsoft.Xna.Framework.Color,System.Int32)
+   IL_0066: ldloc.0
+   IL_0067: ldfld System.Single Microsoft.Xna.Framework.Vector2::X
+   IL_006c: ldc.r4 2
+   IL_0071: sub
+   IL_0072: ldloc.0
+   IL_0073: ldfld System.Single Microsoft.Xna.Framework.Vector2::Y
+   IL_0078: ldc.r4 2
+   IL_007d: sub
+   IL_007e: ldc.r4 4
+   IL_0083: ldc.r4 4
+   IL_0088: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::get_BlueViolet()
+   IL_008d: call System.Void Monocle.Draw::HollowRect(System.Single,System.Single,System.Single,System.Single,Microsoft.Xna.Framework.Color)
+   IL_0092: ret

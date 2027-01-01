@@ -1,0 +1,79 @@
+On{WOIby3TLt34}: {UNKNOWN_DETOUR: Priority: 0}[audiohelper::]Celeste.Mod.audiohelper.Entities.CassetteColourContinuityController.OnOnLevelStart(orig_OnLevelStart,CassetteBlockManager)
+[V_0] Celeste.Level
+[V_1] Celeste.Mod.Meta.MapMetaCassetteModifier
+   IL_0000: ldarg.0
+   IL_0001: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_0006: isinst Celeste.Level
+   IL_000b: stloc.0
+   IL_000c: ldloc.0
+   IL_000d: ldfld Celeste.Session Celeste.Level::Session
+   IL_0012: call Celeste.AreaData Celeste.AreaData::Get(Celeste.Session)
+   IL_0017: ldfld Celeste.Mod.Meta.MapMeta Celeste.AreaData::Meta
+   IL_001c: dup
+   IL_001d: brtrue.s IL_0023
+   IL_001f: pop
+   IL_0020: ldnull
+   IL_0021: br.s IL_0028
+   IL_0023: callvirt Celeste.Mod.Meta.MapMetaCassetteModifier Celeste.Mod.Meta.MapMeta::get_CassetteModifier()
+   IL_0028: stloc.1
+   IL_0029: ldloc.1
+   IL_002a: brfalse.s IL_0059
+   IL_002c: ldloc.1
+   IL_002d: callvirt System.Boolean Celeste.Mod.Meta.MapMetaCassetteModifier::get_OldBehavior()
+   IL_0032: brfalse.s IL_0059
+   IL_0034: ldarg.0
+   IL_0035: ldarg.0
+   IL_0036: ldfld System.Int32 Celeste.CassetteBlockManager::maxBeat
+   IL_003b: ldc.i4.1
+   IL_003c: sub
+   IL_003d: ldarg.0
+   IL_003e: ldfld System.Int32 Celeste.CassetteBlockManager::beatIndex
+   IL_0043: ldarg.0
+   IL_0044: ldfld System.Int32 Celeste.CassetteBlockManager::beatsPerTick
+   IL_0049: div
+   IL_004a: ldarg.0
+   IL_004b: ldfld System.Int32 Celeste.CassetteBlockManager::maxBeat
+   IL_0050: rem
+   IL_0051: sub
+   IL_0052: stfld System.Int32 Celeste.CassetteBlockManager::currentIndex
+   IL_0057: br.s IL_00b4
+   IL_0059: ldarg.0
+   IL_005a: ldloc.0
+   IL_005b: ldfld System.Int32 Celeste.Level::CassetteBlockBeats
+   IL_0060: stfld System.Int32 Celeste.CassetteBlockManager::maxBeat
+   IL_0065: ldarg.0
+   IL_0066: ldloc.0
+   IL_0067: ldfld System.Single Celeste.Level::CassetteBlockTempo
+   IL_006c: stfld System.Single Celeste.CassetteBlockManager::tempoMult
+   IL_0071: ldarg.0
+   IL_0072: ldfld System.Int32 Celeste.CassetteBlockManager::beatIndex
+   IL_0077: ldarg.0
+   IL_0078: ldfld System.Int32 Celeste.CassetteBlockManager::beatsPerTick
+   IL_007d: ldarg.0
+   IL_007e: ldfld System.Int32 Celeste.CassetteBlockManager::ticksPerSwap
+   IL_0083: mul
+   IL_0084: rem
+   IL_0085: ldarg.0
+   IL_0086: ldfld System.Int32 Celeste.CassetteBlockManager::beatsPerTick
+   IL_008b: ldarg.0
+   IL_008c: ldfld System.Int32 Celeste.CassetteBlockManager::ticksPerSwap
+   IL_0091: mul
+   IL_0092: ldc.i4.2
+   IL_0093: div
+   IL_0094: ble.s IL_00a6
+   IL_0096: ldarg.0
+   IL_0097: ldarg.0
+   IL_0098: ldfld System.Int32 Celeste.CassetteBlockManager::maxBeat
+   IL_009d: ldc.i4.2
+   IL_009e: sub
+   IL_009f: stfld System.Int32 Celeste.CassetteBlockManager::currentIndex
+   IL_00a4: br.s IL_00b4
+   IL_00a6: ldarg.0
+   IL_00a7: ldarg.0
+   IL_00a8: ldfld System.Int32 Celeste.CassetteBlockManager::maxBeat
+   IL_00ad: ldc.i4.1
+   IL_00ae: sub
+   IL_00af: stfld System.Int32 Celeste.CassetteBlockManager::currentIndex
+   IL_00b4: ldarg.0
+   IL_00b5: callvirt System.Void Celeste.CassetteBlockManager::SilentUpdateBlocks()
+   IL_00ba: ret

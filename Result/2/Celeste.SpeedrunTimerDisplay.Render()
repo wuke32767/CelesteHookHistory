@@ -1,0 +1,246 @@
+On{uUC78f3Gfvg}: {UNKNOWN_DETOUR: Priority: 0}[Linja::]Celeste.Mod.Linja.Timer.OnRenderTimer(orig_Render,SpeedrunTimerDisplay)
+On{NSlC7WhIWpU}: {UNKNOWN_DETOUR: Priority: 0}[XaphanHelper::]Celeste.Mod.XaphanHelper.Controllers.MetroidGameplayController.onSpeedRunTimerDisplayRender(orig_Render,SpeedrunTimerDisplay)
+On{c247rgXuwAE}: {UNKNOWN_DETOUR: Priority: 0}[SpeedrunTool::]Celeste.Mod.SpeedrunTool.RoomTimer.RoomTimerManager.Render(orig_Render,SpeedrunTimerDisplay)
+On{dP2h1O6VfoQ}: {UNKNOWN_DETOUR: Priority: 0}[Randomizer::]Celeste.Mod.Randomizer.RandoModule.EndlessShowScore(orig_Render,SpeedrunTimerDisplay)
+IL: {UNKNOWN_DETOUR: Priority: -1}[InverseHelper::]Celeste.Mod.InverseHelper.InverseHelperModule.SpeedrunTimerDisplay_Render(ILContext)
+IL: {TAS Helper BetterSpeedrunTimerDisplay: }[TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+[V_0] System.Single
+[V_1] Celeste.Level
+[V_2] Celeste.Session
+[V_3] System.String
+[V_4] System.TimeSpan
+[V_5] System.String
+[V_6] System.TimeSpan
+[V_7] System.Int32
+[V_8] System.String
+[V_9] System.Int32
+[V_10] System.Int32
+[V_11] System.Single
+   IL_0000: ldarg.0
+   IL_0001: ldfld System.Single Celeste.SpeedrunTimerDisplay::DrawLerp
+   IL_0006: ldc.r4 0
+   IL_000b: bgt.un.s IL_10000
+   IL_000d: ret
+ + IL_10000: call System.Single Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay::UpdateAlpha() @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+ + IL_10001: stloc V_11 @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+   IL_000e: ldc.r4 -300
+   IL_0013: ldsfld Monocle.Ease/Easer Monocle.Ease::CubeIn
+   IL_0018: ldc.r4 1
+   IL_001d: ldarg.0
+   IL_001e: ldfld System.Single Celeste.SpeedrunTimerDisplay::DrawLerp
+   IL_0023: sub
+   IL_0024: callvirt System.Single Monocle.Ease/Easer::Invoke(System.Single)
+   IL_0029: mul
+   IL_002a: stloc.0
+   IL_002b: ldarg.0
+   IL_002c: call Monocle.Scene Monocle.Entity::get_Scene()
+   IL_0031: isinst Celeste.Level
+   IL_0036: stloc.1
+   IL_0037: ldloc.1
+   IL_0038: ldfld Celeste.Session Celeste.Level::Session
+   IL_003d: stloc.2
+   IL_003e: ldsfld Celeste.Settings Celeste.Settings::Instance
+   IL_0043: ldfld Celeste.SpeedrunType Celeste.Settings::SpeedrunClock
+   IL_0048: ldc.i4.1
+   IL_0049: bne.un.s IL_00c0
+   IL_004b: ldloc.2
+   IL_004c: ldfld System.Int64 Celeste.Session::Time
+   IL_0051: call System.TimeSpan System.TimeSpan::FromTicks(System.Int64)
+   IL_0056: call System.String Monocle.Calc::ShortGameplayFormat(System.TimeSpan)
+   IL_005b: stloc.3
+   IL_005c: ldarg.0
+   IL_005d: ldfld Monocle.MTexture Celeste.SpeedrunTimerDisplay::bg
+   IL_0062: ldloc.0
+   IL_0063: ldarg.0
+   IL_0064: call System.Single Monocle.Entity::get_Y()
+   IL_0069: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+ - IL_006e: callvirt System.Void Monocle.MTexture::Draw(Microsoft.Xna.Framework.Vector2) @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+ + IL_10002: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_Zero() @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+ + IL_10003: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::get_White() @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+ + IL_10004: ldloc V_11 @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+ + IL_10005: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::Multiply(Microsoft.Xna.Framework.Color,System.Single) @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+ + IL_10006: callvirt System.Void Monocle.MTexture::Draw(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Color) @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+   IL_0073: ldloc.0
+   IL_0074: ldc.r4 32
+   IL_0079: add
+   IL_007a: ldarg.0
+   IL_007b: call System.Single Monocle.Entity::get_Y()
+   IL_0080: ldc.r4 44
+   IL_0085: add
+   IL_0086: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_008b: ldloc.3
+   IL_008c: ldc.r4 1
+   IL_0091: ldarg.0
+   IL_0092: ldfld Monocle.Wiggler Celeste.SpeedrunTimerDisplay::wiggler
+   IL_0097: callvirt System.Single Monocle.Wiggler::get_Value()
+   IL_009c: ldc.r4 0.15
+   IL_00a1: mul
+   IL_00a2: add
+   IL_00a3: ldloc.2
+   IL_00a4: ldfld System.Boolean Celeste.Session::StartedFromBeginning
+ + IL_10007: ldc.i4 0 @ [InverseHelper::]Celeste.Mod.InverseHelper.InverseHelperModule.SpeedrunTimerDisplay_Render(ILContext)
+ + IL_10008: ldc.i4 0 @ [InverseHelper::]Celeste.Mod.InverseHelper.InverseHelperModule.SpeedrunTimerDisplay_Render(ILContext)
+ + IL_10009: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [InverseHelper::]Celeste.Mod.InverseHelper.InverseHelperModule.SpeedrunTimerDisplay_Render(ILContext)
+       => Invoke: [InverseHelper::]Celeste.Mod.InverseHelper.InverseHelperModule+<>c.<SpeedrunTimerDisplay_Render>b__13_0(Boolean)
+ + IL_1000a: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal1<System.Boolean,System.Boolean>(T0,MonoMod.Cil.FastDelegateInvokers/TypeVal1`2<TResult,T0>) @ [InverseHelper::]Celeste.Mod.InverseHelper.InverseHelperModule.SpeedrunTimerDisplay_Render(ILContext)
+   IL_00a9: ldloc.1
+   IL_00aa: ldfld System.Boolean Celeste.Level::Completed
+   IL_00af: ldloc.2
+   IL_00b0: ldfld System.Boolean Celeste.Session::BeatBestTime
+   IL_00b5: ldc.r4 1
+ + IL_1000b: ldloc V_11 @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+ + IL_1000c: mul @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+   IL_00ba: call System.Void Celeste.SpeedrunTimerDisplay::DrawTime(Microsoft.Xna.Framework.Vector2,System.String,System.Single,System.Boolean,System.Boolean,System.Boolean,System.Single)
+   IL_00bf: ret
+   IL_00c0: ldsfld Celeste.Settings Celeste.Settings::Instance
+   IL_00c5: ldfld Celeste.SpeedrunType Celeste.Settings::SpeedrunClock
+   IL_00ca: ldc.i4.2
+   IL_00cb: bne.un IL_0266
+   IL_00d0: ldloc.2
+   IL_00d1: ldfld System.Int64 Celeste.Session::Time
+   IL_00d6: call System.TimeSpan System.TimeSpan::FromTicks(System.Int64)
+   IL_00db: stloc.s V_4
+   IL_00dd: ldstr ""
+   IL_00e2: stloc.s V_5
+   IL_00e4: ldloca.s V_4
+   IL_00e6: call System.Double System.TimeSpan::get_TotalHours()
+   IL_00eb: ldc.r8 1
+   IL_00f4: blt.un.s IL_0121
+   IL_00f6: ldloca.s V_4
+   IL_00f8: call System.Double System.TimeSpan::get_TotalHours()
+   IL_00fd: conv.i4
+   IL_00fe: stloc.s V_10
+   IL_0100: ldloca.s V_10
+   IL_0102: call System.String System.Int32::ToString()
+   IL_0107: ldstr ":"
+   IL_010c: ldloca.s V_4
+   IL_010e: ldstr "mm\:ss"
+   IL_0113: call System.String System.TimeSpan::ToString(System.String)
+   IL_0118: call System.String System.String::Concat(System.String,System.String,System.String)
+   IL_011d: stloc.s V_5
+   IL_011f: br.s IL_012f
+   IL_0121: ldloca.s V_4
+   IL_0123: ldstr "mm\:ss"
+   IL_0128: call System.String System.TimeSpan::ToString(System.String)
+   IL_012d: stloc.s V_5
+   IL_012f: ldsfld Celeste.SaveData Celeste.SaveData::Instance
+   IL_0134: ldfld System.Int64 Celeste.SaveData::Time
+   IL_0139: call System.TimeSpan System.TimeSpan::FromTicks(System.Int64)
+   IL_013e: stloc.s V_6
+   IL_0140: ldloca.s V_6
+   IL_0142: call System.Double System.TimeSpan::get_TotalHours()
+   IL_0147: conv.i4
+   IL_0148: stloc.s V_7
+   IL_014a: ldloca.s V_7
+   IL_014c: call System.String System.Int32::ToString()
+   IL_0151: ldloca.s V_6
+   IL_0153: ldstr "\:mm\:ss\.fff"
+   IL_0158: call System.String System.TimeSpan::ToString(System.String)
+   IL_015d: call System.String System.String::Concat(System.String,System.String)
+   IL_0162: stloc.s V_8
+   IL_0164: ldloc.s V_7
+   IL_0166: ldc.i4.s 10
+   IL_0168: blt.s IL_017b
+   IL_016a: ldloc.s V_7
+   IL_016c: ldc.i4.s 100
+   IL_016e: blt.s IL_0177
+   IL_0170: ldc.i4 128
+   IL_0175: br.s IL_017d
+   IL_0177: ldc.i4.s 96
+   IL_0179: br.s IL_017d
+   IL_017b: ldc.i4.s 64
+   IL_017d: stloc.s V_9
+   IL_017f: ldloc.0
+   IL_0180: ldarg.0
+   IL_0181: call System.Single Monocle.Entity::get_Y()
+   IL_0186: ldloc.s V_9
+   IL_0188: ldc.i4.2
+   IL_0189: add
+   IL_018a: conv.r4
+   IL_018b: ldc.r4 38
+   IL_0190: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::get_Black()
+ + IL_1000d: ldloc V_11 @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+ + IL_1000e: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::Multiply(Microsoft.Xna.Framework.Color,System.Single) @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+   IL_0195: call System.Void Monocle.Draw::Rect(System.Single,System.Single,System.Single,System.Single,Microsoft.Xna.Framework.Color)
+   IL_019a: ldarg.0
+   IL_019b: ldfld Monocle.MTexture Celeste.SpeedrunTimerDisplay::bg
+   IL_01a0: ldloc.0
+   IL_01a1: ldloc.s V_9
+   IL_01a3: conv.r4
+   IL_01a4: add
+   IL_01a5: ldarg.0
+   IL_01a6: call System.Single Monocle.Entity::get_Y()
+   IL_01ab: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+ - IL_01b0: callvirt System.Void Monocle.MTexture::Draw(Microsoft.Xna.Framework.Vector2) @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+ + IL_1000f: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_Zero() @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+ + IL_10010: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::get_White() @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+ + IL_10011: ldloc V_11 @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+ + IL_10012: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::Multiply(Microsoft.Xna.Framework.Color,System.Single) @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+ + IL_10013: callvirt System.Void Monocle.MTexture::Draw(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Color) @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+   IL_01b5: ldloc.0
+   IL_01b6: ldc.r4 32
+   IL_01bb: add
+   IL_01bc: ldarg.0
+   IL_01bd: call System.Single Monocle.Entity::get_Y()
+   IL_01c2: ldc.r4 44
+   IL_01c7: add
+   IL_01c8: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_01cd: ldloc.s V_8
+   IL_01cf: ldc.r4 1
+   IL_01d4: ldc.i4.1
+   IL_01d5: ldc.i4.0
+   IL_01d6: ldc.i4.0
+   IL_01d7: ldc.r4 1
+ + IL_10014: ldloc V_11 @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+ + IL_10015: mul @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+   IL_01dc: call System.Void Celeste.SpeedrunTimerDisplay::DrawTime(Microsoft.Xna.Framework.Vector2,System.String,System.Single,System.Boolean,System.Boolean,System.Boolean,System.Single)
+   IL_01e1: ldarg.0
+   IL_01e2: ldfld Monocle.MTexture Celeste.SpeedrunTimerDisplay::bg
+   IL_01e7: ldloc.0
+   IL_01e8: ldarg.0
+   IL_01e9: call System.Single Monocle.Entity::get_Y()
+   IL_01ee: ldc.r4 38
+   IL_01f3: add
+   IL_01f4: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_01f9: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_Zero()
+   IL_01fe: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::get_White()
+ + IL_10016: ldloc V_11 @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+ + IL_10017: call Microsoft.Xna.Framework.Color Microsoft.Xna.Framework.Color::Multiply(Microsoft.Xna.Framework.Color,System.Single) @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+   IL_0203: ldc.r4 0.6
+   IL_0208: callvirt System.Void Monocle.MTexture::Draw(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Color,System.Single)
+   IL_020d: ldloc.0
+   IL_020e: ldc.r4 32
+   IL_0213: add
+   IL_0214: ldarg.0
+   IL_0215: call System.Single Monocle.Entity::get_Y()
+   IL_021a: ldc.r4 40
+   IL_021f: add
+   IL_0220: ldc.r4 26.400002
+   IL_0225: add
+   IL_0226: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
+   IL_022b: ldloc.s V_5
+   IL_022d: ldc.r4 1
+   IL_0232: ldarg.0
+   IL_0233: ldfld Monocle.Wiggler Celeste.SpeedrunTimerDisplay::wiggler
+   IL_0238: callvirt System.Single Monocle.Wiggler::get_Value()
+   IL_023d: ldc.r4 0.15
+   IL_0242: mul
+   IL_0243: add
+   IL_0244: ldc.r4 0.6
+   IL_0249: mul
+   IL_024a: ldloc.2
+   IL_024b: ldfld System.Boolean Celeste.Session::StartedFromBeginning
+ + IL_10018: ldc.i4 0 @ [InverseHelper::]Celeste.Mod.InverseHelper.InverseHelperModule.SpeedrunTimerDisplay_Render(ILContext)
+ + IL_10019: ldc.i4 0 @ [InverseHelper::]Celeste.Mod.InverseHelper.InverseHelperModule.SpeedrunTimerDisplay_Render(ILContext)
+ + IL_1001a: call T MonoMod.Utils.DynamicReferenceManager::GetValueTUnsafe<System.Delegate>(System.Int32,System.Int32) @ [InverseHelper::]Celeste.Mod.InverseHelper.InverseHelperModule.SpeedrunTimerDisplay_Render(ILContext)
+       => Invoke: [InverseHelper::]Celeste.Mod.InverseHelper.InverseHelperModule+<>c.<SpeedrunTimerDisplay_Render>b__13_0(Boolean)
+ + IL_1001b: call TResult MonoMod.Cil.FastDelegateInvokers::InvokeTypeVal1<System.Boolean,System.Boolean>(T0,MonoMod.Cil.FastDelegateInvokers/TypeVal1`2<TResult,T0>) @ [InverseHelper::]Celeste.Mod.InverseHelper.InverseHelperModule.SpeedrunTimerDisplay_Render(ILContext)
+   IL_0250: ldloc.1
+   IL_0251: ldfld System.Boolean Celeste.Level::Completed
+   IL_0256: ldloc.2
+   IL_0257: ldfld System.Boolean Celeste.Session::BeatBestTime
+   IL_025c: ldc.r4 0.6
+ + IL_1001c: ldloc V_11 @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+ + IL_1001d: mul @ [TASHelper::]Celeste.Mod.TASHelper.Gameplay.BetterSpeedrunTimerDisplay.IL_SpeedrunTimerDisplay_Render(ILContext)
+   IL_0261: call System.Void Celeste.SpeedrunTimerDisplay::DrawTime(Microsoft.Xna.Framework.Vector2,System.String,System.Single,System.Boolean,System.Boolean,System.Boolean,System.Single)
+   IL_0266: ret

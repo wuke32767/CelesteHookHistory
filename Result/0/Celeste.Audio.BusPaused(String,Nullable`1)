@@ -1,0 +1,27 @@
+On{zkX1ol+9GHQ}: [AudioSplitter::]Celeste.Mod.AudioSplitter.Audio.AudioDuplicator+AudioDuplicatorHooks.OnAudioBusPaused(orig_BusPaused,String,Nullable`1)
+[V_0] System.Boolean
+[V_1] FMOD.Studio.Bus
+   IL_0000: ldc.i4.0
+   IL_0001: stloc.0
+   IL_0002: ldsflda FMOD.Studio.System Celeste.Audio::system
+   IL_0007: call System.Boolean FMOD.Studio.System::isValid()
+   IL_000c: brfalse.s IL_003f
+   IL_000e: ldsflda FMOD.Studio.System Celeste.Audio::system
+   IL_0013: ldarg.0
+   IL_0014: ldloca.s V_1
+   IL_0016: call FMOD.RESULT FMOD.Studio.System::getBus(System.String,FMOD.Studio.Bus&)
+   IL_001b: brtrue.s IL_003f
+   IL_001d: ldarga.s pause
+   IL_001f: call System.Boolean System.Nullable`1<System.Boolean>::get_HasValue()
+   IL_0024: brfalse.s IL_0035
+   IL_0026: ldloca.s V_1
+   IL_0028: ldarga.s pause
+   IL_002a: call !0 System.Nullable`1<System.Boolean>::get_Value()
+   IL_002f: call FMOD.RESULT FMOD.Studio.Bus::setPaused(System.Boolean)
+   IL_0034: pop
+   IL_0035: ldloca.s V_1
+   IL_0037: ldloca.s V_0
+   IL_0039: call FMOD.RESULT FMOD.Studio.Bus::getPaused(System.Boolean&)
+   IL_003e: pop
+   IL_003f: ldloc.0
+   IL_0040: ret

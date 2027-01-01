@@ -1,0 +1,23 @@
+On{efPIvctCO9U}: [auspicioushelper::]Celeste.Mod.auspicioushelper.TrackedCassette.CassetteMessageAdded(orig_Added,Entity,Scene)
+   IL_0000: ldarg.0
+   IL_0001: ldarg.1
+   IL_0002: call System.Void Monocle.Entity::Added(Monocle.Scene)
+   IL_0007: ldarg.0
+   IL_0008: ldsfld Monocle.BitTag Celeste.Tags::HUD
+   IL_000d: call System.Int32 Monocle.BitTag::op_Implicit(Monocle.BitTag)
+   IL_0012: ldsfld Monocle.BitTag Celeste.Tags::PauseUpdate
+   IL_0017: call System.Int32 Monocle.BitTag::op_Implicit(Monocle.BitTag)
+   IL_001c: or
+   IL_001d: call System.Void Monocle.Entity::set_Tag(System.Int32)
+   IL_0022: ldarg.0
+   IL_0023: call Monocle.PixelFontSize Celeste.ActiveFont::get_FontSize()
+   IL_0028: ldstr "UI_REMIX_UNLOCKED"
+   IL_002d: ldnull
+   IL_002e: call System.String Celeste.Dialog::Clean(System.String,Celeste.Language)
+   IL_0033: ldc.i4 900
+   IL_0038: callvirt System.String Monocle.PixelFontSize::AutoNewline(System.String,System.Int32)
+   IL_003d: stfld System.String Celeste.Cassette/UnlockedBSide::text
+   IL_0042: ldarg.0
+   IL_0043: ldc.i4 -10000
+   IL_0048: call System.Void Monocle.Entity::set_Depth(System.Int32)
+   IL_004d: ret

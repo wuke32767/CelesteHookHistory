@@ -1,0 +1,101 @@
+On{Y/l5xH1lRiI}: {UNKNOWN_DETOUR: Priority: 0}[audiohelper::]Celeste.Mod.audiohelper.Entities.AdvancedAudioReplacer.OnGetEventDescription(orig_GetEventDescription,String)
+On{JtxM4Fo7F1A}: {UNKNOWN_DETOUR: Priority: 0}[ChaosEnsues::]ChaosEnsues.Entry.Audio_GetEventDescription(orig_GetEventDescription,String)
+On{sAOKzc86U14}: [SoundRandomizer::]Celeste.Mod.SoundRandomizer.SoundRandomizerModule.Audio_GetEventDescription(orig_GetEventDescription,String)
+On{g53L9QpWrcc}: [AudioSplitter::]Celeste.Mod.AudioSplitter.Audio.AudioDuplicator+AudioDuplicatorHooks.OnAudioGetEventDescription(orig_GetEventDescription,String)
+[V_0] FMOD.Studio.EventDescription
+[V_1] FMOD.RESULT
+[V_2] System.String
+[V_3] Celeste.Mod.Logger/LogInterpolatedStringHandler`1<Celeste.Mod.LogLevelConstTypes/Warn>
+[V_4] System.Boolean
+   IL_0000: call System.Boolean Celeste.Mod.Everest/Flags::get_IsHeadless()
+   IL_0005: brfalse.s IL_0012
+   IL_0007: ldsfld System.IntPtr System.IntPtr::Zero
+   IL_000c: newobj System.Void FMOD.Studio.EventDescription::.ctor(System.IntPtr)
+   IL_0011: ret
+   IL_0012: ldloca.s V_0
+   IL_0014: initobj FMOD.Studio.EventDescription
+   IL_001a: ldarg.0
+   IL_001b: brfalse.s IL_002c
+   IL_001d: ldsfld System.Collections.Generic.Dictionary`2<System.String,FMOD.Studio.EventDescription> Celeste.Audio::cachedEventDescriptions
+   IL_0022: ldarg.0
+   IL_0023: ldloca.s V_0
+   IL_0025: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.String,FMOD.Studio.EventDescription>::TryGetValue(!0,!1&)
+   IL_002a: brfalse.s IL_002e
+   IL_002c: ldloc.0
+   IL_002d: ret
+   IL_002e: ldsfld System.Collections.Generic.Dictionary`2<System.String,FMOD.Studio.EventDescription> Celeste.Audio::cachedModEvents
+   IL_0033: ldarg.0
+   IL_0034: ldloca.s V_0
+   IL_0036: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.String,FMOD.Studio.EventDescription>::TryGetValue(!0,!1&)
+   IL_003b: brfalse.s IL_0041
+   IL_003d: ldc.i4.0
+   IL_003e: stloc.1
+   IL_003f: br.s IL_0077
+   IL_0041: ldarg.0
+   IL_0042: ldstr "guid://"
+   IL_0047: callvirt System.Boolean System.String::StartsWith(System.String)
+   IL_004c: brfalse.s IL_0069
+   IL_004e: ldsflda FMOD.Studio.System Celeste.Audio::system
+   IL_0053: ldarg.0
+   IL_0054: ldc.i4.7
+   IL_0055: call System.ReadOnlySpan`1<System.Char> System.MemoryExtensions::AsSpan(System.String,System.Int32)
+   IL_005a: call FMOD.GUID Celeste.Audio::ParseGUID(System.ReadOnlySpan`1<System.Char>)
+   IL_005f: ldloca.s V_0
+   IL_0061: call FMOD.RESULT FMOD.Studio.System::getEventByID(FMOD.GUID,FMOD.Studio.EventDescription&)
+   IL_0066: stloc.1
+   IL_0067: br.s IL_0077
+   IL_0069: ldsflda FMOD.Studio.System Celeste.Audio::system
+   IL_006e: ldarg.0
+   IL_006f: ldloca.s V_0
+   IL_0071: call FMOD.RESULT FMOD.Studio.System::getEvent(System.String,FMOD.Studio.EventDescription&)
+   IL_0076: stloc.1
+   IL_0077: ldloc.1
+   IL_0078: brtrue.s IL_0090
+   IL_007a: ldloca.s V_0
+   IL_007c: call FMOD.RESULT FMOD.Studio.EventDescription::loadSampleData()
+   IL_0081: pop
+   IL_0082: ldsfld System.Collections.Generic.Dictionary`2<System.String,FMOD.Studio.EventDescription> Celeste.Audio::cachedEventDescriptions
+   IL_0087: ldarg.0
+   IL_0088: ldloc.0
+   IL_0089: callvirt System.Void System.Collections.Generic.Dictionary`2<System.String,FMOD.Studio.EventDescription>::Add(!0,!1)
+   IL_008e: br.s IL_00ff
+   IL_0090: ldloc.1
+   IL_0091: ldc.i4.s 74
+   IL_0093: bne.un.s IL_00e2
+   IL_0095: ldarg.0
+   IL_0096: ldstr "null"
+   IL_009b: call System.Boolean System.String::op_Equality(System.String,System.String)
+   IL_00a0: brtrue.s IL_00ff
+   IL_00a2: ldarg.0
+   IL_00a3: ldstr "event:/none"
+   IL_00a8: call System.Boolean System.String::op_Equality(System.String,System.String)
+   IL_00ad: brtrue.s IL_00ff
+   IL_00af: ldstr "Audio"
+   IL_00b4: stloc.2
+   IL_00b5: ldloc.2
+   IL_00b6: ldc.i4.s 17
+   IL_00b8: ldc.i4.1
+   IL_00b9: ldloc.2
+   IL_00ba: ldloca.s V_4
+   IL_00bc: newobj System.Void Celeste.Mod.Logger/LogInterpolatedStringHandler`1<Celeste.Mod.LogLevelConstTypes/Warn>::.ctor(System.Int32,System.Int32,System.String,System.Boolean&)
+   IL_00c1: stloc.3
+   IL_00c2: ldloc.s V_4
+   IL_00c4: brfalse.s IL_00da
+   IL_00c6: ldloca.s V_3
+   IL_00c8: ldstr "Event not found: "
+   IL_00cd: call System.Void Celeste.Mod.Logger/LogInterpolatedStringHandler`1<Celeste.Mod.LogLevelConstTypes/Warn>::AppendLiteral(System.String)
+   IL_00d2: ldloca.s V_3
+   IL_00d4: ldarg.0
+   IL_00d5: call System.Void Celeste.Mod.Logger/LogInterpolatedStringHandler`1<Celeste.Mod.LogLevelConstTypes/Warn>::AppendFormatted(System.String)
+   IL_00da: ldloc.3
+   IL_00db: call System.Void Celeste.Mod.Logger::Warn(System.String,Celeste.Mod.Logger/LogInterpolatedStringHandler`1<Celeste.Mod.LogLevelConstTypes/Warn>)
+   IL_00e0: br.s IL_00ff
+   IL_00e2: ldstr "FMOD getEvent failed: "
+   IL_00e7: ldloca.s V_1
+   IL_00e9: constrained. FMOD.RESULT
+   IL_00ef: callvirt System.String System.Object::ToString()
+   IL_00f4: call System.String System.String::Concat(System.String,System.String)
+   IL_00f9: newobj System.Void System.Exception::.ctor(System.String)
+   IL_00fe: throw
+   IL_00ff: ldloc.0
+   IL_0100: ret

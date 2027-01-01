@@ -1,0 +1,151 @@
+[V_0] System.Int32
+   IL_0000: ldarg.0
+   IL_0001: ldfld System.Boolean Monocle.StateMachine::Locked
+   IL_0006: brtrue IL_0189
+   IL_000b: ldarg.0
+   IL_000c: ldfld System.Int32 Monocle.StateMachine::state
+   IL_0011: ldarg.1
+   IL_0012: beq IL_0189
+ + IL_10000: ldarg  @ [VivHelper::]VivHelper.DashPowerupManager.ForceSetStateOverrideOnPlayerDash(ILContext)
+ + IL_10001: dup @ [VivHelper::]VivHelper.DashPowerupManager.ForceSetStateOverrideOnPlayerDash(ILContext)
+ + IL_10002: ldfld System.Int32 Monocle.StateMachine::state @ [VivHelper::]VivHelper.DashPowerupManager.ForceSetStateOverrideOnPlayerDash(ILContext)
+ + IL_10003: ldarg value @ [VivHelper::]VivHelper.DashPowerupManager.ForceSetStateOverrideOnPlayerDash(ILContext)
+ + IL_10004: call System.Int32 VivHelper.DashPowerupManager::OverrideDashCheck(Monocle.StateMachine,System.Int32,System.Int32) @ [VivHelper::]VivHelper.DashPowerupManager.ForceSetStateOverrideOnPlayerDash(ILContext)
+ + IL_10005: starg value @ [VivHelper::]VivHelper.DashPowerupManager.ForceSetStateOverrideOnPlayerDash(ILContext)
+   IL_0017: ldarg.0
+   IL_0018: ldfld System.Boolean Monocle.StateMachine::Log
+   IL_001d: brfalse.s IL_0068
+   IL_001f: ldc.i4.1
+   IL_0020: newarr System.Object
+   IL_0025: dup
+   IL_0026: ldc.i4.0
+   IL_0027: ldc.i4.5
+   IL_0028: newarr System.String
+   IL_002d: dup
+   IL_002e: ldc.i4.0
+   IL_002f: ldstr "Enter State "
+   IL_0034: stelem.ref
+   IL_0035: dup
+   IL_0036: ldc.i4.1
+   IL_0037: ldarga.s value
+   IL_0039: call System.String System.Int32::ToString()
+   IL_003e: stelem.ref
+   IL_003f: dup
+   IL_0040: ldc.i4.2
+   IL_0041: ldstr " (leaving "
+   IL_0046: stelem.ref
+   IL_0047: dup
+   IL_0048: ldc.i4.3
+   IL_0049: ldarg.0
+   IL_004a: ldflda System.Int32 Monocle.StateMachine::state
+   IL_004f: call System.String System.Int32::ToString()
+   IL_0054: stelem.ref
+   IL_0055: dup
+   IL_0056: ldc.i4.4
+   IL_0057: ldstr ")"
+   IL_005c: stelem.ref
+   IL_005d: call System.String System.String::Concat(System.String[])
+   IL_0062: stelem.ref
+   IL_0063: call System.Void Monocle.Calc::Log(System.Object[])
+   IL_0068: ldarg.0
+   IL_0069: ldc.i4.1
+   IL_006a: stfld System.Boolean Monocle.StateMachine::ChangedStates
+   IL_006f: ldarg.0
+   IL_0070: ldarg.0
+   IL_0071: ldfld System.Int32 Monocle.StateMachine::state
+   IL_0076: callvirt System.Void Monocle.StateMachine::set_PreviousState(System.Int32)
+   IL_007b: ldarg.0
+   IL_007c: ldarg.1
+   IL_007d: stfld System.Int32 Monocle.StateMachine::state
+   IL_0082: ldarg.0
+   IL_0083: callvirt System.Int32 Monocle.StateMachine::get_PreviousState()
+   IL_0088: ldc.i4.m1
+   IL_0089: beq.s IL_00da
+   IL_008b: ldarg.0
+   IL_008c: ldfld System.Action[] Monocle.StateMachine::ends
+   IL_0091: ldarg.0
+   IL_0092: callvirt System.Int32 Monocle.StateMachine::get_PreviousState()
+   IL_0097: ldelem.ref
+   IL_0098: brfalse.s IL_00da
+   IL_009a: ldarg.0
+   IL_009b: ldfld System.Boolean Monocle.StateMachine::Log
+   IL_00a0: brfalse.s IL_00c8
+   IL_00a2: ldc.i4.1
+   IL_00a3: newarr System.Object
+   IL_00a8: dup
+   IL_00a9: ldc.i4.0
+   IL_00aa: ldstr "Calling End "
+   IL_00af: ldarg.0
+   IL_00b0: callvirt System.Int32 Monocle.StateMachine::get_PreviousState()
+   IL_00b5: stloc.0
+   IL_00b6: ldloca.s V_0
+   IL_00b8: call System.String System.Int32::ToString()
+   IL_00bd: call System.String System.String::Concat(System.String,System.String)
+   IL_00c2: stelem.ref
+   IL_00c3: call System.Void Monocle.Calc::Log(System.Object[])
+   IL_00c8: ldarg.0
+   IL_00c9: ldfld System.Action[] Monocle.StateMachine::ends
+   IL_00ce: ldarg.0
+   IL_00cf: callvirt System.Int32 Monocle.StateMachine::get_PreviousState()
+   IL_00d4: ldelem.ref
+   IL_00d5: callvirt System.Void System.Action::Invoke()
+   IL_00da: ldarg.0
+   IL_00db: ldfld System.Action[] Monocle.StateMachine::begins
+   IL_00e0: ldarg.0
+   IL_00e1: ldfld System.Int32 Monocle.StateMachine::state
+   IL_00e6: ldelem.ref
+   IL_00e7: brfalse.s IL_0126
+   IL_00e9: ldarg.0
+   IL_00ea: ldfld System.Boolean Monocle.StateMachine::Log
+   IL_00ef: brfalse.s IL_0114
+   IL_00f1: ldc.i4.1
+   IL_00f2: newarr System.Object
+   IL_00f7: dup
+   IL_00f8: ldc.i4.0
+   IL_00f9: ldstr "Calling Begin "
+   IL_00fe: ldarg.0
+   IL_00ff: ldflda System.Int32 Monocle.StateMachine::state
+   IL_0104: call System.String System.Int32::ToString()
+   IL_0109: call System.String System.String::Concat(System.String,System.String)
+   IL_010e: stelem.ref
+   IL_010f: call System.Void Monocle.Calc::Log(System.Object[])
+   IL_0114: ldarg.0
+   IL_0115: ldfld System.Action[] Monocle.StateMachine::begins
+   IL_011a: ldarg.0
+   IL_011b: ldfld System.Int32 Monocle.StateMachine::state
+   IL_0120: ldelem.ref
+   IL_0121: callvirt System.Void System.Action::Invoke()
+   IL_0126: ldarg.0
+   IL_0127: ldfld System.Func`1<System.Collections.IEnumerator>[] Monocle.StateMachine::coroutines
+   IL_012c: ldarg.0
+   IL_012d: ldfld System.Int32 Monocle.StateMachine::state
+   IL_0132: ldelem.ref
+   IL_0133: brfalse.s IL_017e
+   IL_0135: ldarg.0
+   IL_0136: ldfld System.Boolean Monocle.StateMachine::Log
+   IL_013b: brfalse.s IL_0160
+   IL_013d: ldc.i4.1
+   IL_013e: newarr System.Object
+   IL_0143: dup
+   IL_0144: ldc.i4.0
+   IL_0145: ldstr "Starting Coroutine "
+   IL_014a: ldarg.0
+   IL_014b: ldflda System.Int32 Monocle.StateMachine::state
+   IL_0150: call System.String System.Int32::ToString()
+   IL_0155: call System.String System.String::Concat(System.String,System.String)
+   IL_015a: stelem.ref
+   IL_015b: call System.Void Monocle.Calc::Log(System.Object[])
+   IL_0160: ldarg.0
+   IL_0161: ldfld Monocle.Coroutine Monocle.StateMachine::currentCoroutine
+   IL_0166: ldarg.0
+   IL_0167: ldfld System.Func`1<System.Collections.IEnumerator>[] Monocle.StateMachine::coroutines
+   IL_016c: ldarg.0
+   IL_016d: ldfld System.Int32 Monocle.StateMachine::state
+   IL_0172: ldelem.ref
+   IL_0173: callvirt !0 System.Func`1<System.Collections.IEnumerator>::Invoke()
+   IL_0178: callvirt System.Void Monocle.Coroutine::Replace(System.Collections.IEnumerator)
+   IL_017d: ret
+   IL_017e: ldarg.0
+   IL_017f: ldfld Monocle.Coroutine Monocle.StateMachine::currentCoroutine
+   IL_0184: callvirt System.Void Monocle.Coroutine::Cancel()
+   IL_0189: ret

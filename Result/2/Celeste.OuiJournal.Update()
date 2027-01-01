@@ -1,0 +1,129 @@
+On{Yt6VA/XWPvY}: {UNKNOWN_DETOUR: Priority: 0}[EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.Hook_JournalUpdate(orig_Update,OuiJournal)
+On{HEmelxCjYik}: [izumisQOL::]Celeste.Mod.izumisQOL.BetterJournalModule.Update(orig_Update,OuiJournal)
+   IL_0000: ldarg.0
+   IL_0001: call System.Void Monocle.Entity::Update()
+   IL_0006: ldarg.0
+   IL_0007: ldarg.0
+   IL_0008: ldfld System.Single Celeste.OuiJournal::dot
+   IL_000d: ldarg.0
+   IL_000e: ldfld System.Single Celeste.OuiJournal::dotTarget
+   IL_0013: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_0018: ldc.r4 8
+   IL_001d: mul
+   IL_001e: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
+   IL_0023: stfld System.Single Celeste.OuiJournal::dot
+   IL_0028: ldarg.0
+   IL_0029: ldarg.0
+   IL_002a: ldfld System.Single Celeste.OuiJournal::leftArrowEase
+   IL_002f: ldarg.0
+   IL_0030: ldfld System.Single Celeste.OuiJournal::dotTarget
+   IL_0035: ldc.r4 0
+   IL_003a: cgt
+   IL_003c: conv.r4
+   IL_003d: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_0042: ldc.r4 5
+   IL_0047: mul
+   IL_0048: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
+   IL_004d: ldarg.0
+   IL_004e: ldfld System.Single Celeste.OuiJournal::dotEase
+   IL_0053: mul
+   IL_0054: stfld System.Single Celeste.OuiJournal::leftArrowEase
+   IL_0059: ldarg.0
+   IL_005a: ldarg.0
+   IL_005b: ldfld System.Single Celeste.OuiJournal::rightArrowEase
+   IL_0060: ldarg.0
+   IL_0061: ldfld System.Single Celeste.OuiJournal::dotTarget
+   IL_0066: ldarg.0
+   IL_0067: ldfld System.Collections.Generic.List`1<Celeste.OuiJournalPage> Celeste.OuiJournal::Pages
+   IL_006c: callvirt System.Int32 System.Collections.Generic.List`1<Celeste.OuiJournalPage>::get_Count()
+   IL_0071: ldc.i4.1
+   IL_0072: sub
+   IL_0073: conv.r4
+   IL_0074: clt
+   IL_0076: conv.r4
+   IL_0077: call System.Single Monocle.Engine::get_DeltaTime()
+   IL_007c: ldc.r4 5
+   IL_0081: mul
+   IL_0082: call System.Single Monocle.Calc::Approach(System.Single,System.Single,System.Single)
+   IL_0087: ldarg.0
+   IL_0088: ldfld System.Single Celeste.OuiJournal::dotEase
+   IL_008d: mul
+   IL_008e: stfld System.Single Celeste.OuiJournal::rightArrowEase
+   IL_0093: ldarg.0
+   IL_0094: ldfld System.Boolean Celeste.Oui::Focused
+   IL_0099: brfalse IL_0184
+   IL_009e: ldarg.0
+   IL_009f: ldfld System.Boolean Celeste.OuiJournal::turningPage
+   IL_00a4: brtrue IL_0184
+   IL_00a9: ldarg.0
+   IL_00aa: callvirt Celeste.OuiJournalPage Celeste.OuiJournal::get_Page()
+   IL_00af: callvirt System.Void Celeste.OuiJournalPage::Update()
+   IL_00b4: ldarg.0
+   IL_00b5: ldfld System.Boolean Celeste.OuiJournal::PageTurningLocked
+   IL_00ba: brtrue IL_015e
+   IL_00bf: ldsfld Monocle.VirtualButton Celeste.Input::MenuLeft
+   IL_00c4: callvirt System.Boolean Monocle.VirtualButton::get_Pressed()
+   IL_00c9: brfalse.s IL_010a
+   IL_00cb: ldarg.0
+   IL_00cc: ldfld System.Int32 Celeste.OuiJournal::PageIndex
+   IL_00d1: ldc.i4.0
+   IL_00d2: ble.s IL_010a
+   IL_00d4: ldarg.0
+   IL_00d5: ldfld System.Int32 Celeste.OuiJournal::PageIndex
+   IL_00da: ldc.i4.1
+   IL_00db: bne.un.s IL_00ea
+   IL_00dd: ldstr "event:/ui/world_map/journal/page_cover_back"
+   IL_00e2: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String)
+   IL_00e7: pop
+   IL_00e8: br.s IL_00f5
+   IL_00ea: ldstr "event:/ui/world_map/journal/page_main_back"
+   IL_00ef: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String)
+   IL_00f4: pop
+   IL_00f5: ldarg.0
+   IL_00f6: ldarg.0
+   IL_00f7: ldc.i4.m1
+   IL_00f8: callvirt System.Collections.IEnumerator Celeste.OuiJournal::TurnPage(System.Int32)
+   IL_00fd: ldc.i4.1
+   IL_00fe: newobj System.Void Monocle.Coroutine::.ctor(System.Collections.IEnumerator,System.Boolean)
+   IL_0103: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_0108: br.s IL_015e
+   IL_010a: ldsfld Monocle.VirtualButton Celeste.Input::MenuRight
+   IL_010f: callvirt System.Boolean Monocle.VirtualButton::get_Pressed()
+   IL_0114: brfalse.s IL_015e
+   IL_0116: ldarg.0
+   IL_0117: ldfld System.Int32 Celeste.OuiJournal::PageIndex
+   IL_011c: ldarg.0
+   IL_011d: ldfld System.Collections.Generic.List`1<Celeste.OuiJournalPage> Celeste.OuiJournal::Pages
+   IL_0122: callvirt System.Int32 System.Collections.Generic.List`1<Celeste.OuiJournalPage>::get_Count()
+   IL_0127: ldc.i4.1
+   IL_0128: sub
+   IL_0129: bge.s IL_015e
+   IL_012b: ldarg.0
+   IL_012c: ldfld System.Int32 Celeste.OuiJournal::PageIndex
+   IL_0131: brtrue.s IL_0140
+   IL_0133: ldstr "event:/ui/world_map/journal/page_cover_forward"
+   IL_0138: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String)
+   IL_013d: pop
+   IL_013e: br.s IL_014b
+   IL_0140: ldstr "event:/ui/world_map/journal/page_main_forward"
+   IL_0145: call FMOD.Studio.EventInstance Celeste.Audio::Play(System.String)
+   IL_014a: pop
+   IL_014b: ldarg.0
+   IL_014c: ldarg.0
+   IL_014d: ldc.i4.1
+   IL_014e: callvirt System.Collections.IEnumerator Celeste.OuiJournal::TurnPage(System.Int32)
+   IL_0153: ldc.i4.1
+   IL_0154: newobj System.Void Monocle.Coroutine::.ctor(System.Collections.IEnumerator,System.Boolean)
+   IL_0159: call System.Void Monocle.Entity::Add(Monocle.Component)
+   IL_015e: ldarg.0
+   IL_015f: ldfld System.Boolean Celeste.OuiJournal::PageTurningLocked
+   IL_0164: brtrue.s IL_0184
+   IL_0166: ldsfld Monocle.VirtualButton Celeste.Input::MenuJournal
+   IL_016b: callvirt System.Boolean Monocle.VirtualButton::get_Pressed()
+   IL_0170: brtrue.s IL_017e
+   IL_0172: ldsfld Monocle.VirtualButton Celeste.Input::MenuCancel
+   IL_0177: callvirt System.Boolean Monocle.VirtualButton::get_Pressed()
+   IL_017c: brfalse.s IL_0184
+   IL_017e: ldarg.0
+   IL_017f: callvirt System.Void Celeste.OuiJournal::Close()
+   IL_0184: ret
