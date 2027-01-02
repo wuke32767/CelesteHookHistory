@@ -41,11 +41,11 @@ IL: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.modMapSearch(ILContext)
    IL_001a: callvirt System.Void Celeste.TextMenu::set_BatchMode(System.Boolean)
    IL_001f: ldarg.0
    IL_0020: ldfld System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt> Celeste.Mod.UI.OuiMapSearch::items
-   IL_0025: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt>::GetEnumerator()
+   IL_0025: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt>::GetEnumerator()
    IL_002a: stloc.s V_8
    IL_002c: br.s IL_004f
    IL_002e: ldloca.s V_8
-   IL_0030: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.TextMenuExt/IItemExt>::get_Current()
+   IL_0030: call T System.Collections.Generic.List`1/Enumerator<Celeste.TextMenuExt/IItemExt>::get_Current()
    IL_0035: castclass Celeste.TextMenu/Item
    IL_003a: stloc.s V_9
    IL_003c: ldarg.0
@@ -85,8 +85,8 @@ IL: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.modMapSearch(ILContext)
    IL_009f: newobj System.Void System.Func`2<System.String,System.String>::.ctor(System.Object,System.IntPtr)
    IL_00a4: dup
    IL_00a5: stsfld System.Func`2<System.String,System.String> Celeste.Mod.UI.OuiMapSearch/<>c::<>9__29_0
-   IL_00aa: call System.Collections.Generic.IEnumerable`1<!!1> System.Linq.Enumerable::Select<System.String,System.String>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,!!1>)
-   IL_00af: call !!0[] System.Linq.Enumerable::ToArray<System.String>(System.Collections.Generic.IEnumerable`1<!!0>)
+   IL_00aa: call System.Collections.Generic.IEnumerable`1<TResult> System.Linq.Enumerable::Select<System.String,System.String>(System.Collections.Generic.IEnumerable`1<TSource>,System.Func`2<TSource,TResult>)
+   IL_00af: call TSource[] System.Linq.Enumerable::ToArray<System.String>(System.Collections.Generic.IEnumerable`1<TSource>)
    IL_00b4: stloc.s V_4
    IL_00b6: ldc.i4.0
    IL_00b7: stloc.s V_5
@@ -221,17 +221,17 @@ IL: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.modMapSearch(ILContext)
    IL_01df: newobj System.Void System.Collections.Generic.List`1<System.String>::.ctor()
    IL_01e4: dup
    IL_01e5: ldloc.s V_15
-   IL_01e7: callvirt System.Void System.Collections.Generic.List`1<System.String>::Add(!0)
+   IL_01e7: callvirt System.Void System.Collections.Generic.List`1<System.String>::Add(T)
    IL_01ec: dup
    IL_01ed: ldloc.3
-   IL_01ee: callvirt System.Void System.Collections.Generic.List`1<System.String>::Add(!0)
+   IL_01ee: callvirt System.Void System.Collections.Generic.List`1<System.String>::Add(T)
    IL_01f3: dup
    IL_01f4: ldloc.s V_14
-   IL_01f6: callvirt System.Void System.Collections.Generic.List`1<System.String>::Add(!0)
+   IL_01f6: callvirt System.Void System.Collections.Generic.List`1<System.String>::Add(T)
    IL_01fb: dup
    IL_01fc: ldloc.s V_14
    IL_01fe: call System.String Celeste.Dialog::CleanLevelSet(System.String)
-   IL_0203: callvirt System.Void System.Collections.Generic.List`1<System.String>::Add(!0)
+   IL_0203: callvirt System.Void System.Collections.Generic.List`1<System.String>::Add(T)
    IL_0208: ldsfld System.Func`2<System.String,System.String> Celeste.Mod.UI.OuiMapSearch/<>c::<>9__29_1
    IL_020d: dup
    IL_020e: brtrue.s IL_0227
@@ -241,11 +241,11 @@ IL: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.modMapSearch(ILContext)
    IL_021c: newobj System.Void System.Func`2<System.String,System.String>::.ctor(System.Object,System.IntPtr)
    IL_0221: dup
    IL_0222: stsfld System.Func`2<System.String,System.String> Celeste.Mod.UI.OuiMapSearch/<>c::<>9__29_1
-   IL_0227: call System.Collections.Generic.IEnumerable`1<!!1> System.Linq.Enumerable::Select<System.String,System.String>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,!!1>)
-   IL_022c: call System.Collections.Generic.List`1<!!0> System.Linq.Enumerable::ToList<System.String>(System.Collections.Generic.IEnumerable`1<!!0>)
+   IL_0227: call System.Collections.Generic.IEnumerable`1<TResult> System.Linq.Enumerable::Select<System.String,System.String>(System.Collections.Generic.IEnumerable`1<TSource>,System.Func`2<TSource,TResult>)
+   IL_022c: call System.Collections.Generic.List`1<TSource> System.Linq.Enumerable::ToList<System.String>(System.Collections.Generic.IEnumerable`1<TSource>)
    IL_0231: stloc.s V_16
    IL_0233: ldloc.s V_4
-   IL_0235: call System.Collections.Generic.List`1<!!0> System.Linq.Enumerable::ToList<System.String>(System.Collections.Generic.IEnumerable`1<!!0>)
+   IL_0235: call System.Collections.Generic.List`1<TSource> System.Linq.Enumerable::ToList<System.String>(System.Collections.Generic.IEnumerable`1<TSource>)
    IL_023a: stloc.s V_17
    IL_023c: ldloc.s V_4
    IL_023e: stloc.s V_19
@@ -263,12 +263,12 @@ IL: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.modMapSearch(ILContext)
    IL_025a: ldloc.s V_21
    IL_025c: ldftn System.Boolean Celeste.Mod.UI.OuiMapSearch/<>c__DisplayClass29_1::<ReloadItems>b__4(System.String)
    IL_0262: newobj System.Void System.Func`2<System.String,System.Boolean>::.ctor(System.Object,System.IntPtr)
-   IL_0267: call System.Boolean System.Linq.Enumerable::Any<System.String>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,System.Boolean>)
+   IL_0267: call System.Boolean System.Linq.Enumerable::Any<System.String>(System.Collections.Generic.IEnumerable`1<TSource>,System.Func`2<TSource,System.Boolean>)
    IL_026c: brfalse.s IL_027d
    IL_026e: ldloc.s V_17
    IL_0270: ldloc.s V_21
    IL_0272: ldfld System.String Celeste.Mod.UI.OuiMapSearch/<>c__DisplayClass29_1::hunk
-   IL_0277: callvirt System.Boolean System.Collections.Generic.List`1<System.String>::Remove(!0)
+   IL_0277: callvirt System.Boolean System.Collections.Generic.List`1<System.String>::Remove(T)
    IL_027c: pop
    IL_027d: ldloc.s V_20
    IL_027f: ldc.i4.1
@@ -349,7 +349,7 @@ IL: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.modMapSearch(ILContext)
    IL_0361: ldfld System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt> Celeste.Mod.UI.OuiMapSearch::items
    IL_0366: ldc.i4.0
    IL_0367: ldsfld Celeste.TextMenuExt/SubHeaderExt Celeste.Mod.UI.OuiMapSearch::perfectMatchHeader
-   IL_036c: callvirt System.Void System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt>::Insert(System.Int32,!0)
+   IL_036c: callvirt System.Void System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt>::Insert(System.Int32,T)
    IL_0371: ldc.i4.1
    IL_0372: stloc.s V_5
    IL_0374: ldarg.0
@@ -367,7 +367,7 @@ IL: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.modMapSearch(ILContext)
    IL_039b: ldfld System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt> Celeste.Mod.UI.OuiMapSearch::items
    IL_03a0: ldc.i4.1
    IL_03a1: ldloc.s V_18
-   IL_03a3: callvirt System.Void System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt>::Insert(System.Int32,!0)
+   IL_03a3: callvirt System.Void System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt>::Insert(System.Int32,T)
    IL_03a8: ldarg.0
    IL_03a9: ldfld System.Int32 Celeste.Mod.UI.OuiMapSearch::matchCount
    IL_03ae: ldc.i4.1
@@ -404,7 +404,7 @@ IL: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.modMapSearch(ILContext)
    IL_0407: ldfld System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt> Celeste.Mod.UI.OuiMapSearch::items
    IL_040c: ldc.i4.1
    IL_040d: ldloc.s V_22
-   IL_040f: callvirt System.Void System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt>::Insert(System.Int32,!0)
+   IL_040f: callvirt System.Void System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt>::Insert(System.Int32,T)
    IL_0414: br IL_04b3
    IL_0419: ldloc.0
    IL_041a: ldloc.s V_14
@@ -440,7 +440,7 @@ IL: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.modMapSearch(ILContext)
    IL_0474: ldarg.0
    IL_0475: ldfld System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt> Celeste.Mod.UI.OuiMapSearch::items
    IL_047a: ldloc.s V_23
-   IL_047c: callvirt System.Void System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt>::Add(!0)
+   IL_047c: callvirt System.Void System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt>::Add(T)
    IL_0481: ldarg.0
    IL_0482: ldfld Celeste.Mod.UI.OuiMapSearch/SearchMenu Celeste.Mod.UI.OuiMapSearch::menu
    IL_0487: ldfld Celeste.TextMenu Celeste.Mod.UI.OuiMapSearch/SearchMenu::rightMenu
@@ -454,7 +454,7 @@ IL: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.modMapSearch(ILContext)
    IL_04a6: ldarg.0
    IL_04a7: ldfld System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt> Celeste.Mod.UI.OuiMapSearch::items
    IL_04ac: ldloc.s V_18
-   IL_04ae: callvirt System.Void System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt>::Add(!0)
+   IL_04ae: callvirt System.Void System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt>::Add(T)
    IL_04b3: ldloc.s V_12
    IL_04b5: ldc.i4.1
    IL_04b6: add
@@ -515,7 +515,7 @@ IL: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.modMapSearch(ILContext)
    IL_055d: ldarg.0
    IL_055e: ldfld System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt> Celeste.Mod.UI.OuiMapSearch::items
    IL_0563: ldloc.s V_24
-   IL_0565: callvirt !0 System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt>::get_Item(System.Int32)
+   IL_0565: callvirt T System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt>::get_Item(System.Int32)
    IL_056a: callvirt System.Collections.IEnumerator Celeste.Mod.UI.OuiMapSearch::FadeIn(System.Int32,System.Single,Celeste.TextMenuExt/IItemExt)
    IL_056f: ldc.i4.1
    IL_0570: newobj System.Void Monocle.Coroutine::.ctor(System.Collections.IEnumerator,System.Boolean)
@@ -560,11 +560,11 @@ IL: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.modMapSearch(ILContext)
    IL_05f2: stfld System.Boolean Celeste.Mod.UI.OuiMapSearch::quickMatched
    IL_05f7: ldarg.0
    IL_05f8: ldfld System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt> Celeste.Mod.UI.OuiMapSearch::items
-   IL_05fd: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt>::GetEnumerator()
+   IL_05fd: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.TextMenuExt/IItemExt>::GetEnumerator()
    IL_0602: stloc.s V_8
    IL_0604: br.s IL_061d
    IL_0606: ldloca.s V_8
-   IL_0608: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.TextMenuExt/IItemExt>::get_Current()
+   IL_0608: call T System.Collections.Generic.List`1/Enumerator<Celeste.TextMenuExt/IItemExt>::get_Current()
    IL_060d: castclass Celeste.TextMenu/Item
    IL_0612: ldarg.0
    IL_0613: callvirt System.Boolean Celeste.Mod.UI.OuiMapSearch::get_Searching()

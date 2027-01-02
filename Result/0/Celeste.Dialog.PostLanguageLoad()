@@ -6,9 +6,9 @@ On{COYLKzltqaI}: [AudioSplitter::]Celeste.Mod.AudioSplitter.Hooks.MultiLanguageF
 [V_4] System.Collections.Generic.Dictionary`2/Enumerator<System.String,Celeste.Language>
 [V_5] System.Collections.Generic.KeyValuePair`2<System.String,Celeste.Language>
    IL_0000: ldsfld System.Collections.Generic.Dictionary`2<System.String,Celeste.Language> Celeste.Dialog::Languages
-   IL_0005: callvirt System.Collections.Generic.Dictionary`2/ValueCollection<!0,!1> System.Collections.Generic.Dictionary`2<System.String,Celeste.Language>::get_Values()
-   IL_000a: call System.Collections.Generic.IEnumerable`1<!!0> System.Linq.Enumerable::Distinct<Celeste.Language>(System.Collections.Generic.IEnumerable`1<!!0>)
-   IL_000f: call !!0[] System.Linq.Enumerable::ToArray<Celeste.Language>(System.Collections.Generic.IEnumerable`1<!!0>)
+   IL_0005: callvirt System.Collections.Generic.Dictionary`2/ValueCollection<TKey,TValue> System.Collections.Generic.Dictionary`2<System.String,Celeste.Language>::get_Values()
+   IL_000a: call System.Collections.Generic.IEnumerable`1<TSource> System.Linq.Enumerable::Distinct<Celeste.Language>(System.Collections.Generic.IEnumerable`1<TSource>)
+   IL_000f: call TSource[] System.Linq.Enumerable::ToArray<Celeste.Language>(System.Collections.Generic.IEnumerable`1<TSource>)
    IL_0014: ldsfld System.Collections.Generic.Dictionary`2<System.String,Celeste.Language> Celeste.Dialog::Languages
    IL_0019: callvirt System.Void System.Collections.Generic.Dictionary`2<System.String,Celeste.Language>::Clear()
    IL_001e: stloc.1
@@ -93,7 +93,7 @@ On{COYLKzltqaI}: [AudioSplitter::]Celeste.Mod.AudioSplitter.Hooks.MultiLanguageF
    IL_010f: ldloc.3
    IL_0110: ldfld System.String Celeste.Language::Id
    IL_0115: ldloc.3
-   IL_0116: callvirt System.Void System.Collections.Generic.Dictionary`2<System.String,Celeste.Language>::set_Item(!0,!1)
+   IL_0116: callvirt System.Void System.Collections.Generic.Dictionary`2<System.String,Celeste.Language>::set_Item(TKey,TValue)
    IL_011b: ldloc.3
    IL_011c: ldfld System.String Celeste.Language::Id
    IL_0121: ldstr "english"
@@ -114,11 +114,11 @@ On{COYLKzltqaI}: [AudioSplitter::]Celeste.Mod.AudioSplitter.Hooks.MultiLanguageF
    IL_0141: newobj System.Void System.Collections.Generic.List`1<Celeste.Language>::.ctor()
    IL_0146: stsfld System.Collections.Generic.List`1<Celeste.Language> Celeste.Dialog::OrderedLanguages
    IL_014b: ldsfld System.Collections.Generic.Dictionary`2<System.String,Celeste.Language> Celeste.Dialog::Languages
-   IL_0150: callvirt System.Collections.Generic.Dictionary`2/Enumerator<!0,!1> System.Collections.Generic.Dictionary`2<System.String,Celeste.Language>::GetEnumerator()
+   IL_0150: callvirt System.Collections.Generic.Dictionary`2/Enumerator<TKey,TValue> System.Collections.Generic.Dictionary`2<System.String,Celeste.Language>::GetEnumerator()
    IL_0155: stloc.s V_4
    IL_0157: br.s IL_0173
    IL_0159: ldloca.s V_4
-   IL_015b: call System.Collections.Generic.KeyValuePair`2<!0,!1> System.Collections.Generic.Dictionary`2/Enumerator<System.String,Celeste.Language>::get_Current()
+   IL_015b: call System.Collections.Generic.KeyValuePair`2<TKey,TValue> System.Collections.Generic.Dictionary`2/Enumerator<System.String,Celeste.Language>::get_Current()
    IL_0160: stloc.s V_5
    IL_0162: ldsfld System.Collections.Generic.List`1<Celeste.Language> Celeste.Dialog::OrderedLanguages
    IL_0167: ldloca.s V_5

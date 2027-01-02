@@ -25,11 +25,11 @@ On{vUQw0nYEE5I}: [CelesteTAS-EverestInterop::]TAS.EverestInterop.CommonBaselineF
    IL_0015: stloc.0
    IL_0016: ldarg.0
    IL_0017: ldfld System.Collections.Generic.List`1<Monocle.PixelFontSize> Monocle.PixelFont::Sizes
-   IL_001c: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.PixelFontSize>::GetEnumerator()
+   IL_001c: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Monocle.PixelFontSize>::GetEnumerator()
    IL_0021: stloc.3
    IL_0022: br.s IL_0040
    IL_0024: ldloca.s V_3
-   IL_0026: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.PixelFontSize>::get_Current()
+   IL_0026: call T System.Collections.Generic.List`1/Enumerator<Monocle.PixelFontSize>::get_Current()
    IL_002b: stloc.s V_4
    IL_002d: ldloc.s V_4
    IL_002f: ldfld System.Single Monocle.PixelFontSize::Size
@@ -73,7 +73,7 @@ On{vUQw0nYEE5I}: [CelesteTAS-EverestInterop::]TAS.EverestInterop.CommonBaselineF
    IL_00a5: ldarg.3
    IL_00a6: ldloc.s V_8
    IL_00a8: callvirt Monocle.MTexture Monocle.Atlas::get_Item(System.String)
-   IL_00ad: callvirt System.Void System.Collections.Generic.List`1<Monocle.MTexture>::Add(!0)
+   IL_00ad: callvirt System.Void System.Collections.Generic.List`1<Monocle.MTexture>::Add(T)
    IL_00b2: br.s IL_00f3
    IL_00b4: ldarg.1
    IL_00b5: call System.String System.IO.Path::GetDirectoryName(System.String)
@@ -89,11 +89,11 @@ On{vUQw0nYEE5I}: [CelesteTAS-EverestInterop::]TAS.EverestInterop.CommonBaselineF
    IL_00d9: ldloc.1
    IL_00da: ldloc.s V_9
    IL_00dc: newobj System.Void Monocle.MTexture::.ctor(Monocle.VirtualTexture)
-   IL_00e1: callvirt System.Void System.Collections.Generic.List`1<Monocle.MTexture>::Add(!0)
+   IL_00e1: callvirt System.Void System.Collections.Generic.List`1<Monocle.MTexture>::Add(T)
    IL_00e6: ldarg.0
    IL_00e7: ldfld System.Collections.Generic.List`1<Monocle.VirtualTexture> Monocle.PixelFont::managedTextures
    IL_00ec: ldloc.s V_9
-   IL_00ee: callvirt System.Void System.Collections.Generic.List`1<Monocle.VirtualTexture>::Add(!0)
+   IL_00ee: callvirt System.Void System.Collections.Generic.List`1<Monocle.VirtualTexture>::Add(T)
    IL_00f3: ldloc.s V_6
    IL_00f5: callvirt System.Boolean System.Collections.IEnumerator::MoveNext()
    IL_00fa: brtrue IL_0076
@@ -152,7 +152,7 @@ On{vUQw0nYEE5I}: [CelesteTAS-EverestInterop::]TAS.EverestInterop.CommonBaselineF
    IL_019f: ldloc.s V_12
    IL_01a1: ldloc.1
    IL_01a2: ldloc.s V_13
-   IL_01a4: callvirt !0 System.Collections.Generic.List`1<Monocle.MTexture>::get_Item(System.Int32)
+   IL_01a4: callvirt T System.Collections.Generic.List`1<Monocle.MTexture>::get_Item(System.Int32)
    IL_01a9: ldloc.s V_11
    IL_01ab: newobj System.Void Monocle.PixelFontCharacter::.ctor(System.Int32,Monocle.MTexture,System.Xml.XmlElement)
    IL_01b0: callvirt System.Void System.Collections.Generic.Dictionary`2<System.Int32,Monocle.PixelFontCharacter>::Add(!0,!1)
@@ -220,7 +220,7 @@ On{vUQw0nYEE5I}: [CelesteTAS-EverestInterop::]TAS.EverestInterop.CommonBaselineF
    IL_026f: ldarg.0
    IL_0270: ldfld System.Collections.Generic.List`1<Monocle.PixelFontSize> Monocle.PixelFont::Sizes
    IL_0275: ldloc.2
-   IL_0276: callvirt System.Void System.Collections.Generic.List`1<Monocle.PixelFontSize>::Add(!0)
+   IL_0276: callvirt System.Void System.Collections.Generic.List`1<Monocle.PixelFontSize>::Add(T)
    IL_027b: ldarg.0
    IL_027c: ldfld System.Collections.Generic.List`1<Monocle.PixelFontSize> Monocle.PixelFont::Sizes
    IL_0281: ldsfld System.Comparison`1<Monocle.PixelFontSize> Monocle.PixelFont/<>c::<>9__5_0
@@ -232,7 +232,7 @@ On{vUQw0nYEE5I}: [CelesteTAS-EverestInterop::]TAS.EverestInterop.CommonBaselineF
    IL_0295: newobj System.Void System.Comparison`1<Monocle.PixelFontSize>::.ctor(System.Object,System.IntPtr)
    IL_029a: dup
    IL_029b: stsfld System.Comparison`1<Monocle.PixelFontSize> Monocle.PixelFont/<>c::<>9__5_0
-   IL_02a0: callvirt System.Void System.Collections.Generic.List`1<Monocle.PixelFontSize>::Sort(System.Comparison`1<!0>)
+   IL_02a0: callvirt System.Void System.Collections.Generic.List`1<Monocle.PixelFontSize>::Sort(System.Comparison`1<T>)
    IL_02a5: ldloc.2
    IL_02a6: ret
    IL_02a7: ldloc.s V_5

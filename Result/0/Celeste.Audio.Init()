@@ -134,11 +134,11 @@ On{+AswyLi8AWQ}: [AudioSplitter::]Celeste.Mod.AudioSplitter.Module.AudioSplitter
    IL_01bb: stsfld FMOD.Studio.Bank Celeste.Audio/Banks::DlcSfxs
    IL_01c0: ldsfld System.Collections.Generic.Dictionary`2<System.String,FMOD.Studio.Bank> Celeste.Audio/Banks::Banks
    IL_01c5: callvirt System.Collections.Generic.Dictionary`2/ValueCollection<!0,!1> System.Collections.Generic.Dictionary`2<System.String,FMOD.Studio.Bank>::get_Values()
-   IL_01ca: callvirt System.Collections.Generic.Dictionary`2/ValueCollection/Enumerator<!0,!1> System.Collections.Generic.Dictionary`2/ValueCollection<System.String,FMOD.Studio.Bank>::GetEnumerator()
+   IL_01ca: callvirt System.Collections.Generic.Dictionary`2/ValueCollection/Enumerator<TKey,TValue> System.Collections.Generic.Dictionary`2/ValueCollection<System.String,FMOD.Studio.Bank>::GetEnumerator()
    IL_01cf: stloc.s V_4
    IL_01d1: br IL_0250
    IL_01d6: ldloca.s V_4
-   IL_01d8: call !1 System.Collections.Generic.Dictionary`2/ValueCollection/Enumerator<System.String,FMOD.Studio.Bank>::get_Current()
+   IL_01d8: call TValue System.Collections.Generic.Dictionary`2/ValueCollection/Enumerator<System.String,FMOD.Studio.Bank>::get_Current()
    IL_01dd: stloc.s V_5
    IL_01df: ldloca.s V_5
    IL_01e1: ldloca.s V_6
@@ -211,7 +211,7 @@ On{+AswyLi8AWQ}: [AudioSplitter::]Celeste.Mod.AudioSplitter.Module.AudioSplitter
    IL_029d: newobj System.Void System.Func`2<Celeste.Mod.ModAsset,System.Boolean>::.ctor(System.Object,System.IntPtr)
    IL_02a2: dup
    IL_02a3: stsfld System.Func`2<Celeste.Mod.ModAsset,System.Boolean> Celeste.Audio/<>c::<>9__19_0
-   IL_02a8: call System.Collections.Generic.IEnumerable`1<!!0> System.Linq.Enumerable::Where<Celeste.Mod.ModAsset>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,System.Boolean>)
+   IL_02a8: call System.Collections.Generic.IEnumerable`1<TSource> System.Linq.Enumerable::Where<Celeste.Mod.ModAsset>(System.Collections.Generic.IEnumerable`1<TSource>,System.Func`2<TSource,System.Boolean>)
    IL_02ad: callvirt System.Collections.Generic.IEnumerator`1<!0> System.Collections.Generic.IEnumerable`1<Celeste.Mod.ModAsset>::GetEnumerator()
    IL_02b2: stloc.s V_14
    IL_02b4: br.s IL_02da

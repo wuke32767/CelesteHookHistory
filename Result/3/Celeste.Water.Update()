@@ -14,14 +14,14 @@ IL: [SelfishHelper::]Celeste.Mod.SelfishHelper.Entities.WaterBlock+Hooks.Water_U
    IL_0001: call System.Void Monocle.Entity::Update()
    IL_0006: ldarg.0
    IL_0007: ldfld System.Collections.Generic.List`1<Celeste.Water/Surface> Celeste.Water::Surfaces
-   IL_000c: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.Water/Surface>::GetEnumerator()
+   IL_000c: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.Water/Surface>::GetEnumerator()
    IL_0011: stloc.0
  + IL_10000: ldarg  @ [SelfishHelper::]Celeste.Mod.SelfishHelper.Entities.WaterBlock+Hooks.Water_Update(ILContext)
  + IL_10001: call System.Boolean Celeste.Mod.SelfishHelper.Entities.WaterBlock/Hooks::WaterBlockCheck(Celeste.Water) @ [SelfishHelper::]Celeste.Mod.SelfishHelper.Entities.WaterBlock+Hooks.Water_Update(ILContext)
  + IL_10002: brtrue IL_0039 @ [SelfishHelper::]Celeste.Mod.SelfishHelper.Entities.WaterBlock+Hooks.Water_Update(ILContext)
    IL_0012: br.s IL_0020
    IL_0014: ldloca.s V_0
-   IL_0016: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.Water/Surface>::get_Current()
+   IL_0016: call T System.Collections.Generic.List`1/Enumerator<Celeste.Water/Surface>::get_Current()
    IL_001b: callvirt System.Void Celeste.Water/Surface::Update()
    IL_0020: ldloca.s V_0
    IL_0022: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.Water/Surface>::MoveNext()
@@ -35,11 +35,11 @@ IL: [SelfishHelper::]Celeste.Mod.SelfishHelper.Entities.WaterBlock+Hooks.Water_U
    IL_003a: call Monocle.Scene Monocle.Entity::get_Scene()
    IL_003f: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
    IL_0044: callvirt System.Collections.Generic.List`1<Monocle.Component> Monocle.Tracker::GetComponents<Celeste.WaterInteraction>()
-   IL_0049: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
+   IL_0049: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
    IL_004e: stloc.1
    IL_004f: br IL_02af
    IL_0054: ldloca.s V_1
-   IL_0056: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Component>::get_Current()
+   IL_0056: call T System.Collections.Generic.List`1/Enumerator<Monocle.Component>::get_Current()
    IL_005b: castclass Celeste.WaterInteraction
    IL_0060: stloc.2
    IL_0061: ldloc V_2

@@ -54,11 +54,11 @@
    IL_007e: initobj Microsoft.Xna.Framework.Rectangle
    IL_0084: ldarg.1
    IL_0085: ldfld System.Collections.Generic.Dictionary`2<System.String,System.Object> Celeste.BinaryPacker/Element::Attributes
-   IL_008a: callvirt System.Collections.Generic.Dictionary`2/Enumerator<!0,!1> System.Collections.Generic.Dictionary`2<System.String,System.Object>::GetEnumerator()
+   IL_008a: callvirt System.Collections.Generic.Dictionary`2/Enumerator<TKey,TValue> System.Collections.Generic.Dictionary`2<System.String,System.Object>::GetEnumerator()
    IL_008f: stloc.0
    IL_0090: br IL_06f8
    IL_0095: ldloca.s V_0
-   IL_0097: call System.Collections.Generic.KeyValuePair`2<!0,!1> System.Collections.Generic.Dictionary`2/Enumerator<System.String,System.Object>::get_Current()
+   IL_0097: call System.Collections.Generic.KeyValuePair`2<TKey,TValue> System.Collections.Generic.Dictionary`2/Enumerator<System.String,System.Object>::get_Current()
    IL_009c: stloc.1
    IL_009d: ldloca.s V_1
    IL_009f: call !0 System.Collections.Generic.KeyValuePair`2<System.String,System.Object>::get_Key()
@@ -500,11 +500,11 @@
    IL_0746: stfld System.Collections.Generic.List`1<Celeste.DecalData> Celeste.LevelData::FgDecals
    IL_074b: ldarg.1
    IL_074c: ldfld System.Collections.Generic.List`1<Celeste.BinaryPacker/Element> Celeste.BinaryPacker/Element::Children
-   IL_0751: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.BinaryPacker/Element>::GetEnumerator()
+   IL_0751: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.BinaryPacker/Element>::GetEnumerator()
    IL_0756: stloc.s V_7
    IL_0758: br IL_0d48
    IL_075d: ldloca.s V_7
-   IL_075f: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.BinaryPacker/Element>::get_Current()
+   IL_075f: call T System.Collections.Generic.List`1/Enumerator<Celeste.BinaryPacker/Element>::get_Current()
    IL_0764: stloc.s V_8
    IL_0766: ldloc.s V_8
    IL_0768: ldfld System.String Celeste.BinaryPacker/Element::Name
@@ -516,11 +516,11 @@
    IL_0783: brfalse IL_0d48
    IL_0788: ldloc.s V_8
    IL_078a: ldfld System.Collections.Generic.List`1<Celeste.BinaryPacker/Element> Celeste.BinaryPacker/Element::Children
-   IL_078f: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.BinaryPacker/Element>::GetEnumerator()
+   IL_078f: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.BinaryPacker/Element>::GetEnumerator()
    IL_0794: stloc.s V_9
    IL_0796: br IL_08d8
    IL_079b: ldloca.s V_9
-   IL_079d: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.BinaryPacker/Element>::get_Current()
+   IL_079d: call T System.Collections.Generic.List`1/Enumerator<Celeste.BinaryPacker/Element>::get_Current()
    IL_07a2: stloc.s V_10
    IL_07a4: ldloc.s V_10
    IL_07a6: ldfld System.String Celeste.BinaryPacker/Element::Name
@@ -542,7 +542,7 @@
    IL_07c9: ldloc.s V_10
    IL_07cb: ldfld System.Collections.Generic.Dictionary`2<System.String,System.Object> Celeste.BinaryPacker/Element::Attributes
    IL_07d0: ldstr "x"
-   IL_07d5: callvirt !1 System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(!0)
+   IL_07d5: callvirt TValue System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(TKey)
    IL_07da: call System.Globalization.CultureInfo System.Globalization.CultureInfo::get_InvariantCulture()
    IL_07df: call System.Single System.Convert::ToSingle(System.Object,System.IFormatProvider)
    IL_07e4: add
@@ -553,7 +553,7 @@
    IL_07f1: ldloc.s V_10
    IL_07f3: ldfld System.Collections.Generic.Dictionary`2<System.String,System.Object> Celeste.BinaryPacker/Element::Attributes
    IL_07f8: ldstr "y"
-   IL_07fd: callvirt !1 System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(!0)
+   IL_07fd: callvirt TValue System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(TKey)
    IL_0802: call System.Globalization.CultureInfo System.Globalization.CultureInfo::get_InvariantCulture()
    IL_0807: call System.Single System.Convert::ToSingle(System.Object,System.IFormatProvider)
    IL_080c: add
@@ -564,7 +564,7 @@
    IL_081b: ldloc V_14
    IL_081f: callvirt System.Void Celeste.LevelData::CheckForDefaultSpawn(Celeste.BinaryPacker/Element,Microsoft.Xna.Framework.Vector2)
    IL_0824: ldloc V_14
-   IL_0828: callvirt System.Void System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::Add(!0)
+   IL_0828: callvirt System.Void System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::Add(T)
    IL_082d: br IL_08b2
    IL_0832: ldloc.s V_10
    IL_0834: nop
@@ -619,7 +619,7 @@
    IL_08cb: ldarg.0
    IL_08cc: ldloc.s V_10
    IL_08ce: callvirt Celeste.EntityData Celeste.LevelData::CreateEntityData(Celeste.BinaryPacker/Element)
-   IL_08d3: callvirt System.Void System.Collections.Generic.List`1<Celeste.EntityData>::Add(!0)
+   IL_08d3: callvirt System.Void System.Collections.Generic.List`1<Celeste.EntityData>::Add(T)
    IL_08d8: ldloca.s V_9
    IL_08da: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.BinaryPacker/Element>::MoveNext()
    IL_08df: brtrue IL_079b
@@ -638,18 +638,18 @@
    IL_0911: brfalse IL_0d48
    IL_0916: ldloc.s V_8
    IL_0918: ldfld System.Collections.Generic.List`1<Celeste.BinaryPacker/Element> Celeste.BinaryPacker/Element::Children
-   IL_091d: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.BinaryPacker/Element>::GetEnumerator()
+   IL_091d: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.BinaryPacker/Element>::GetEnumerator()
    IL_0922: stloc.s V_9
    IL_0924: br.s IL_0942
    IL_0926: ldloca.s V_9
-   IL_0928: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.BinaryPacker/Element>::get_Current()
+   IL_0928: call T System.Collections.Generic.List`1/Enumerator<Celeste.BinaryPacker/Element>::get_Current()
    IL_092d: stloc.s V_11
    IL_092f: ldarg.0
    IL_0930: ldfld System.Collections.Generic.List`1<Celeste.EntityData> Celeste.LevelData::Triggers
    IL_0935: ldarg.0
    IL_0936: ldloc.s V_11
    IL_0938: callvirt Celeste.EntityData Celeste.LevelData::CreateEntityData(Celeste.BinaryPacker/Element)
-   IL_093d: callvirt System.Void System.Collections.Generic.List`1<Celeste.EntityData>::Add(!0)
+   IL_093d: callvirt System.Void System.Collections.Generic.List`1<Celeste.EntityData>::Add(T)
    IL_0942: ldloca.s V_9
    IL_0944: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.BinaryPacker/Element>::MoveNext()
    IL_0949: brtrue.s IL_0926
@@ -668,11 +668,11 @@
    IL_097b: brfalse IL_0d48
    IL_0980: ldloc.s V_8
    IL_0982: ldfld System.Collections.Generic.List`1<Celeste.BinaryPacker/Element> Celeste.BinaryPacker/Element::Children
-   IL_0987: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.BinaryPacker/Element>::GetEnumerator()
+   IL_0987: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.BinaryPacker/Element>::GetEnumerator()
    IL_098c: stloc.s V_9
    IL_098e: br IL_0ac4
    IL_0993: ldloca.s V_9
-   IL_0995: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.BinaryPacker/Element>::get_Current()
+   IL_0995: call T System.Collections.Generic.List`1/Enumerator<Celeste.BinaryPacker/Element>::get_Current()
    IL_099a: stloc.s V_12
    IL_099c: ldarg.0
    IL_099d: ldfld System.Collections.Generic.List`1<Celeste.DecalData> Celeste.LevelData::BgDecals
@@ -681,13 +681,13 @@
    IL_09a8: ldloc.s V_12
    IL_09aa: ldfld System.Collections.Generic.Dictionary`2<System.String,System.Object> Celeste.BinaryPacker/Element::Attributes
    IL_09af: ldstr "x"
-   IL_09b4: callvirt !1 System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(!0)
+   IL_09b4: callvirt TValue System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(TKey)
    IL_09b9: call System.Globalization.CultureInfo System.Globalization.CultureInfo::get_InvariantCulture()
    IL_09be: call System.Single System.Convert::ToSingle(System.Object,System.IFormatProvider)
    IL_09c3: ldloc.s V_12
    IL_09c5: ldfld System.Collections.Generic.Dictionary`2<System.String,System.Object> Celeste.BinaryPacker/Element::Attributes
    IL_09ca: ldstr "y"
-   IL_09cf: callvirt !1 System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(!0)
+   IL_09cf: callvirt TValue System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(TKey)
    IL_09d4: call System.Globalization.CultureInfo System.Globalization.CultureInfo::get_InvariantCulture()
    IL_09d9: call System.Single System.Convert::ToSingle(System.Object,System.IFormatProvider)
    IL_09de: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
@@ -696,13 +696,13 @@
    IL_09e9: ldloc.s V_12
    IL_09eb: ldfld System.Collections.Generic.Dictionary`2<System.String,System.Object> Celeste.BinaryPacker/Element::Attributes
    IL_09f0: ldstr "scaleX"
-   IL_09f5: callvirt !1 System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(!0)
+   IL_09f5: callvirt TValue System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(TKey)
    IL_09fa: call System.Globalization.CultureInfo System.Globalization.CultureInfo::get_InvariantCulture()
    IL_09ff: call System.Single System.Convert::ToSingle(System.Object,System.IFormatProvider)
    IL_0a04: ldloc.s V_12
    IL_0a06: ldfld System.Collections.Generic.Dictionary`2<System.String,System.Object> Celeste.BinaryPacker/Element::Attributes
    IL_0a0b: ldstr "scaleY"
-   IL_0a10: callvirt !1 System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(!0)
+   IL_0a10: callvirt TValue System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(TKey)
    IL_0a15: call System.Globalization.CultureInfo System.Globalization.CultureInfo::get_InvariantCulture()
    IL_0a1a: call System.Single System.Convert::ToSingle(System.Object,System.IFormatProvider)
    IL_0a1f: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
@@ -711,7 +711,7 @@
    IL_0a2a: ldloc.s V_12
    IL_0a2c: ldfld System.Collections.Generic.Dictionary`2<System.String,System.Object> Celeste.BinaryPacker/Element::Attributes
    IL_0a31: ldstr "texture"
-   IL_0a36: callvirt !1 System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(!0)
+   IL_0a36: callvirt TValue System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(TKey)
    IL_0a3b: castclass System.String
    IL_0a40: stfld System.String Celeste.DecalData::Texture
    IL_0a45: dup
@@ -744,7 +744,7 @@
    IL_0ab0: ldstr "parallax"
    IL_0ab5: call System.Nullable`1<System.Single> Celeste.Mod.Extensions::AttrNullableFloat(Celeste.BinaryPacker/Element,System.String)
    IL_0aba: stfld System.Nullable`1<System.Single> Celeste.DecalData::Parallax
-   IL_0abf: callvirt System.Void System.Collections.Generic.List`1<Celeste.DecalData>::Add(!0)
+   IL_0abf: callvirt System.Void System.Collections.Generic.List`1<Celeste.DecalData>::Add(T)
    IL_0ac4: ldloca.s V_9
    IL_0ac6: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.BinaryPacker/Element>::MoveNext()
    IL_0acb: brtrue IL_0993
@@ -763,11 +763,11 @@
    IL_0b00: brfalse IL_0d48
    IL_0b05: ldloc.s V_8
    IL_0b07: ldfld System.Collections.Generic.List`1<Celeste.BinaryPacker/Element> Celeste.BinaryPacker/Element::Children
-   IL_0b0c: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.BinaryPacker/Element>::GetEnumerator()
+   IL_0b0c: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.BinaryPacker/Element>::GetEnumerator()
    IL_0b11: stloc.s V_9
    IL_0b13: br IL_0c49
    IL_0b18: ldloca.s V_9
-   IL_0b1a: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.BinaryPacker/Element>::get_Current()
+   IL_0b1a: call T System.Collections.Generic.List`1/Enumerator<Celeste.BinaryPacker/Element>::get_Current()
    IL_0b1f: stloc.s V_13
    IL_0b21: ldarg.0
    IL_0b22: ldfld System.Collections.Generic.List`1<Celeste.DecalData> Celeste.LevelData::FgDecals
@@ -776,13 +776,13 @@
    IL_0b2d: ldloc.s V_13
    IL_0b2f: ldfld System.Collections.Generic.Dictionary`2<System.String,System.Object> Celeste.BinaryPacker/Element::Attributes
    IL_0b34: ldstr "x"
-   IL_0b39: callvirt !1 System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(!0)
+   IL_0b39: callvirt TValue System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(TKey)
    IL_0b3e: call System.Globalization.CultureInfo System.Globalization.CultureInfo::get_InvariantCulture()
    IL_0b43: call System.Single System.Convert::ToSingle(System.Object,System.IFormatProvider)
    IL_0b48: ldloc.s V_13
    IL_0b4a: ldfld System.Collections.Generic.Dictionary`2<System.String,System.Object> Celeste.BinaryPacker/Element::Attributes
    IL_0b4f: ldstr "y"
-   IL_0b54: callvirt !1 System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(!0)
+   IL_0b54: callvirt TValue System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(TKey)
    IL_0b59: call System.Globalization.CultureInfo System.Globalization.CultureInfo::get_InvariantCulture()
    IL_0b5e: call System.Single System.Convert::ToSingle(System.Object,System.IFormatProvider)
    IL_0b63: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
@@ -791,13 +791,13 @@
    IL_0b6e: ldloc.s V_13
    IL_0b70: ldfld System.Collections.Generic.Dictionary`2<System.String,System.Object> Celeste.BinaryPacker/Element::Attributes
    IL_0b75: ldstr "scaleX"
-   IL_0b7a: callvirt !1 System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(!0)
+   IL_0b7a: callvirt TValue System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(TKey)
    IL_0b7f: call System.Globalization.CultureInfo System.Globalization.CultureInfo::get_InvariantCulture()
    IL_0b84: call System.Single System.Convert::ToSingle(System.Object,System.IFormatProvider)
    IL_0b89: ldloc.s V_13
    IL_0b8b: ldfld System.Collections.Generic.Dictionary`2<System.String,System.Object> Celeste.BinaryPacker/Element::Attributes
    IL_0b90: ldstr "scaleY"
-   IL_0b95: callvirt !1 System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(!0)
+   IL_0b95: callvirt TValue System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(TKey)
    IL_0b9a: call System.Globalization.CultureInfo System.Globalization.CultureInfo::get_InvariantCulture()
    IL_0b9f: call System.Single System.Convert::ToSingle(System.Object,System.IFormatProvider)
    IL_0ba4: newobj System.Void Microsoft.Xna.Framework.Vector2::.ctor(System.Single,System.Single)
@@ -806,7 +806,7 @@
    IL_0baf: ldloc.s V_13
    IL_0bb1: ldfld System.Collections.Generic.Dictionary`2<System.String,System.Object> Celeste.BinaryPacker/Element::Attributes
    IL_0bb6: ldstr "texture"
-   IL_0bbb: callvirt !1 System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(!0)
+   IL_0bbb: callvirt TValue System.Collections.Generic.Dictionary`2<System.String,System.Object>::get_Item(TKey)
    IL_0bc0: castclass System.String
    IL_0bc5: stfld System.String Celeste.DecalData::Texture
    IL_0bca: dup
@@ -839,7 +839,7 @@
    IL_0c35: ldstr "parallax"
    IL_0c3a: call System.Nullable`1<System.Single> Celeste.Mod.Extensions::AttrNullableFloat(Celeste.BinaryPacker/Element,System.String)
    IL_0c3f: stfld System.Nullable`1<System.Single> Celeste.DecalData::Parallax
-   IL_0c44: callvirt System.Void System.Collections.Generic.List`1<Celeste.DecalData>::Add(!0)
+   IL_0c44: callvirt System.Void System.Collections.Generic.List`1<Celeste.DecalData>::Add(T)
    IL_0c49: ldloca.s V_9
    IL_0c4b: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.BinaryPacker/Element>::MoveNext()
    IL_0c50: brtrue IL_0b18

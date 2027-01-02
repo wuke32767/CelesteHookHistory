@@ -11,14 +11,14 @@ On{f/KfirzoQIo}: [BeiDanCi::]Celeste.Mod.BeiDanCi.BeiDanCiModule.UserIO__Seriali
    IL_001a: newobj System.Void Celeste.Mod.ModSaveData::.ctor(Celeste.SaveData)
    IL_001f: call System.Byte[] Celeste.UserIO::Serialize<Celeste.Mod.ModSaveData>(T)
    IL_0024: ldnull
-   IL_0025: call System.Tuple`3<!!0,!!1,!!2> System.Tuple::Create<Celeste.Mod.EverestModule,System.Byte[],System.Byte[]>(!!0,!!1,!!2)
-   IL_002a: callvirt System.Void System.Collections.Generic.List`1<System.Tuple`3<Celeste.Mod.EverestModule,System.Byte[],System.Byte[]>>::Add(!0)
+   IL_0025: call System.Tuple`3<T1,T2,T3> System.Tuple::Create<Celeste.Mod.EverestModule,System.Byte[],System.Byte[]>(T1,T2,T3)
+   IL_002a: callvirt System.Void System.Collections.Generic.List`1<System.Tuple`3<Celeste.Mod.EverestModule,System.Byte[],System.Byte[]>>::Add(T)
    IL_002f: ldsfld System.Collections.Generic.List`1<Celeste.Mod.EverestModule> Celeste.Mod.Everest::_Modules
-   IL_0034: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.Mod.EverestModule>::GetEnumerator()
+   IL_0034: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.Mod.EverestModule>::GetEnumerator()
    IL_0039: stloc.0
    IL_003a: br IL_00c3
    IL_003f: ldloca.s V_0
-   IL_0041: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.Mod.EverestModule>::get_Current()
+   IL_0041: call T System.Collections.Generic.List`1/Enumerator<Celeste.Mod.EverestModule>::get_Current()
    IL_0046: stloc.1
    IL_0047: ldloc.1
    IL_0048: callvirt System.Boolean Celeste.Mod.EverestModule::get_SaveDataAsync()
@@ -33,8 +33,8 @@ On{f/KfirzoQIo}: [BeiDanCi::]Celeste.Mod.BeiDanCi.BeiDanCiModule.UserIO__Seriali
    IL_0066: ldsfld Celeste.SaveData Celeste.SaveData::Instance
    IL_006b: ldfld System.Int32 Celeste.SaveData::FileSlot
    IL_0070: callvirt System.Byte[] Celeste.Mod.EverestModule::SerializeSession(System.Int32)
-   IL_0075: call System.Tuple`3<!!0,!!1,!!2> System.Tuple::Create<Celeste.Mod.EverestModule,System.Byte[],System.Byte[]>(!!0,!!1,!!2)
-   IL_007a: callvirt System.Void System.Collections.Generic.List`1<System.Tuple`3<Celeste.Mod.EverestModule,System.Byte[],System.Byte[]>>::Add(!0)
+   IL_0075: call System.Tuple`3<T1,T2,T3> System.Tuple::Create<Celeste.Mod.EverestModule,System.Byte[],System.Byte[]>(T1,T2,T3)
+   IL_007a: callvirt System.Void System.Collections.Generic.List`1<System.Tuple`3<Celeste.Mod.EverestModule,System.Byte[],System.Byte[]>>::Add(T)
    IL_007f: br.s IL_00c3
    IL_0081: call Celeste.Mod.Core.CoreModuleSettings Celeste.Mod.Core.CoreModule::get_Settings()
    IL_0086: callvirt System.Nullable`1<System.Boolean> Celeste.Mod.Core.CoreModuleSettings::get_SaveDataFlush()

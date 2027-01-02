@@ -10,11 +10,11 @@
    IL_0008: ret
    IL_0009: ldarg.0
    IL_000a: ldfld System.Collections.Generic.List`1<MonoMod.Utils.DynData`1<Celeste.RisingLava>> Celeste.Mod.Entities.LavaBlockerTrigger::risingLavas
-   IL_000f: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<MonoMod.Utils.DynData`1<Celeste.RisingLava>>::GetEnumerator()
+   IL_000f: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<MonoMod.Utils.DynData`1<Celeste.RisingLava>>::GetEnumerator()
    IL_0014: stloc.0
    IL_0015: br.s IL_0033
    IL_0017: ldloca.s V_0
-   IL_0019: call !0 System.Collections.Generic.List`1/Enumerator<MonoMod.Utils.DynData`1<Celeste.RisingLava>>::get_Current()
+   IL_0019: call T System.Collections.Generic.List`1/Enumerator<MonoMod.Utils.DynData`1<Celeste.RisingLava>>::get_Current()
    IL_001e: stloc.1
    IL_001f: ldloc.1
    IL_0020: callvirt System.Boolean MonoMod.Utils.DynData`1<Celeste.RisingLava>::get_IsAlive()
@@ -22,7 +22,7 @@
    IL_0027: ldloc.1
    IL_0028: ldstr "waiting"
    IL_002d: ldc.i4.1
-   IL_002e: callvirt System.Void MonoMod.Utils.DynData`1<Celeste.RisingLava>::Set<System.Boolean>(System.String,!!0)
+   IL_002e: callvirt System.Void MonoMod.Utils.DynData`1<Celeste.RisingLava>::Set<System.Boolean>(System.String,T)
    IL_0033: ldloca.s V_0
    IL_0035: call System.Boolean System.Collections.Generic.List`1/Enumerator<MonoMod.Utils.DynData`1<Celeste.RisingLava>>::MoveNext()
    IL_003a: brtrue.s IL_0017
@@ -33,11 +33,11 @@
    IL_004b: endfinally
    IL_004c: ldarg.0
    IL_004d: ldfld System.Collections.Generic.List`1<Celeste.SandwichLava> Celeste.Mod.Entities.LavaBlockerTrigger::sandwichLavas
-   IL_0052: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.SandwichLava>::GetEnumerator()
+   IL_0052: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.SandwichLava>::GetEnumerator()
    IL_0057: stloc.2
    IL_0058: br.s IL_006c
    IL_005a: ldloca.s V_2
-   IL_005c: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.SandwichLava>::get_Current()
+   IL_005c: call T System.Collections.Generic.List`1/Enumerator<Celeste.SandwichLava>::get_Current()
    IL_0061: stloc.3
    IL_0062: ldloc.3
    IL_0063: brfalse.s IL_006c

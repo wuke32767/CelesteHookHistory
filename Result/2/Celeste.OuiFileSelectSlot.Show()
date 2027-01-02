@@ -82,7 +82,7 @@ On{eMEVti+TUzw}: {UNKNOWN_DETOUR: Priority: 0}[CollabUtils2::]Celeste.Mod.Collab
    IL_00c3: ldfld Celeste.SaveData Celeste.OuiFileSelectSlot::SaveData
    IL_00c8: callvirt System.Collections.Generic.List`1<Celeste.AreaStats> Celeste.SaveData::get_Areas_Safe()
    IL_00cd: ldc.i4.7
-   IL_00ce: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
+   IL_00ce: callvirt T System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
    IL_00d3: ldfld Celeste.AreaModeStats[] Celeste.AreaStats::Modes
    IL_00d8: ldc.i4.0
    IL_00d9: ldelem.ref
@@ -93,7 +93,7 @@ On{eMEVti+TUzw}: {UNKNOWN_DETOUR: Priority: 0}[CollabUtils2::]Celeste.Mod.Collab
    IL_00e6: ldfld Celeste.SaveData Celeste.OuiFileSelectSlot::SaveData
    IL_00eb: callvirt System.Collections.Generic.List`1<Celeste.AreaStats> Celeste.SaveData::get_Areas_Safe()
    IL_00f0: ldc.i4.s 10
-   IL_00f2: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
+   IL_00f2: callvirt T System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
    IL_00f7: ldfld Celeste.AreaModeStats[] Celeste.AreaStats::Modes
    IL_00fc: ldc.i4.0
    IL_00fd: ldelem.ref
@@ -162,11 +162,11 @@ On{eMEVti+TUzw}: {UNKNOWN_DETOUR: Priority: 0}[CollabUtils2::]Celeste.Mod.Collab
    IL_01bb: ldarg.0
    IL_01bc: ldfld Celeste.SaveData Celeste.OuiFileSelectSlot::SaveData
    IL_01c1: callvirt System.Collections.Generic.List`1<Celeste.AreaStats> Celeste.SaveData::get_Areas_Safe()
-   IL_01c6: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.AreaStats>::GetEnumerator()
+   IL_01c6: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.AreaStats>::GetEnumerator()
    IL_01cb: stloc.3
    IL_01cc: br IL_0271
    IL_01d1: ldloca.s V_3
-   IL_01d3: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.AreaStats>::get_Current()
+   IL_01d3: call T System.Collections.Generic.List`1/Enumerator<Celeste.AreaStats>::get_Current()
    IL_01d8: stloc.s V_4
    IL_01da: ldloc.s V_4
    IL_01dc: callvirt System.Int32 Celeste.AreaStats::get_ID_Safe()
@@ -178,13 +178,13 @@ On{eMEVti+TUzw}: {UNKNOWN_DETOUR: Priority: 0}[CollabUtils2::]Celeste.Mod.Collab
    IL_01f3: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
    IL_01f8: ldloc.s V_4
    IL_01fa: callvirt System.Int32 Celeste.AreaStats::get_ID_Safe()
-   IL_01ff: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
+   IL_01ff: callvirt T System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
    IL_0204: callvirt System.Boolean Celeste.AreaData::get_Interlude_Safe()
    IL_0209: brtrue.s IL_0271
    IL_020b: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
    IL_0210: ldloc.s V_4
    IL_0212: callvirt System.Int32 Celeste.AreaStats::get_ID_Safe()
-   IL_0217: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
+   IL_0217: callvirt T System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
    IL_021c: ldfld System.Boolean Celeste.AreaData::CanFullClear
    IL_0221: brfalse.s IL_0271
    IL_0223: ldc.i4.3
@@ -214,11 +214,11 @@ On{eMEVti+TUzw}: {UNKNOWN_DETOUR: Priority: 0}[CollabUtils2::]Celeste.Mod.Collab
    IL_0253: ldfld System.Collections.Generic.List`1<System.Boolean> Celeste.OuiFileSelectSlot::Cassettes
    IL_0258: ldloc.s V_4
    IL_025a: ldfld System.Boolean Celeste.AreaStats::Cassette
-   IL_025f: callvirt System.Void System.Collections.Generic.List`1<System.Boolean>::Add(!0)
+   IL_025f: callvirt System.Void System.Collections.Generic.List`1<System.Boolean>::Add(T)
    IL_0264: ldarg.0
    IL_0265: ldfld System.Collections.Generic.List`1<System.Boolean[]> Celeste.OuiFileSelectSlot::HeartGems
    IL_026a: ldloc.s V_5
-   IL_026c: callvirt System.Void System.Collections.Generic.List`1<System.Boolean[]>::Add(!0)
+   IL_026c: callvirt System.Void System.Collections.Generic.List`1<System.Boolean[]>::Add(T)
    IL_0271: ldloca.s V_3
    IL_0273: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.AreaStats>::MoveNext()
    IL_0278: brtrue IL_01d1

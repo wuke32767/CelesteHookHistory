@@ -46,17 +46,17 @@ On{95IiB/ysdFE}: [DiamondBerry::]Celeste.Mod.DiamondBerry.Entities.DiamondBerry.
    IL_0040: callvirt System.Void Celeste.MapData::RegenerateLevelsByNameCache()
    IL_0045: ldarg.0
    IL_0046: ldfld System.Collections.Generic.List`1<Celeste.LevelData> Celeste.MapData::Levels
-   IL_004b: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.LevelData>::GetEnumerator()
+   IL_004b: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.LevelData>::GetEnumerator()
    IL_0050: stloc.1
    IL_0051: br.s IL_00a6
    IL_0053: ldloca.s V_1
-   IL_0055: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.LevelData>::get_Current()
+   IL_0055: call T System.Collections.Generic.List`1/Enumerator<Celeste.LevelData>::get_Current()
    IL_005a: ldfld System.Collections.Generic.List`1<Celeste.EntityData> Celeste.LevelData::Entities
-   IL_005f: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.EntityData>::GetEnumerator()
+   IL_005f: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.EntityData>::GetEnumerator()
    IL_0064: stloc.2
    IL_0065: br.s IL_008d
    IL_0067: ldloca.s V_2
-   IL_0069: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.EntityData>::get_Current()
+   IL_0069: call T System.Collections.Generic.List`1/Enumerator<Celeste.EntityData>::get_Current()
    IL_006e: stloc.3
    IL_006f: ldloc.3
    IL_0070: ldfld System.String Celeste.EntityData::Name
@@ -66,7 +66,7 @@ On{95IiB/ysdFE}: [DiamondBerry::]Celeste.Mod.DiamondBerry.Entities.DiamondBerry.
    IL_0081: ldarg.0
    IL_0082: ldfld System.Collections.Generic.List`1<Celeste.EntityData> Celeste.MapData::DashlessGoldenberries
    IL_0087: ldloc.3
-   IL_0088: callvirt System.Void System.Collections.Generic.List`1<Celeste.EntityData>::Add(!0)
+   IL_0088: callvirt System.Void System.Collections.Generic.List`1<Celeste.EntityData>::Add(T)
    IL_008d: ldloca.s V_2
    IL_008f: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.EntityData>::MoveNext()
    IL_0094: brtrue.s IL_0067
@@ -108,7 +108,7 @@ On{95IiB/ysdFE}: [DiamondBerry::]Celeste.Mod.DiamondBerry.Entities.DiamondBerry.
    IL_00f3: ldarg.0
    IL_00f4: ldflda Celeste.AreaKey Celeste.MapData::Area
    IL_00f9: ldfld Celeste.AreaMode Celeste.AreaKey::Mode
-   IL_00fe: call !!0 System.Linq.Enumerable::ElementAtOrDefault<Celeste.ModeProperties>(System.Collections.Generic.IEnumerable`1<!!0>,System.Int32)
+   IL_00fe: call TSource System.Linq.Enumerable::ElementAtOrDefault<Celeste.ModeProperties>(System.Collections.Generic.IEnumerable`1<TSource>,System.Int32)
    IL_0103: stloc.0
    IL_0104: ldloc.0
    IL_0105: brfalse IL_02a1
@@ -145,7 +145,7 @@ On{95IiB/ysdFE}: [DiamondBerry::]Celeste.Mod.DiamondBerry.Entities.DiamondBerry.
    IL_0164: ldfld System.Collections.Generic.List`1<Celeste.EntityData> Celeste.MapData::Strawberries
    IL_0169: ldarg.0
    IL_016a: ldfld System.Collections.Generic.List`1<Celeste.EntityData> Celeste.MapData::Strawberries
-   IL_016f: callvirt System.Void System.Collections.Generic.List`1<Celeste.EntityData>::AddRange(System.Collections.Generic.IEnumerable`1<!0>)
+   IL_016f: callvirt System.Void System.Collections.Generic.List`1<Celeste.EntityData>::AddRange(System.Collections.Generic.IEnumerable`1<T>)
    IL_0174: ldloc.0
    IL_0175: ldc.i4.0
    IL_0176: stfld System.Int32 Celeste.ModeProperties::TotalStrawberries
@@ -186,11 +186,11 @@ On{95IiB/ysdFE}: [DiamondBerry::]Celeste.Mod.DiamondBerry.Entities.DiamondBerry.
    IL_01c8: blt.s IL_0196
    IL_01ca: ldloc.s V_4
    IL_01cc: ldfld System.Collections.Generic.List`1<Celeste.EntityData> Celeste.MapData::Strawberries
-   IL_01d1: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.EntityData>::GetEnumerator()
+   IL_01d1: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.EntityData>::GetEnumerator()
    IL_01d6: stloc.2
    IL_01d7: br IL_0285
    IL_01dc: ldloca.s V_2
-   IL_01de: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.EntityData>::get_Current()
+   IL_01de: call T System.Collections.Generic.List`1/Enumerator<Celeste.EntityData>::get_Current()
    IL_01e3: stloc.s V_9
    IL_01e5: ldloc.s V_9
    IL_01e7: ldstr "moon"

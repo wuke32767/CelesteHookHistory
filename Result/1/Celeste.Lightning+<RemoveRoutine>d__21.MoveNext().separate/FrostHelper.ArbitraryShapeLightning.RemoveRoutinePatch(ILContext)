@@ -22,12 +22,12 @@
    IL_0033: stfld System.Collections.Generic.List`1<Celeste.Lightning> Celeste.Lightning/<RemoveRoutine>d__21::<blocks>5__2
    IL_0038: ldarg.0
    IL_0039: ldfld System.Collections.Generic.List`1<Celeste.Lightning> Celeste.Lightning/<RemoveRoutine>d__21::<blocks>5__2
-   IL_003e: newobj System.Void System.Collections.Generic.List`1<Celeste.Lightning>::.ctor(System.Collections.Generic.IEnumerable`1<!0>)
-   IL_0043: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.Lightning>::GetEnumerator()
+   IL_003e: newobj System.Void System.Collections.Generic.List`1<Celeste.Lightning>::.ctor(System.Collections.Generic.IEnumerable`1<T>)
+   IL_0043: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.Lightning>::GetEnumerator()
    IL_0048: stloc.2
    IL_0049: br IL_00d0
    IL_004e: ldloca.s V_2
-   IL_0050: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.Lightning>::get_Current()
+   IL_0050: call T System.Collections.Generic.List`1/Enumerator<Celeste.Lightning>::get_Current()
    IL_0055: stloc.3
    IL_0056: ldloc.3
    IL_0057: ldc.i4.1
@@ -63,7 +63,7 @@
    IL_00bd: ldarg.0
    IL_00be: ldfld System.Collections.Generic.List`1<Celeste.Lightning> Celeste.Lightning/<RemoveRoutine>d__21::<blocks>5__2
    IL_00c3: ldloc.3
-   IL_00c4: callvirt System.Boolean System.Collections.Generic.List`1<Celeste.Lightning>::Remove(!0)
+   IL_00c4: callvirt System.Boolean System.Collections.Generic.List`1<Celeste.Lightning>::Remove(T)
    IL_00c9: pop
    IL_00ca: ldloc.3
    IL_00cb: callvirt System.Void Monocle.Entity::RemoveSelf()
@@ -134,7 +134,7 @@
    IL_0193: ldarg.0
    IL_0194: ldfld System.Collections.Generic.List`1<Celeste.Lightning> Celeste.Lightning/<RemoveRoutine>d__21::<blocks>5__2
    IL_0199: ldloc.s V_4
-   IL_019b: callvirt !0 System.Collections.Generic.List`1<Celeste.Lightning>::get_Item(System.Int32)
+   IL_019b: callvirt T System.Collections.Generic.List`1<Celeste.Lightning>::get_Item(System.Int32)
    IL_01a0: callvirt System.Void Celeste.Lightning::Shatter()
    IL_01a5: ldloc.s V_4
    IL_01a7: ldc.i4.1
@@ -184,11 +184,11 @@
  + IL_10002: call System.Void FrostHelper.ArbitraryShapeLightning::RemoveArbitraryShapeLightningFromBreakerBox() @ [FrostTempleHelper::]FrostHelper.ArbitraryShapeLightning.RemoveRoutinePatch(ILContext)
    IL_0220: ldarg.0
    IL_0221: ldfld System.Collections.Generic.List`1<Celeste.Lightning> Celeste.Lightning/<RemoveRoutine>d__21::<blocks>5__2
-   IL_0226: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.Lightning>::GetEnumerator()
+   IL_0226: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.Lightning>::GetEnumerator()
    IL_022b: stloc.2
    IL_022c: br.s IL_023a
    IL_022e: ldloca.s V_2
-   IL_0230: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.Lightning>::get_Current()
+   IL_0230: call T System.Collections.Generic.List`1/Enumerator<Celeste.Lightning>::get_Current()
    IL_0235: callvirt System.Void Monocle.Entity::RemoveSelf()
    IL_023a: ldloca.s V_2
    IL_023c: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.Lightning>::MoveNext()

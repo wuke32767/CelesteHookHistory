@@ -299,6 +299,11 @@ IL: [TyporiumUtilities_DEV::]Celeste.Mod.TyporiumUtilities_DEV.Saves.HideMapname
    IL_028a: ldloc.s V_12
    IL_028c: ldloc.s V_16
    IL_028e: ldelem.u1
+ + IL_1001e: ldarg.0 @ [MultiheartHelper::]Celeste.Mod.MultiheartHelper.MultiheartHelperModule.Hook_SaveSlotRender(ILContext)
+ + IL_1001f: ldloc V_17 @ [MultiheartHelper::]Celeste.Mod.MultiheartHelper.MultiheartHelperModule.Hook_SaveSlotRender(ILContext)
+ + IL_10020: ldloc V_16 @ [MultiheartHelper::]Celeste.Mod.MultiheartHelper.MultiheartHelperModule.Hook_SaveSlotRender(ILContext)
+ + IL_10021: ldloc V_14 @ [MultiheartHelper::]Celeste.Mod.MultiheartHelper.MultiheartHelperModule.Hook_SaveSlotRender(ILContext)
+ + IL_10022: call System.Boolean Celeste.Mod.MultiheartHelper.MultiheartHelperModule::ShouldRenderVanilla(System.Boolean,Celeste.OuiFileSelectSlot,System.Int32,System.Int32,Microsoft.Xna.Framework.Vector2) @ [MultiheartHelper::]Celeste.Mod.MultiheartHelper.MultiheartHelperModule.Hook_SaveSlotRender(ILContext)
    IL_028f: brfalse.s IL_02ce
    IL_0291: ldsfld Monocle.Atlas Celeste.MTN::FileSelect
    IL_0296: ldstr "heartgem"
@@ -306,13 +311,9 @@ IL: [TyporiumUtilities_DEV::]Celeste.Mod.TyporiumUtilities_DEV.Saves.HideMapname
    IL_029d: call System.String System.Int32::ToString()
    IL_02a2: call System.String System.String::Concat(System.String,System.String)
    IL_02a7: callvirt Monocle.MTexture Monocle.Atlas::get_Item(System.String)
- + IL_1001e: ldarg.0 @ [MultiheartHelper::]Celeste.Mod.MultiheartHelper.MultiheartHelperModule.Hook_SaveSlotRender(ILContext)
- + IL_1001f: ldloc.s V_16 @ [MultiheartHelper::]Celeste.Mod.MultiheartHelper.MultiheartHelperModule.Hook_SaveSlotRender(ILContext)
- + IL_10020: ldloc.s V_11 @ [MultiheartHelper::]Celeste.Mod.MultiheartHelper.MultiheartHelperModule.Hook_SaveSlotRender(ILContext)
- + IL_10021: call Monocle.MTexture Celeste.Mod.MultiheartHelper.MultiheartHelperModule::CorrectSaveSlotTexture(Monocle.MTexture,Celeste.OuiFileSelectSlot,System.Int32,System.Int32) @ [MultiheartHelper::]Celeste.Mod.MultiheartHelper.MultiheartHelperModule.Hook_SaveSlotRender(ILContext)
- + IL_10022: ldarg.0 @ [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modOuiFileSelectSlotRender(ILContext)
- + IL_10023: ldloc.s V_11 @ [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modOuiFileSelectSlotRender(ILContext)
- + IL_10024: call Monocle.MTexture Celeste.Mod.CollabUtils2.LobbyHelper::reskinJournalHearts(Monocle.MTexture,Celeste.OuiFileSelectSlot,System.Int32) @ [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modOuiFileSelectSlotRender(ILContext)
+ + IL_10023: ldarg.0 @ [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modOuiFileSelectSlotRender(ILContext)
+ + IL_10024: ldloc.s V_11 @ [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modOuiFileSelectSlotRender(ILContext)
+ + IL_10025: call Monocle.MTexture Celeste.Mod.CollabUtils2.LobbyHelper::reskinJournalHearts(Monocle.MTexture,Celeste.OuiFileSelectSlot,System.Int32) @ [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modOuiFileSelectSlotRender(ILContext)
    IL_02ac: ldloc.s V_14
    IL_02ae: ldc.r4 0
    IL_02b3: ldloc.s V_17
@@ -535,8 +536,8 @@ IL: [TyporiumUtilities_DEV::]Celeste.Mod.TyporiumUtilities_DEV.Saves.HideMapname
    IL_056d: ldarg.0
    IL_056e: ldfld Celeste.SaveData Celeste.OuiFileSelectSlot::SaveData
    IL_0573: callvirt System.Int32 Celeste.SaveData::get_TotalStrawberries_Safe()
- + IL_10025: ldarg.0 @ [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modSelectSlotCollectedStrawberries(ILContext)
- + IL_10026: call System.Int32 Celeste.Mod.CollabUtils2.LobbyHelper::sumBerryCountAcrossCollab(System.Int32,Celeste.OuiFileSelectSlot) @ [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modSelectSlotCollectedStrawberries(ILContext)
+ + IL_10026: ldarg.0 @ [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modSelectSlotCollectedStrawberries(ILContext)
+ + IL_10027: call System.Int32 Celeste.Mod.CollabUtils2.LobbyHelper::sumBerryCountAcrossCollab(System.Int32,Celeste.OuiFileSelectSlot) @ [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modSelectSlotCollectedStrawberries(ILContext)
    IL_0578: ldarg.0
    IL_0579: ldfld System.Int32 Celeste.OuiFileSelectSlot::maxStrawberryCount
    IL_057e: blt.s IL_05a2
@@ -767,17 +768,17 @@ IL: [TyporiumUtilities_DEV::]Celeste.Mod.TyporiumUtilities_DEV.Saves.HideMapname
    IL_08a1: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
    IL_08a6: callvirt System.Int32 System.Collections.Generic.List`1<Celeste.AreaData>::get_Count()
    IL_08ab: bge.s IL_090d
- + IL_10027: ldarg.0 @ [TyporiumUtilities_DEV::]Celeste.Mod.TyporiumUtilities_DEV.Saves.HideMapname.Hooks.Mod_SlotRender(ILContext)
- + IL_10028: ldfld System.Int32 Celeste.OuiFileSelectSlot::FileSlot @ [TyporiumUtilities_DEV::]Celeste.Mod.TyporiumUtilities_DEV.Saves.HideMapname.Hooks.Mod_SlotRender(ILContext)
- + IL_10029: call System.Boolean Celeste.Mod.TyporiumUtilities_DEV.Saves.HideMapname.Functions::IsHiddenDefaultPath(System.Int32) @ [TyporiumUtilities_DEV::]Celeste.Mod.TyporiumUtilities_DEV.Saves.HideMapname.Hooks.Mod_SlotRender(ILContext)
- + IL_1002a: brtrue IL_090d @ [TyporiumUtilities_DEV::]Celeste.Mod.TyporiumUtilities_DEV.Saves.HideMapname.Hooks.Mod_SlotRender(ILContext)
+ + IL_10028: ldarg.0 @ [TyporiumUtilities_DEV::]Celeste.Mod.TyporiumUtilities_DEV.Saves.HideMapname.Hooks.Mod_SlotRender(ILContext)
+ + IL_10029: ldfld System.Int32 Celeste.OuiFileSelectSlot::FileSlot @ [TyporiumUtilities_DEV::]Celeste.Mod.TyporiumUtilities_DEV.Saves.HideMapname.Hooks.Mod_SlotRender(ILContext)
+ + IL_1002a: call System.Boolean Celeste.Mod.TyporiumUtilities_DEV.Saves.HideMapname.Functions::IsHiddenDefaultPath(System.Int32) @ [TyporiumUtilities_DEV::]Celeste.Mod.TyporiumUtilities_DEV.Saves.HideMapname.Hooks.Mod_SlotRender(ILContext)
+ + IL_1002b: brtrue IL_090d @ [TyporiumUtilities_DEV::]Celeste.Mod.TyporiumUtilities_DEV.Saves.HideMapname.Hooks.Mod_SlotRender(ILContext)
    IL_08ad: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
    IL_08b2: ldarg.0
    IL_08b3: ldfld System.Int32 Celeste.OuiFileSelectSlot::FurthestArea
    IL_08b8: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
    IL_08bd: ldfld System.String Celeste.AreaData::Name
- + IL_1002b: ldarg.0 @ [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modSelectSlotLevelSetDisplayName(ILContext)
- + IL_1002c: call System.String Celeste.Mod.CollabUtils2.LobbyHelper::modMapNameShownOnSaveFile(System.String,Celeste.OuiFileSelectSlot) @ [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modSelectSlotLevelSetDisplayName(ILContext)
+ + IL_1002c: ldarg.0 @ [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modSelectSlotLevelSetDisplayName(ILContext)
+ + IL_1002d: call System.String Celeste.Mod.CollabUtils2.LobbyHelper::modMapNameShownOnSaveFile(System.String,Celeste.OuiFileSelectSlot) @ [CollabUtils2::]Celeste.Mod.CollabUtils2.LobbyHelper.modSelectSlotLevelSetDisplayName(ILContext)
    IL_08c2: ldnull
    IL_08c3: call System.String Celeste.Dialog::Clean(System.String,Celeste.Language)
    IL_08c8: ldloc.s V_18

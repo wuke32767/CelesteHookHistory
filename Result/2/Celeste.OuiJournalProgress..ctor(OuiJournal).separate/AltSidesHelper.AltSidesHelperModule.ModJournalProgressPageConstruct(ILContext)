@@ -88,11 +88,11 @@
    IL_0129: pop
    IL_012a: ldsfld Celeste.SaveData Celeste.SaveData::Instance
    IL_012f: callvirt System.Collections.Generic.List`1<Celeste.AreaStats> Celeste.SaveData::get_Areas_Safe()
-   IL_0134: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.AreaStats>::GetEnumerator()
+   IL_0134: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.AreaStats>::GetEnumerator()
    IL_0139: stloc.0
    IL_013a: br IL_0476
    IL_013f: ldloca.s V_0
-   IL_0141: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.AreaStats>::get_Current()
+   IL_0141: call T System.Collections.Generic.List`1/Enumerator<Celeste.AreaStats>::get_Current()
    IL_0146: stloc.1
    IL_0147: ldloc.1
    IL_0148: callvirt System.Int32 Celeste.AreaStats::get_ID_Safe()
@@ -161,7 +161,7 @@
    IL_01f8: ldloca.s V_6
    IL_01fa: call System.String System.Int32::ToString()
    IL_01ff: call System.String System.String::Concat(System.String,System.String)
-   IL_0204: callvirt System.Void System.Collections.Generic.List`1<System.String>::Add(!0)
+   IL_0204: callvirt System.Void System.Collections.Generic.List`1<System.String>::Add(T)
    IL_0209: ldloc.s V_6
    IL_020b: ldc.i4.1
    IL_020c: add
@@ -178,7 +178,7 @@
    IL_0223: bgt.s IL_0231
    IL_0225: ldloc.s V_4
    IL_0227: ldstr "dot"
-   IL_022c: callvirt System.Void System.Collections.Generic.List`1<System.String>::Add(!0)
+   IL_022c: callvirt System.Void System.Collections.Generic.List`1<System.String>::Add(T)
    IL_0231: ldarg.0
    IL_0232: ldfld Celeste.OuiJournalPage/Table Celeste.OuiJournalProgress::table
    IL_0237: callvirt Celeste.OuiJournalPage/Row Celeste.OuiJournalPage/Table::AddRow()
@@ -238,7 +238,7 @@
    IL_02c9: ldloc.s V_8
    IL_02cb: ldc.r4 -32
    IL_02d0: ldloc.s V_4
-   IL_02d2: callvirt !0[] System.Collections.Generic.List`1<System.String>::ToArray()
+   IL_02d2: callvirt T[] System.Collections.Generic.List`1<System.String>::ToArray()
    IL_02d7: newobj System.Void Celeste.OuiJournalPage/IconsCell::.ctor(System.Single,System.String[])
    IL_02dc: callvirt Celeste.OuiJournalPage/Row Celeste.OuiJournalPage/Row::Add(Celeste.OuiJournalPage/Cell)
    IL_02e1: pop

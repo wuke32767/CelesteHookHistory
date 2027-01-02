@@ -28,11 +28,11 @@ IL: {UNKNOWN_DETOUR: Priority: -1}[VivHelper::]VivHelper.Entities.SpawnPointHook
    IL_002e: ldfld Celeste.MapData Celeste.Editor.MapEditor::mapData
    IL_0033: ldfld System.Collections.Generic.List`1<Celeste.LevelData> Celeste.MapData::Levels
  + IL_10000: call System.Collections.Generic.List`1<Celeste.LevelData> VivHelper.Entities.SpawnPointHooks::LimitKeyRendering(System.Collections.Generic.List`1<Celeste.LevelData>) @ [VivHelper::]VivHelper.Entities.SpawnPointHooks.MapEditor_RenderKeys(ILContext)
-   IL_0038: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.LevelData>::GetEnumerator()
+   IL_0038: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.LevelData>::GetEnumerator()
    IL_003d: stloc.0
    IL_003e: br IL_00d5
    IL_0043: ldloca.s V_0
-   IL_0045: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.LevelData>::get_Current()
+   IL_0045: call T System.Collections.Generic.List`1/Enumerator<Celeste.LevelData>::get_Current()
    IL_004a: dup
  + IL_10001: dup @ [libbitsbolts::]Bitsbolts.Entities.MostlyTemporaryKey.ILMapEditorRenderKeys(ILContext)
  + IL_10002: ldarg.0 @ [libbitsbolts::]Bitsbolts.Entities.MostlyTemporaryKey.ILMapEditorRenderKeys(ILContext)
@@ -57,7 +57,7 @@ IL: {UNKNOWN_DETOUR: Priority: -1}[VivHelper::]VivHelper.Entities.SpawnPointHook
    IL_007f: newobj System.Void System.Func`2<Celeste.EntityData,System.Boolean>::.ctor(System.Object,System.IntPtr)
    IL_0084: dup
    IL_0085: stsfld System.Func`2<Celeste.EntityData,System.Boolean> Celeste.Editor.MapEditor/<>c::<>9__23_0
-   IL_008a: call System.Collections.Generic.IEnumerable`1<!!0> System.Linq.Enumerable::Where<Celeste.EntityData>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,System.Boolean>)
+   IL_008a: call System.Collections.Generic.IEnumerable`1<TSource> System.Linq.Enumerable::Where<Celeste.EntityData>(System.Collections.Generic.IEnumerable`1<TSource>,System.Func`2<TSource,System.Boolean>)
    IL_008f: callvirt System.Collections.Generic.IEnumerator`1<!0> System.Collections.Generic.IEnumerable`1<Celeste.EntityData>::GetEnumerator()
    IL_0094: stloc.3
    IL_0095: br.s IL_00c1
@@ -72,7 +72,7 @@ IL: {UNKNOWN_DETOUR: Priority: -1}[VivHelper::]VivHelper.Entities.SpawnPointHook
    IL_00ad: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Addition(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)
    IL_00b2: ldc.r4 8
    IL_00b7: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Division(Microsoft.Xna.Framework.Vector2,System.Single)
-   IL_00bc: callvirt System.Void System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::Add(!0)
+   IL_00bc: callvirt System.Void System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::Add(T)
    IL_00c1: ldloc.3
    IL_00c2: callvirt System.Boolean System.Collections.IEnumerator::MoveNext()
    IL_00c7: brtrue.s IL_0097
@@ -116,14 +116,14 @@ IL: {UNKNOWN_DETOUR: Priority: -1}[VivHelper::]VivHelper.Entities.SpawnPointHook
    IL_0140: ldarg.0
    IL_0141: ldfld System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2> Celeste.Editor.MapEditor::keys
    IL_0146: ldloc.s V_5
-   IL_0148: callvirt !0 System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::get_Item(System.Int32)
+   IL_0148: callvirt T System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::get_Item(System.Int32)
    IL_014d: ldfld System.Single Microsoft.Xna.Framework.Vector2::X
    IL_0152: ldc.r4 1
    IL_0157: sub
    IL_0158: ldarg.0
    IL_0159: ldfld System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2> Celeste.Editor.MapEditor::keys
    IL_015e: ldloc.s V_5
-   IL_0160: callvirt !0 System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::get_Item(System.Int32)
+   IL_0160: callvirt T System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::get_Item(System.Int32)
    IL_0165: ldfld System.Single Microsoft.Xna.Framework.Vector2::Y
    IL_016a: ldc.r4 2
    IL_016f: sub
@@ -183,7 +183,7 @@ IL: {UNKNOWN_DETOUR: Priority: -1}[VivHelper::]VivHelper.Entities.SpawnPointHook
    IL_0232: ldarg.0
    IL_0233: ldfld System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2> Celeste.Editor.MapEditor::keys
    IL_0238: ldloc.s V_6
-   IL_023a: callvirt !0 System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::get_Item(System.Int32)
+   IL_023a: callvirt T System.Collections.Generic.List`1<Microsoft.Xna.Framework.Vector2>::get_Item(System.Int32)
    IL_023f: ldsfld Monocle.Camera Celeste.Editor.MapEditor::Camera
    IL_0244: callvirt Microsoft.Xna.Framework.Vector2 Monocle.Camera::get_Position()
    IL_0249: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::op_Subtraction(Microsoft.Xna.Framework.Vector2,Microsoft.Xna.Framework.Vector2)

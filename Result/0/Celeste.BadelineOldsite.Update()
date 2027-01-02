@@ -44,11 +44,11 @@ On{q8BRCO1ikeU}: {UNKNOWN_DETOUR: Priority: 0}[ScreenshotTool::]Celeste.Mod.Scre
    IL_0074: call System.Void Monocle.Entity::set_Depth(System.Int32)
    IL_0079: ldarg.0
    IL_007a: ldfld System.Collections.Generic.Dictionary`2<System.String,Celeste.SoundSource> Celeste.BadelineOldsite::loopingSounds
-   IL_007f: callvirt System.Collections.Generic.Dictionary`2/Enumerator<!0,!1> System.Collections.Generic.Dictionary`2<System.String,Celeste.SoundSource>::GetEnumerator()
+   IL_007f: callvirt System.Collections.Generic.Dictionary`2/Enumerator<TKey,TValue> System.Collections.Generic.Dictionary`2<System.String,Celeste.SoundSource>::GetEnumerator()
    IL_0084: stloc.0
    IL_0085: br.s IL_009d
    IL_0087: ldloca.s V_0
-   IL_0089: call System.Collections.Generic.KeyValuePair`2<!0,!1> System.Collections.Generic.Dictionary`2/Enumerator<System.String,Celeste.SoundSource>::get_Current()
+   IL_0089: call System.Collections.Generic.KeyValuePair`2<TKey,TValue> System.Collections.Generic.Dictionary`2/Enumerator<System.String,Celeste.SoundSource>::get_Current()
    IL_008e: stloc.1
    IL_008f: ldloca.s V_1
    IL_0091: call !1 System.Collections.Generic.KeyValuePair`2<System.String,Celeste.SoundSource>::get_Value()
@@ -175,7 +175,7 @@ On{q8BRCO1ikeU}: {UNKNOWN_DETOUR: Priority: 0}[ScreenshotTool::]Celeste.Mod.Scre
    IL_0210: ldloc.3
    IL_0211: call Celeste.Player/ChaserStateSound Celeste.Player/ChaserState::get_Item(System.Int32)
    IL_0216: ldfld System.String Celeste.Player/ChaserStateSound::Event
-   IL_021b: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.String,Celeste.SoundSource>::ContainsKey(!0)
+   IL_021b: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.String,Celeste.SoundSource>::ContainsKey(TKey)
    IL_0220: brtrue.s IL_0297
    IL_0222: ldarg.0
    IL_0223: ldfld System.Collections.Generic.List`1<Celeste.SoundSource> Celeste.BadelineOldsite::inactiveLoopingSounds
@@ -215,7 +215,7 @@ On{q8BRCO1ikeU}: {UNKNOWN_DETOUR: Priority: 0}[ScreenshotTool::]Celeste.Mod.Scre
    IL_0284: call Celeste.Player/ChaserStateSound Celeste.Player/ChaserState::get_Item(System.Int32)
    IL_0289: ldfld System.String Celeste.Player/ChaserStateSound::Event
    IL_028e: ldloc.s V_4
-   IL_0290: callvirt System.Void System.Collections.Generic.Dictionary`2<System.String,Celeste.SoundSource>::Add(!0,!1)
+   IL_0290: callvirt System.Void System.Collections.Generic.Dictionary`2<System.String,Celeste.SoundSource>::Add(TKey,TValue)
    IL_0295: br.s IL_02f5
    IL_0297: ldloca.s V_2
    IL_0299: ldloc.3
@@ -232,7 +232,7 @@ On{q8BRCO1ikeU}: {UNKNOWN_DETOUR: Priority: 0}[ScreenshotTool::]Celeste.Mod.Scre
    IL_02b3: call Celeste.Player/ChaserStateSound Celeste.Player/ChaserState::get_Item(System.Int32)
    IL_02b8: ldfld System.String Celeste.Player/ChaserStateSound::Event
    IL_02bd: ldloca.s V_5
-   IL_02bf: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.String,Celeste.SoundSource>::TryGetValue(!0,!1&)
+   IL_02bf: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.String,Celeste.SoundSource>::TryGetValue(TKey,TValue&)
    IL_02c4: brfalse.s IL_02f5
    IL_02c6: ldloc.s V_5
    IL_02c8: ldc.i4.1
@@ -244,7 +244,7 @@ On{q8BRCO1ikeU}: {UNKNOWN_DETOUR: Priority: 0}[ScreenshotTool::]Celeste.Mod.Scre
    IL_02d7: ldloc.3
    IL_02d8: call Celeste.Player/ChaserStateSound Celeste.Player/ChaserState::get_Item(System.Int32)
    IL_02dd: ldfld System.String Celeste.Player/ChaserStateSound::Event
-   IL_02e2: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.String,Celeste.SoundSource>::Remove(!0)
+   IL_02e2: callvirt System.Boolean System.Collections.Generic.Dictionary`2<System.String,Celeste.SoundSource>::Remove(TKey)
    IL_02e7: pop
    IL_02e8: ldarg.0
    IL_02e9: ldfld System.Collections.Generic.List`1<Celeste.SoundSource> Celeste.BadelineOldsite::inactiveLoopingSounds

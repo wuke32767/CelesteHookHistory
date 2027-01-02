@@ -41,11 +41,11 @@
 [V_40] System.Int32
    IL_0000: call System.Void Celeste.AreaData::orig_Load()
    IL_0005: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
-   IL_000a: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.AreaData>::GetEnumerator()
+   IL_000a: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.AreaData>::GetEnumerator()
    IL_000f: stloc.1
    IL_0010: br IL_0099
    IL_0015: ldloca.s V_1
-   IL_0017: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.AreaData>::get_Current()
+   IL_0017: call T System.Collections.Generic.List`1/Enumerator<Celeste.AreaData>::get_Current()
    IL_001c: stloc.2
    IL_001d: ldloc.2
    IL_001e: ldstr "Celeste/"
@@ -132,7 +132,7 @@
    IL_00ec: newobj System.Void System.Func`2<Celeste.Mod.ModAsset,System.Boolean>::.ctor(System.Object,System.IntPtr)
    IL_00f1: dup
    IL_00f2: stsfld System.Func`2<Celeste.Mod.ModAsset,System.Boolean> Celeste.AreaData/<>c::<>9__31_0
-   IL_00f7: call System.Collections.Generic.IEnumerable`1<!!0> System.Linq.Enumerable::Where<Celeste.Mod.ModAsset>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,System.Boolean>)
+   IL_00f7: call System.Collections.Generic.IEnumerable`1<TSource> System.Linq.Enumerable::Where<Celeste.Mod.ModAsset>(System.Collections.Generic.IEnumerable`1<TSource>,System.Func`2<TSource,System.Boolean>)
    IL_00fc: callvirt System.Collections.Generic.IEnumerator`1<!0> System.Collections.Generic.IEnumerable`1<Celeste.Mod.ModAsset>::GetEnumerator()
    IL_0101: stloc.s V_9
    IL_0103: br IL_04e7
@@ -432,11 +432,11 @@
    IL_04a9: brfalse.s IL_04b9
    IL_04ab: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
    IL_04b0: ldloc.s V_12
-   IL_04b2: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaData>::Add(!0)
+   IL_04b2: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaData>::Add(T)
    IL_04b7: br.s IL_04c1
    IL_04b9: ldloc.0
    IL_04ba: ldloc.s V_12
-   IL_04bc: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaData>::Add(!0)
+   IL_04bc: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaData>::Add(T)
    IL_04c1: ldloc.s V_12
    IL_04c3: ldsfld System.Action`1<Celeste.Level> Celeste.AreaData/<>c::<>9__31_2
    IL_04c8: dup
@@ -464,7 +464,7 @@
    IL_050c: endfinally
    IL_050d: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
    IL_0512: ldloc.0
-   IL_0513: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaData>::AddRange(System.Collections.Generic.IEnumerable`1<!0>)
+   IL_0513: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaData>::AddRange(System.Collections.Generic.IEnumerable`1<T>)
    IL_0518: ldc.i4.0
    IL_0519: stloc.s V_19
    IL_051b: br.s IL_0581
@@ -473,13 +473,13 @@
    IL_0524: ldloc.s V_20
    IL_0526: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
    IL_052b: ldloc.s V_19
-   IL_052d: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
+   IL_052d: callvirt T System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
    IL_0532: stfld Celeste.AreaData Celeste.AreaData/<>c__DisplayClass31_0::area
    IL_0537: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
    IL_053c: ldloc.s V_20
    IL_053e: ldftn System.Boolean Celeste.AreaData/<>c__DisplayClass31_0::<Load>b__3(Celeste.AreaData)
    IL_0544: newobj System.Void System.Predicate`1<Celeste.AreaData>::.ctor(System.Object,System.IntPtr)
-   IL_0549: callvirt System.Int32 System.Collections.Generic.List`1<Celeste.AreaData>::FindIndex(System.Predicate`1<!0>)
+   IL_0549: callvirt System.Int32 System.Collections.Generic.List`1<Celeste.AreaData>::FindIndex(System.Predicate`1<T>)
    IL_054e: stloc.s V_21
    IL_0550: ldloc.s V_21
    IL_0552: ldloc.s V_19
@@ -488,7 +488,7 @@
    IL_055b: ldloc.s V_21
    IL_055d: ldloc.s V_20
    IL_055f: ldfld Celeste.AreaData Celeste.AreaData/<>c__DisplayClass31_0::area
-   IL_0564: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaData>::set_Item(System.Int32,!0)
+   IL_0564: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaData>::set_Item(System.Int32,T)
    IL_0569: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
    IL_056e: ldloc.s V_19
    IL_0570: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaData>::RemoveAt(System.Int32)
@@ -514,7 +514,7 @@
    IL_05a4: newobj System.Void System.Comparison`1<Celeste.AreaData>::.ctor(System.Object,System.IntPtr)
    IL_05a9: dup
    IL_05aa: stsfld System.Comparison`1<Celeste.AreaData> Celeste.AreaData/<>O::<0>__AreaComparison
-   IL_05af: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaData>::Sort(System.Comparison`1<!0>)
+   IL_05af: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaData>::Sort(System.Comparison`1<T>)
    IL_05b4: ldc.i4.0
    IL_05b5: stloc.s V_22
    IL_05b7: br IL_0749
@@ -522,7 +522,7 @@
    IL_05c1: stloc.s V_23
    IL_05c3: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
    IL_05c8: ldloc.s V_22
-   IL_05ca: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
+   IL_05ca: callvirt T System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
    IL_05cf: stloc.s V_24
    IL_05d1: ldloc.s V_23
    IL_05d3: ldloc.s V_24
@@ -535,7 +535,7 @@
    IL_05eb: ldloc.s V_23
    IL_05ed: ldftn System.Boolean Celeste.AreaData/<>c__DisplayClass31_1::<Load>b__4(Celeste.AreaData)
    IL_05f3: newobj System.Void System.Predicate`1<Celeste.AreaData>::.ctor(System.Object,System.IntPtr)
-   IL_05f8: callvirt System.Int32 System.Collections.Generic.List`1<Celeste.AreaData>::FindIndex(System.Predicate`1<!0>)
+   IL_05f8: callvirt System.Int32 System.Collections.Generic.List`1<Celeste.AreaData>::FindIndex(System.Predicate`1<T>)
    IL_05fd: stloc.s V_25
    IL_05ff: ldloc.s V_25
    IL_0601: ldc.i4.m1
@@ -562,7 +562,7 @@
    IL_0636: br IL_0732
    IL_063b: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
    IL_0640: ldloc.s V_29
-   IL_0642: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
+   IL_0642: callvirt T System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
    IL_0647: stloc.s V_30
    IL_0649: ldloc.s V_30
    IL_064b: ldfld Celeste.ModeProperties[] Celeste.AreaData::Mode
@@ -660,7 +660,7 @@
    IL_075d: br IL_0937
    IL_0762: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
    IL_0767: ldloc.s V_36
-   IL_0769: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
+   IL_0769: callvirt T System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
    IL_076e: stloc.s V_37
    IL_0770: ldloc.s V_37
    IL_0772: ldloc.s V_36
@@ -692,7 +692,7 @@
    IL_07af: ldloc.s V_37
    IL_07b1: ldflda Celeste.ModeProperties[] Celeste.AreaData::Mode
    IL_07b6: ldloc.s V_38
-   IL_07b8: call System.Void System.Array::Resize<Celeste.ModeProperties>(!!0[]&,System.Int32)
+   IL_07b8: call System.Void System.Array::Resize<Celeste.ModeProperties>(T[]&,System.Int32)
    IL_07bd: ldstr "AreaData"
    IL_07c2: ldstr "{0}: {1} - {2} sides"
    IL_07c7: ldloc.s V_36

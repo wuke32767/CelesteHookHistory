@@ -30,11 +30,11 @@
    IL_005b: ldfld System.Collections.Generic.List`1<System.String> Celeste.Mod.UI.OuiMapList::sets
    IL_0060: callvirt System.Void System.Collections.Generic.List`1<System.String>::Clear()
    IL_0065: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
-   IL_006a: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.AreaData>::GetEnumerator()
+   IL_006a: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.AreaData>::GetEnumerator()
    IL_006f: stloc.0
    IL_0070: br.s IL_00b3
    IL_0072: ldloca.s V_0
-   IL_0074: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.AreaData>::get_Current()
+   IL_0074: call T System.Collections.Generic.List`1/Enumerator<Celeste.AreaData>::get_Current()
    IL_0079: castclass Celeste.AreaData
    IL_007e: callvirt System.String Celeste.AreaData::get_LevelSet()
    IL_0083: stloc.1
@@ -50,12 +50,12 @@
    IL_0099: ldarg.0
    IL_009a: ldfld System.Collections.Generic.List`1<System.String> Celeste.Mod.UI.OuiMapList::sets
    IL_009f: ldloc.1
-   IL_00a0: callvirt System.Boolean System.Collections.Generic.List`1<System.String>::Contains(!0)
+   IL_00a0: callvirt System.Boolean System.Collections.Generic.List`1<System.String>::Contains(T)
    IL_00a5: brtrue.s IL_00b3
    IL_00a7: ldarg.0
    IL_00a8: ldfld System.Collections.Generic.List`1<System.String> Celeste.Mod.UI.OuiMapList::sets
    IL_00ad: ldloc.1
-   IL_00ae: callvirt System.Void System.Collections.Generic.List`1<System.String>::Add(!0)
+   IL_00ae: callvirt System.Void System.Collections.Generic.List`1<System.String>::Add(T)
    IL_00b3: ldloca.s V_0
    IL_00b5: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.AreaData>::MoveNext()
    IL_00ba: brtrue.s IL_0072

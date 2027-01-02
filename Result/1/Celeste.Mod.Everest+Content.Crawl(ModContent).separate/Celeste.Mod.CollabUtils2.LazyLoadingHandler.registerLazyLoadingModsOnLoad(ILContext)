@@ -7,11 +7,11 @@
 [V_6] Celeste.Mod.ModAsset
    IL_0000: ldsfld System.Collections.Generic.List`1<Celeste.Mod.ModContent> Celeste.Mod.Everest/Content::Mods
    IL_0005: ldarg.0
-   IL_0006: callvirt System.Boolean System.Collections.Generic.List`1<Celeste.Mod.ModContent>::Contains(!0)
+   IL_0006: callvirt System.Boolean System.Collections.Generic.List`1<Celeste.Mod.ModContent>::Contains(T)
    IL_000b: brtrue.s IL_0018
    IL_000d: ldsfld System.Collections.Generic.List`1<Celeste.Mod.ModContent> Celeste.Mod.Everest/Content::Mods
    IL_0012: ldarg.0
-   IL_0013: callvirt System.Void System.Collections.Generic.List`1<Celeste.Mod.ModContent>::Add(!0)
+   IL_0013: callvirt System.Void System.Collections.Generic.List`1<Celeste.Mod.ModContent>::Add(T)
    IL_0018: ldarg.0
    IL_0019: callvirt System.Void Celeste.Mod.ModContent::_Crawl()
  + IL_10000: ldarg.0 @ [CollabUtils2::]Celeste.Mod.CollabUtils2.LazyLoadingHandler.registerLazyLoadingModsOnLoad(ILContext)
@@ -46,11 +46,11 @@
    IL_006b: stsfld System.Diagnostics.Stopwatch Celeste.Celeste::LoadTimer
    IL_0070: ldarg.0
    IL_0071: ldfld System.Collections.Generic.List`1<Celeste.Mod.ModAsset> Celeste.Mod.ModContent::List
-   IL_0076: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.Mod.ModAsset>::GetEnumerator()
+   IL_0076: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.Mod.ModAsset>::GetEnumerator()
    IL_007b: stloc.s V_5
    IL_007d: br.s IL_009c
    IL_007f: ldloca.s V_5
-   IL_0081: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.Mod.ModAsset>::get_Current()
+   IL_0081: call T System.Collections.Generic.List`1/Enumerator<Celeste.Mod.ModAsset>::get_Current()
    IL_0086: stloc.s V_6
    IL_0088: ldloc.s V_6
    IL_008a: ldfld System.String Celeste.Mod.ModAsset::PathVirtual

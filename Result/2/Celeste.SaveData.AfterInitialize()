@@ -103,11 +103,11 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_00c7: newobj System.Void System.Collections.Generic.List`1<Celeste.AreaStats>::.ctor()
    IL_00cc: stfld System.Collections.Generic.List`1<Celeste.AreaStats> Celeste.SaveData::Areas
    IL_00d1: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
-   IL_00d6: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.AreaData>::GetEnumerator()
+   IL_00d6: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.AreaData>::GetEnumerator()
    IL_00db: stloc.s V_5
    IL_00dd: br IL_019c
    IL_00e2: ldloca.s V_5
-   IL_00e4: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.AreaData>::get_Current()
+   IL_00e4: call T System.Collections.Generic.List`1/Enumerator<Celeste.AreaData>::get_Current()
    IL_00e9: castclass Celeste.AreaData
    IL_00ee: stloc.s V_6
    IL_00f0: newobj System.Void Celeste.SaveData/<>c__DisplayClass62_0::.ctor()
@@ -121,25 +121,25 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_010b: ldloc.s V_7
    IL_010d: ldftn System.Boolean Celeste.SaveData/<>c__DisplayClass62_0::<AfterInitialize>b__1(Celeste.LevelSetStats)
    IL_0113: newobj System.Void System.Predicate`1<Celeste.LevelSetStats>::.ctor(System.Object,System.IntPtr)
-   IL_0118: callvirt System.Boolean System.Collections.Generic.List`1<Celeste.LevelSetStats>::Exists(System.Predicate`1<!0>)
+   IL_0118: callvirt System.Boolean System.Collections.Generic.List`1<Celeste.LevelSetStats>::Exists(System.Predicate`1<T>)
    IL_011d: brtrue IL_019c
    IL_0122: ldarg.0
    IL_0123: ldfld System.Collections.Generic.List`1<Celeste.LevelSetStats> Celeste.SaveData::LevelSetRecycleBin
    IL_0128: ldloc.s V_7
    IL_012a: ldftn System.Boolean Celeste.SaveData/<>c__DisplayClass62_0::<AfterInitialize>b__2(Celeste.LevelSetStats)
    IL_0130: newobj System.Void System.Func`2<Celeste.LevelSetStats,System.Boolean>::.ctor(System.Object,System.IntPtr)
-   IL_0135: call !!0 System.Linq.Enumerable::FirstOrDefault<Celeste.LevelSetStats>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,System.Boolean>)
+   IL_0135: call TSource System.Linq.Enumerable::FirstOrDefault<Celeste.LevelSetStats>(System.Collections.Generic.IEnumerable`1<TSource>,System.Func`2<TSource,System.Boolean>)
    IL_013a: stloc.s V_8
    IL_013c: ldloc.s V_8
    IL_013e: brfalse.s IL_015d
    IL_0140: ldarg.0
    IL_0141: ldfld System.Collections.Generic.List`1<Celeste.LevelSetStats> Celeste.SaveData::LevelSets
    IL_0146: ldloc.s V_8
-   IL_0148: callvirt System.Void System.Collections.Generic.List`1<Celeste.LevelSetStats>::Add(!0)
+   IL_0148: callvirt System.Void System.Collections.Generic.List`1<Celeste.LevelSetStats>::Add(T)
    IL_014d: ldarg.0
    IL_014e: ldfld System.Collections.Generic.List`1<Celeste.LevelSetStats> Celeste.SaveData::LevelSetRecycleBin
    IL_0153: ldloc.s V_8
-   IL_0155: callvirt System.Boolean System.Collections.Generic.List`1<Celeste.LevelSetStats>::Remove(!0)
+   IL_0155: callvirt System.Boolean System.Collections.Generic.List`1<Celeste.LevelSetStats>::Remove(T)
    IL_015a: pop
    IL_015b: br.s IL_019c
    IL_015d: ldarg.0
@@ -160,7 +160,7 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_018c: ldarg.0
    IL_018d: ldfld System.Int32 Celeste.SaveData::UnlockedAreas
    IL_0192: callvirt System.Void Celeste.LevelSetStats::set_UnlockedAreas(System.Int32)
-   IL_0197: callvirt System.Void System.Collections.Generic.List`1<Celeste.LevelSetStats>::Add(!0)
+   IL_0197: callvirt System.Void System.Collections.Generic.List`1<Celeste.LevelSetStats>::Add(T)
    IL_019c: ldloca.s V_5
    IL_019e: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.AreaData>::MoveNext()
    IL_01a3: brtrue IL_00e2
@@ -178,7 +178,7 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_01c9: ldarg.0
    IL_01ca: ldfld System.Collections.Generic.List`1<Celeste.LevelSetStats> Celeste.SaveData::LevelSets
    IL_01cf: ldloc.s V_9
-   IL_01d1: callvirt !0 System.Collections.Generic.List`1<Celeste.LevelSetStats>::get_Item(System.Int32)
+   IL_01d1: callvirt T System.Collections.Generic.List`1<Celeste.LevelSetStats>::get_Item(System.Int32)
    IL_01d6: stfld Celeste.LevelSetStats Celeste.SaveData/<>c__DisplayClass62_1::set
    IL_01db: ldloc.s V_10
    IL_01dd: ldfld Celeste.LevelSetStats Celeste.SaveData/<>c__DisplayClass62_1::set
@@ -212,20 +212,20 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_023b: ldloc.s V_10
    IL_023d: ldftn System.Boolean Celeste.SaveData/<>c__DisplayClass62_1::<AfterInitialize>b__6(Celeste.LevelSetStats)
    IL_0243: newobj System.Void System.Func`2<Celeste.LevelSetStats,System.Boolean>::.ctor(System.Object,System.IntPtr)
-   IL_0248: call !!0 System.Linq.Enumerable::FirstOrDefault<Celeste.LevelSetStats>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,System.Boolean>)
+   IL_0248: call TSource System.Linq.Enumerable::FirstOrDefault<Celeste.LevelSetStats>(System.Collections.Generic.IEnumerable`1<TSource>,System.Func`2<TSource,System.Boolean>)
    IL_024d: stloc.s V_16
    IL_024f: ldloc.s V_16
    IL_0251: brfalse.s IL_0261
    IL_0253: ldarg.0
    IL_0254: ldfld System.Collections.Generic.List`1<Celeste.LevelSetStats> Celeste.SaveData::LevelSetRecycleBin
    IL_0259: ldloc.s V_16
-   IL_025b: callvirt System.Boolean System.Collections.Generic.List`1<Celeste.LevelSetStats>::Remove(!0)
+   IL_025b: callvirt System.Boolean System.Collections.Generic.List`1<Celeste.LevelSetStats>::Remove(T)
    IL_0260: pop
    IL_0261: ldarg.0
    IL_0262: ldfld System.Collections.Generic.List`1<Celeste.LevelSetStats> Celeste.SaveData::LevelSetRecycleBin
    IL_0267: ldloc.s V_10
    IL_0269: ldfld Celeste.LevelSetStats Celeste.SaveData/<>c__DisplayClass62_1::set
-   IL_026e: callvirt System.Void System.Collections.Generic.List`1<Celeste.LevelSetStats>::Add(!0)
+   IL_026e: callvirt System.Void System.Collections.Generic.List`1<Celeste.LevelSetStats>::Add(T)
    IL_0273: ldarg.0
    IL_0274: ldfld System.Collections.Generic.List`1<Celeste.LevelSetStats> Celeste.SaveData::LevelSets
    IL_0279: ldloc.s V_9
@@ -239,20 +239,20 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_0290: ldloc.s V_10
    IL_0292: ldftn System.Boolean Celeste.SaveData/<>c__DisplayClass62_1::<AfterInitialize>b__3(Celeste.AreaData)
    IL_0298: newobj System.Void System.Func`2<Celeste.AreaData,System.Boolean>::.ctor(System.Object,System.IntPtr)
-   IL_029d: call System.Int32 System.Linq.Enumerable::Count<Celeste.AreaData>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,System.Boolean>)
+   IL_029d: call System.Int32 System.Linq.Enumerable::Count<Celeste.AreaData>(System.Collections.Generic.IEnumerable`1<TSource>,System.Func`2<TSource,System.Boolean>)
    IL_02a2: stloc.s V_13
    IL_02a4: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
    IL_02a9: ldloc.s V_10
    IL_02ab: ldftn System.Boolean Celeste.SaveData/<>c__DisplayClass62_1::<AfterInitialize>b__4(Celeste.AreaData)
    IL_02b1: newobj System.Void System.Func`2<Celeste.AreaData,System.Boolean>::.ctor(System.Object,System.IntPtr)
-   IL_02b6: call System.Int32 System.Linq.Enumerable::Count<Celeste.AreaData>(System.Collections.Generic.IEnumerable`1<!!0>,System.Func`2<!!0,System.Boolean>)
+   IL_02b6: call System.Int32 System.Linq.Enumerable::Count<Celeste.AreaData>(System.Collections.Generic.IEnumerable`1<TSource>,System.Func`2<TSource,System.Boolean>)
    IL_02bb: stloc.s V_14
    IL_02bd: ldc.i4.0
    IL_02be: stloc.s V_17
    IL_02c0: br.s IL_031c
    IL_02c2: ldloc.s V_11
    IL_02c4: ldloc.s V_17
-   IL_02c6: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
+   IL_02c6: callvirt T System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
    IL_02cb: call Celeste.AreaData Celeste.AreaData::Get(Celeste.AreaStats)
    IL_02d0: stloc.s V_18
    IL_02d2: ldloc.s V_18
@@ -273,7 +273,7 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_02f4: stloc.s V_18
    IL_02f6: ldloc.s V_11
    IL_02f8: ldloc.s V_17
-   IL_02fa: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
+   IL_02fa: callvirt T System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
    IL_02ff: ldloc.s V_18
    IL_0301: brtrue.s IL_030a
    IL_0303: ldc.i4 2147483647
@@ -299,7 +299,7 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_033d: newobj System.Void System.Comparison`1<Celeste.AreaStats>::.ctor(System.Object,System.IntPtr)
    IL_0342: dup
    IL_0343: stsfld System.Comparison`1<Celeste.AreaStats> Celeste.SaveData/<>c::<>9__62_5
-   IL_0348: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaStats>::Sort(System.Comparison`1<!0>)
+   IL_0348: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaStats>::Sort(System.Comparison`1<T>)
    IL_034d: br.s IL_035f
    IL_034f: ldloc.s V_11
    IL_0351: ldloc.s V_11
@@ -316,7 +316,7 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_036d: callvirt System.Int32 System.Collections.Generic.List`1<Celeste.AreaStats>::get_Count()
    IL_0372: ldc.i4.1
    IL_0373: sub
-   IL_0374: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
+   IL_0374: callvirt T System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
    IL_0379: ldfld System.Int32 Celeste.AreaStats::ID
    IL_037e: ldc.i4 2147483647
    IL_0383: beq.s IL_034f
@@ -329,7 +329,7 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_0393: bge.s IL_03aa
    IL_0395: ldloc.s V_11
    IL_0397: ldloc.s V_19
-   IL_0399: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
+   IL_0399: callvirt T System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
    IL_039e: ldfld System.Int32 Celeste.AreaStats::ID
    IL_03a3: ldloc.s V_12
    IL_03a5: ldloc.s V_19
@@ -341,7 +341,7 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_03b0: ldloc.s V_19
    IL_03b2: add
    IL_03b3: newobj System.Void Celeste.AreaStats::.ctor(System.Int32)
-   IL_03b8: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaStats>::Insert(System.Int32,!0)
+   IL_03b8: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaStats>::Insert(System.Int32,T)
    IL_03bd: ldloc.s V_19
    IL_03bf: ldc.i4.1
    IL_03c0: add
@@ -369,8 +369,8 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_03f9: ldfld System.Int32 Celeste.AreaData::ID
    IL_03fe: ldloc.s V_12
    IL_0400: sub
-   IL_0401: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
-   IL_0406: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaStats>::Insert(System.Int32,!0)
+   IL_0401: callvirt T System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
+   IL_0406: callvirt System.Void System.Collections.Generic.List`1<Celeste.AreaStats>::Insert(System.Int32,T)
    IL_040b: ldloc.s V_20
    IL_040d: ldc.i4.1
    IL_040e: add
@@ -383,10 +383,10 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_041a: br.s IL_043e
    IL_041c: ldloc.s V_11
    IL_041e: ldloc.s V_21
-   IL_0420: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
+   IL_0420: callvirt T System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
    IL_0425: ldloc.s V_11
    IL_0427: ldloc.s V_21
-   IL_0429: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
+   IL_0429: callvirt T System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
    IL_042e: ldfld System.Int32 Celeste.AreaStats::ID
    IL_0433: callvirt System.Void Celeste.AreaStats::set_ID_Safe(System.Int32)
    IL_0438: ldloc.s V_21
@@ -404,7 +404,7 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_044f: br.s IL_0472
    IL_0451: ldloc.s V_11
    IL_0453: ldloc.s V_22
-   IL_0455: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
+   IL_0455: callvirt T System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
    IL_045a: ldfld Celeste.AreaModeStats[] Celeste.AreaStats::Modes
    IL_045f: ldc.i4.0
    IL_0460: ldelem.ref
@@ -488,11 +488,11 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_052e: callvirt System.Int32 Celeste.LevelSetStats::get_MaxArea()
    IL_0533: callvirt System.Void Celeste.LevelSetStats::set_UnlockedAreas(System.Int32)
    IL_0538: ldloc.s V_11
-   IL_053a: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.AreaStats>::GetEnumerator()
+   IL_053a: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.AreaStats>::GetEnumerator()
    IL_053f: stloc.s V_23
    IL_0541: br.s IL_054f
    IL_0543: ldloca.s V_23
-   IL_0545: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.AreaStats>::get_Current()
+   IL_0545: call T System.Collections.Generic.List`1/Enumerator<Celeste.AreaStats>::get_Current()
    IL_054a: callvirt System.Void Celeste.AreaStats::CleanCheckpoints()
    IL_054f: ldloca.s V_23
    IL_0551: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.AreaStats>::MoveNext()
@@ -513,11 +513,11 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_057b: blt IL_01c0
    IL_0580: ldarg.0
    IL_0581: ldfld System.Collections.Generic.List`1<Celeste.LevelSetStats> Celeste.SaveData::LevelSetRecycleBin
-   IL_0586: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.LevelSetStats>::GetEnumerator()
+   IL_0586: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.LevelSetStats>::GetEnumerator()
    IL_058b: stloc.s V_24
    IL_058d: br.s IL_059c
    IL_058f: ldloca.s V_24
-   IL_0591: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.LevelSetStats>::get_Current()
+   IL_0591: call T System.Collections.Generic.List`1/Enumerator<Celeste.LevelSetStats>::get_Current()
    IL_0596: ldarg.0
    IL_0597: stfld Celeste.SaveData Celeste.LevelSetStats::SaveData
    IL_059c: ldloca.s V_24
@@ -539,7 +539,7 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_05cf: newobj System.Void System.Comparison`1<Celeste.LevelSetStats>::.ctor(System.Object,System.IntPtr)
    IL_05d4: dup
    IL_05d5: stsfld System.Comparison`1<Celeste.LevelSetStats> Celeste.SaveData/<>c::<>9__62_0
-   IL_05da: callvirt System.Void System.Collections.Generic.List`1<Celeste.LevelSetStats>::Sort(System.Comparison`1<!0>)
+   IL_05da: callvirt System.Void System.Collections.Generic.List`1<Celeste.LevelSetStats>::Sort(System.Comparison`1<T>)
    IL_05df: ldarg.0
    IL_05e0: ldflda Celeste.AreaKey Celeste.SaveData::LastArea_Safe
    IL_05e5: ldfld System.Int32 Celeste.AreaKey::ID
@@ -625,7 +625,7 @@ On{Hun/g2639PA}: [ScugHelper::]Celeste.Mod.ScugHelper.MapHider.onSaveDataAfterIn
    IL_06de: ldarg.0
    IL_06df: ldfld System.Collections.Generic.List`1<Celeste.AreaStats> Celeste.SaveData::Areas
    IL_06e4: ldloc.s V_25
-   IL_06e6: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
+   IL_06e6: callvirt T System.Collections.Generic.List`1<Celeste.AreaStats>::get_Item(System.Int32)
    IL_06eb: stloc.s V_26
    IL_06ed: ldloc.s V_26
    IL_06ef: brfalse.s IL_073e

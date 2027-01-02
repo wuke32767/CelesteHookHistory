@@ -53,11 +53,11 @@
    IL_006c: ldarg.1
    IL_006d: ldfld Celeste.Leader Celeste.Player::Leader
    IL_0072: ldfld System.Collections.Generic.List`1<Celeste.Follower> Celeste.Leader::Followers
-   IL_0077: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.Follower>::GetEnumerator()
+   IL_0077: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.Follower>::GetEnumerator()
    IL_007c: stloc.s V_6
    IL_007e: br.s IL_00bf
    IL_0080: ldloca.s V_6
-   IL_0082: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.Follower>::get_Current()
+   IL_0082: call T System.Collections.Generic.List`1/Enumerator<Celeste.Follower>::get_Current()
    IL_0087: stloc.s V_7
    IL_0089: ldloc.s V_5
    IL_008b: ldloc.s V_7
@@ -73,7 +73,7 @@
    IL_00ae: ldloc.s V_7
    IL_00b0: callvirt Monocle.Entity Monocle.Component::get_Entity()
    IL_00b5: isinst Celeste.Mod.IStrawberry
-   IL_00ba: callvirt System.Void System.Collections.Generic.List`1<Celeste.Mod.IStrawberry>::Add(!0)
+   IL_00ba: callvirt System.Void System.Collections.Generic.List`1<Celeste.Mod.IStrawberry>::Add(T)
    IL_00bf: ldloca.s V_6
    IL_00c1: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.Follower>::MoveNext()
    IL_00c6: brtrue.s IL_0080
@@ -83,11 +83,11 @@
    IL_00d2: callvirt System.Void System.IDisposable::Dispose()
    IL_00d7: endfinally
    IL_00d8: ldloc.s V_4
-   IL_00da: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.Mod.IStrawberry>::GetEnumerator()
+   IL_00da: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.Mod.IStrawberry>::GetEnumerator()
    IL_00df: stloc.s V_8
    IL_00e1: br.s IL_00ef
    IL_00e3: ldloca.s V_8
-   IL_00e5: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.Mod.IStrawberry>::get_Current()
+   IL_00e5: call T System.Collections.Generic.List`1/Enumerator<Celeste.Mod.IStrawberry>::get_Current()
  + IL_10000: dup @ [DiamondBerry::]Celeste.Mod.DiamondBerry.Entities.DiamondBerry.HeartCollectRoutinePatch(ILContext)
  + IL_10001: call System.Void Celeste.Mod.DiamondBerry.Entities.DiamondBerry::CheckAndLogDiamondBerry(Celeste.Strawberry) @ [DiamondBerry::]Celeste.Mod.DiamondBerry.Entities.DiamondBerry.HeartCollectRoutinePatch(ILContext)
    IL_00ea: callvirt System.Void Celeste.Mod.IStrawberry::OnCollect()

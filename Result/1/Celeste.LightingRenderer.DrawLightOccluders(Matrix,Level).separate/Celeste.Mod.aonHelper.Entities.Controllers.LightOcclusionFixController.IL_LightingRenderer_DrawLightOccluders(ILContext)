@@ -52,11 +52,11 @@
    IL_0029: callvirt System.Collections.Generic.List`1<Monocle.Component> Monocle.Tracker::GetComponents<Celeste.EffectCutout>()
    IL_002e: stloc.2
    IL_002f: ldloc.1
-   IL_0030: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
+   IL_0030: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
    IL_0035: stloc.3
    IL_0036: br.s IL_0085
    IL_0038: ldloca.s V_3
-   IL_003a: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Component>::get_Current()
+   IL_003a: call T System.Collections.Generic.List`1/Enumerator<Monocle.Component>::get_Current()
    IL_003f: castclass Celeste.LightOcclude
    IL_0044: stloc.s V_4
    IL_0046: ldloc.s V_4
@@ -142,11 +142,11 @@
    IL_0131: callvirt Microsoft.Xna.Framework.Color Celeste.LightingRenderer::GetMask(System.Int32,System.Single,System.Single)
    IL_0136: stloc.s V_10
    IL_0138: ldloc.1
-   IL_0139: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
+   IL_0139: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
    IL_013e: stloc.3
    IL_013f: br IL_032a
    IL_0144: ldloca.s V_3
-   IL_0146: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Component>::get_Current()
+   IL_0146: call T System.Collections.Generic.List`1/Enumerator<Monocle.Component>::get_Current()
    IL_014b: castclass Celeste.LightOcclude
    IL_0150: stloc.s V_17
    IL_0152: ldloc.s V_17
@@ -744,11 +744,11 @@
    IL_0745: ldloc.s V_15
    IL_0747: blt IL_066d
    IL_074c: ldloc.2
-   IL_074d: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
+   IL_074d: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Monocle.Component>::GetEnumerator()
    IL_0752: stloc.3
    IL_0753: br IL_07f5
    IL_0758: ldloca.s V_3
-   IL_075a: call !0 System.Collections.Generic.List`1/Enumerator<Monocle.Component>::get_Current()
+   IL_075a: call T System.Collections.Generic.List`1/Enumerator<Monocle.Component>::get_Current()
    IL_075f: castclass Celeste.EffectCutout
    IL_0764: stloc.s V_32
    IL_0766: ldloc.s V_32
@@ -883,7 +883,7 @@
    IL_08d6: stloc.s V_37
    IL_08d8: br.s IL_0912
    IL_08da: ldloca.s V_37
-   IL_08dc: call !0 System.Collections.Generic.List`1/Enumerator<Microsoft.Xna.Framework.Graphics.EffectPass>::get_Current()
+   IL_08dc: call T System.Collections.Generic.List`1/Enumerator<Microsoft.Xna.Framework.Graphics.EffectPass>::get_Current()
    IL_08e1: callvirt System.Void Microsoft.Xna.Framework.Graphics.EffectPass::Apply()
    IL_08e6: call Monocle.Engine Monocle.Engine::get_Instance()
    IL_08eb: callvirt Microsoft.Xna.Framework.Graphics.GraphicsDevice Microsoft.Xna.Framework.Game::get_GraphicsDevice()
@@ -900,7 +900,7 @@
    IL_0906: ldfld System.Int32 Celeste.LightingRenderer::indexCount
    IL_090b: ldc.i4.3
    IL_090c: div
-   IL_090d: callvirt System.Void Microsoft.Xna.Framework.Graphics.GraphicsDevice::DrawUserIndexedPrimitives<Microsoft.Xna.Framework.Graphics.VertexPositionColor>(Microsoft.Xna.Framework.Graphics.PrimitiveType,!!0[],System.Int32,System.Int32,System.Int32[],System.Int32,System.Int32)
+   IL_090d: callvirt System.Void Microsoft.Xna.Framework.Graphics.GraphicsDevice::DrawUserIndexedPrimitives<Microsoft.Xna.Framework.Graphics.VertexPositionColor>(Microsoft.Xna.Framework.Graphics.PrimitiveType,T[],System.Int32,System.Int32,System.Int32[],System.Int32,System.Int32)
    IL_0912: ldloca.s V_37
    IL_0914: call System.Boolean System.Collections.Generic.List`1/Enumerator<Microsoft.Xna.Framework.Graphics.EffectPass>::MoveNext()
    IL_0919: brtrue.s IL_08da

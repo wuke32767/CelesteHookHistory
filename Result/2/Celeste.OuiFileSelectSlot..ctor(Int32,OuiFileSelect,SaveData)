@@ -96,11 +96,11 @@ On{7w07MWFm1JU}: {UNKNOWN_DETOUR: Priority: 0}[XaphanHelper::]Celeste.Mod.Xaphan
    IL_00f9: stfld System.Int32 Celeste.OuiFileSelectSlot::FurthestArea
    IL_00fe: ldarg.3
    IL_00ff: callvirt System.Collections.Generic.List`1<Celeste.AreaStats> Celeste.SaveData::get_Areas_Safe()
-   IL_0104: callvirt System.Collections.Generic.List`1/Enumerator<!0> System.Collections.Generic.List`1<Celeste.AreaStats>::GetEnumerator()
+   IL_0104: callvirt System.Collections.Generic.List`1/Enumerator<T> System.Collections.Generic.List`1<Celeste.AreaStats>::GetEnumerator()
    IL_0109: stloc.3
    IL_010a: br IL_01aa
    IL_010f: ldloca.s V_3
-   IL_0111: call !0 System.Collections.Generic.List`1/Enumerator<Celeste.AreaStats>::get_Current()
+   IL_0111: call T System.Collections.Generic.List`1/Enumerator<Celeste.AreaStats>::get_Current()
    IL_0116: stloc.s V_4
    IL_0118: ldloc.s V_4
    IL_011a: callvirt System.Int32 Celeste.AreaStats::get_ID_Safe()
@@ -111,13 +111,13 @@ On{7w07MWFm1JU}: {UNKNOWN_DETOUR: Priority: 0}[XaphanHelper::]Celeste.Mod.Xaphan
    IL_012c: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
    IL_0131: ldloc.s V_4
    IL_0133: callvirt System.Int32 Celeste.AreaStats::get_ID_Safe()
-   IL_0138: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
+   IL_0138: callvirt T System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
    IL_013d: callvirt System.Boolean Celeste.AreaData::get_Interlude_Safe()
    IL_0142: brtrue.s IL_01aa
    IL_0144: ldsfld System.Collections.Generic.List`1<Celeste.AreaData> Celeste.AreaData::Areas
    IL_0149: ldloc.s V_4
    IL_014b: callvirt System.Int32 Celeste.AreaStats::get_ID_Safe()
-   IL_0150: callvirt !0 System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
+   IL_0150: callvirt T System.Collections.Generic.List`1<Celeste.AreaData>::get_Item(System.Int32)
    IL_0155: ldfld System.Boolean Celeste.AreaData::CanFullClear
    IL_015a: brfalse.s IL_01aa
    IL_015c: ldc.i4.3
@@ -147,11 +147,11 @@ On{7w07MWFm1JU}: {UNKNOWN_DETOUR: Priority: 0}[XaphanHelper::]Celeste.Mod.Xaphan
    IL_018c: ldfld System.Collections.Generic.List`1<System.Boolean> Celeste.OuiFileSelectSlot::Cassettes
    IL_0191: ldloc.s V_4
    IL_0193: ldfld System.Boolean Celeste.AreaStats::Cassette
-   IL_0198: callvirt System.Void System.Collections.Generic.List`1<System.Boolean>::Add(!0)
+   IL_0198: callvirt System.Void System.Collections.Generic.List`1<System.Boolean>::Add(T)
    IL_019d: ldarg.0
    IL_019e: ldfld System.Collections.Generic.List`1<System.Boolean[]> Celeste.OuiFileSelectSlot::HeartGems
    IL_01a3: ldloc.s V_5
-   IL_01a5: callvirt System.Void System.Collections.Generic.List`1<System.Boolean[]>::Add(!0)
+   IL_01a5: callvirt System.Void System.Collections.Generic.List`1<System.Boolean[]>::Add(T)
    IL_01aa: ldloca.s V_3
    IL_01ac: call System.Boolean System.Collections.Generic.List`1/Enumerator<Celeste.AreaStats>::MoveNext()
    IL_01b1: brtrue IL_010f
