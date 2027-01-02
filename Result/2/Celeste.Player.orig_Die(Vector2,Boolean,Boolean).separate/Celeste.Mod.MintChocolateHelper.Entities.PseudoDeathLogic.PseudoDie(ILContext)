@@ -33,8 +33,8 @@
    IL_0051: ldarg.0
    IL_0052: ldfld Celeste.SoundSource Celeste.Player::wallSlideSfx
    IL_0057: callvirt System.Void Celeste.Player::Stop(Celeste.SoundSource)
- + IL_10000: call System.Boolean Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath::PseudoDeadDontRegisterDeathInStats() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
- + IL_10001: brtrue IL_009a @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
+ + IL_10000: call System.Boolean Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic::get_PseudoDeadDontRegisterDeathInStats() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
+ + IL_10001: brtrue IL_009a @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
    IL_005c: ldarg.3
    IL_005d: brfalse.s IL_009a
    IL_005f: ldloc.0
@@ -98,19 +98,19 @@
    IL_011d: ldarg.0
    IL_011e: ldc.i4.1
    IL_011f: callvirt System.Void Celeste.Player::set_Dead(System.Boolean)
- + IL_10002: call System.Boolean Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath::PseudoDeadKeepFollowers() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
- + IL_10003: brtrue IL_012f @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
+ + IL_10002: call System.Boolean Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic::get_PseudoDeadKeepFollowers() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
+ + IL_10003: brtrue IL_012f @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
    IL_0124: ldarg.0
    IL_0125: ldfld Celeste.Leader Celeste.Player::Leader
    IL_012a: callvirt System.Void Celeste.Leader::LoseFollowers()
    IL_012f: ldarg.0
    IL_0130: ldc.i4 -1000000
    IL_0135: call System.Void Monocle.Entity::set_Depth(System.Int32)
- + IL_10004: call System.Void Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath::StoreSpeed() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
+ + IL_10004: call System.Void Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic::StoreSpeed() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
    IL_013a: ldarg.0
    IL_013b: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_Zero()
    IL_0140: stfld Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
- + IL_10005: call System.Void Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath::SetState() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
+ + IL_10005: call System.Void Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic::SetState() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
    IL_0145: ldarg.0
    IL_0146: ldfld Monocle.StateMachine Celeste.Player::StateMachine
    IL_014b: ldc.i4.1
@@ -118,7 +118,7 @@
    IL_0151: ldarg.0
    IL_0152: ldc.i4.0
    IL_0153: stfld System.Boolean Monocle.Entity::Collidable
- + IL_10006: call System.Void Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath::SetVisible() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
+ + IL_10006: call System.Void Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic::SetVisible() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
    IL_0158: ldarg.0
    IL_0159: callvirt System.Void Celeste.Player::Drop()
    IL_015e: ldarg.0
@@ -157,17 +157,17 @@
    IL_01be: call Monocle.Scene Monocle.Entity::get_Scene()
    IL_01c3: ldloc.2
    IL_01c4: callvirt System.Void Monocle.Scene::Add(Monocle.Entity)
- + IL_10007: call System.Boolean Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath::PlayerCanPseudoDie() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
- + IL_10008: brtrue IL_10009 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
+ + IL_10007: call System.Boolean Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic::get_PlayerCanPseudoDie() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
+ + IL_10008: brtrue IL_10009 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
    IL_01c9: ldarg.0
    IL_01ca: call Monocle.Scene Monocle.Entity::get_Scene()
    IL_01cf: ldarg.0
    IL_01d0: callvirt System.Void Monocle.Scene::Remove(Monocle.Entity)
- + IL_10009: call System.Void Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath::SetPseudoDie() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
+ + IL_10009: call System.Void Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic::SetPseudoDie() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
    IL_01d5: ldarg.0
    IL_01d6: call Monocle.Scene Monocle.Entity::get_Scene()
    IL_01db: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
-   IL_01e0: callvirt !!0 Monocle.Tracker::GetEntity<Celeste.Lookout>()
+   IL_01e0: callvirt T Monocle.Tracker::GetEntity<Celeste.Lookout>()
    IL_01e5: stloc.3
    IL_01e6: ldloc.3
    IL_01e7: brfalse.s IL_01ef

@@ -1,7 +1,7 @@
 On{ifqsHyrExRY}: [GooberHelper::]Celeste.Mod.GooberHelper.Triggers.GooberHelperOptions.patch_Player_Die(orig_Die,Player,Vector2,Boolean,Boolean)
 IL: {GoldenTrainer.GoldenTrainerModule::RespawnInRoomWithBerry: Priority: -1}[GoldenTrainer::]GoldenTrainer.GoldenTrainerModule.RespawnInRoomWithBerry(ILContext)
 IL: [FrostTempleHelper::]FrostHelper.TweakManagers.ChangeDashSpeedOnce.DiePatch(ILContext)
-IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
+IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
 IL: [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
 IL: [EndersExtras::]Celeste.Mod.EndersExtras.EndersExtrasModule.Hook_ILOrigDie(ILContext)
 IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHook>b__0(ILContext)
@@ -43,8 +43,8 @@ IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHo
    IL_0052: ldfld Celeste.SoundSource Celeste.Player::wallSlideSfx
    IL_0057: callvirt System.Void Celeste.Player::Stop(Celeste.SoundSource)
  + IL_10001: call System.Void FrostHelper.TweakManagers.ChangeDashSpeedOnce::Reset() @ [FrostTempleHelper::]FrostHelper.TweakManagers.ChangeDashSpeedOnce.DiePatch(ILContext)
- + IL_10002: call System.Boolean Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath::PseudoDeadDontRegisterDeathInStats() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
- + IL_10003: brtrue IL_009a @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
+ + IL_10002: call System.Boolean Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic::get_PseudoDeadDontRegisterDeathInStats() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
+ + IL_10003: brtrue IL_009a @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
    IL_005c: ldarg.3
    IL_005d: brfalse.s IL_009a
    IL_005f: ldloc.0
@@ -110,8 +110,8 @@ IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHo
    IL_011d: ldarg.0
    IL_011e: ldc.i4.1
    IL_011f: callvirt System.Void Celeste.Player::set_Dead(System.Boolean)
- + IL_10006: call System.Boolean Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath::PseudoDeadKeepFollowers() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
- + IL_10007: brtrue IL_012f @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
+ + IL_10006: call System.Boolean Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic::get_PseudoDeadKeepFollowers() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
+ + IL_10007: brtrue IL_012f @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
  + IL_10008: call System.Boolean Celeste.Mod.EndHelper.Utils.Utils_DeathHandler::CheckPlayerDeathSkipLoseFollowers() @ [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
  + IL_10009: brtrue.s IL_012f @ [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
    IL_0124: ldarg.0
@@ -120,11 +120,11 @@ IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHo
    IL_012f: ldarg.0
    IL_0130: ldc.i4 -1000000
    IL_0135: call System.Void Monocle.Entity::set_Depth(System.Int32)
- + IL_1000a: call System.Void Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath::StoreSpeed() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
+ + IL_1000a: call System.Void Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic::StoreSpeed() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
    IL_013a: ldarg.0
    IL_013b: call Microsoft.Xna.Framework.Vector2 Microsoft.Xna.Framework.Vector2::get_Zero()
    IL_0140: stfld Microsoft.Xna.Framework.Vector2 Celeste.Player::Speed
- + IL_1000b: call System.Void Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath::SetState() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
+ + IL_1000b: call System.Void Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic::SetState() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
    IL_0145: ldarg.0
    IL_0146: ldfld Monocle.StateMachine Celeste.Player::StateMachine
    IL_014b: ldc.i4.1
@@ -132,7 +132,7 @@ IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHo
    IL_0151: ldarg.0
    IL_0152: ldc.i4.0
    IL_0153: stfld System.Boolean Monocle.Entity::Collidable
- + IL_1000c: call System.Void Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath::SetVisible() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
+ + IL_1000c: call System.Void Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic::SetVisible() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
    IL_0158: ldarg.0
    IL_0159: callvirt System.Void Celeste.Player::Drop()
    IL_015e: ldarg.0
@@ -178,8 +178,8 @@ IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHo
    IL_01be: call Monocle.Scene Monocle.Entity::get_Scene()
    IL_01c3: ldloc.2
    IL_01c4: callvirt System.Void Monocle.Scene::Add(Monocle.Entity)
- + IL_10013: call System.Boolean Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath::PlayerCanPseudoDie() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
- + IL_10014: brtrue IL_1001a @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
+ + IL_10013: call System.Boolean Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic::get_PlayerCanPseudoDie() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
+ + IL_10014: brtrue IL_1001a @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
  + IL_10015: call System.Boolean Celeste.Mod.EndHelper.Utils.Utils_DeathHandler::CheckPlayerDeathSkipRemovePlayer() @ [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
  + IL_10016: brtrue.s IL_10018 @ [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
    IL_01c9: ldarg.0
@@ -189,11 +189,11 @@ IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHo
  + IL_10017: br.s IL_1001a @ [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
  + IL_10018: ldarg.0 @ [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
  + IL_10019: call System.Void Celeste.Mod.EndHelper.Utils.Utils_DeathHandler::OnPlayerDeathSkip(Celeste.Player) @ [EndHelper::]Celeste.Mod.EndHelper.EndHelperModule.ILHook_OrigDie(ILContext)
- + IL_1001a: call System.Void Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath::SetPseudoDie() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.PseudoDie(ILContext)
+ + IL_1001a: call System.Void Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic::SetPseudoDie() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.PseudoDie(ILContext)
    IL_01d5: ldarg.0
    IL_01d6: call Monocle.Scene Monocle.Entity::get_Scene()
    IL_01db: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
-   IL_01e0: callvirt !!0 Monocle.Tracker::GetEntity<Celeste.Lookout>()
+   IL_01e0: callvirt T Monocle.Tracker::GetEntity<Celeste.Lookout>()
    IL_01e5: stloc.3
    IL_01e6: ldloc.3
    IL_01e7: brfalse.s IL_01ef

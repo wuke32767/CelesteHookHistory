@@ -1,5 +1,5 @@
 IL: [FemtoHelper::]Celeste.Mod.FemtoHelper.CustomFancyText.ObfuscatedFancyText.InjectSpecialCharHook(ILContext)
-IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.ParseNodesInAddWord(ILContext)
+IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FindNodesInAddWord(ILContext)
 [V_0] System.Single
 [V_1] System.Int32
 [V_2] Monocle.PixelFontCharacter
@@ -62,7 +62,7 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.
    IL_0097: call System.Int32 Celeste.Mod.Helpers.UnicodeStringHelper/ListInt::get_Count()
    IL_009c: ldc.i4.1
    IL_009d: sub
-   IL_009e: bne.un.s IL_00fb
+   IL_009e: bne.un.s IL_10000
    IL_00a0: ldloc.1
    IL_00a1: brfalse.s IL_00b3
    IL_00a3: ldloc V_6
@@ -71,7 +71,7 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.
    IL_00a9: sub
    IL_00aa: call System.Int32 Celeste.Mod.Helpers.UnicodeStringHelper/ListInt::get_Item(System.Int32)
    IL_00af: ldc.i4.s 92
-   IL_00b1: beq.s IL_00fb
+   IL_00b1: beq.s IL_10000
    IL_00b3: ldarg.0
    IL_00b4: ldarg.0
    IL_00b5: ldfld Celeste.Language Celeste.FancyText::language
@@ -83,7 +83,7 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.
    IL_00ce: brfalse.s IL_00d8
    IL_00d0: ldc.r4 0.15
    IL_00d5: stloc.3
-   IL_00d6: br.s IL_00fb
+   IL_00d6: br.s IL_10000
    IL_00d8: ldarg.0
    IL_00d9: ldarg.0
    IL_00da: ldfld Celeste.Language Celeste.FancyText::language
@@ -92,12 +92,12 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.
    IL_00e8: ldloc.1
    IL_00e9: call System.Int32 Celeste.Mod.Helpers.UnicodeStringHelper/ListInt::get_Item(System.Int32)
    IL_00ee: callvirt System.Boolean Celeste.FancyText::Contains(System.String,System.Char)
-   IL_00f3: brfalse.s IL_00fb
+   IL_00f3: brfalse.s IL_10000
    IL_00f5: ldc.r4 0.3
    IL_00fa: stloc.3
- + IL_10000: ldarg.0 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.ParseNodesInAddWord(ILContext)
- + IL_10001: ldc.i4 1 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.ParseNodesInAddWord(ILContext)
- + IL_10002: call System.Void Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks::ParseNode(Celeste.FancyText,Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomCommandTrigger/NodeTypes) @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.ParseNodesInAddWord(ILContext)
+ + IL_10000: ldarg.0 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FindNodesInAddWord(ILContext)
+ + IL_10001: ldc.i4 1 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FindNodesInAddWord(ILContext)
+ + IL_10002: call System.Void Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks::ParseNode(Celeste.FancyText,Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomCommandTrigger/NodeTypes) @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.CustomDialogCommandHooks.FindNodesInAddWord(ILContext)
    IL_00fb: ldarg.0
    IL_00fc: ldfld Celeste.FancyText/Text Celeste.FancyText::group
    IL_0101: ldfld System.Collections.Generic.List`1<Celeste.FancyText/Node> Celeste.FancyText/Text::Nodes
@@ -158,12 +158,12 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.
    IL_019e: ldsfld System.Random Monocle.Calc::Random
    IL_01a3: ldc.i4.m1
    IL_01a4: ldc.i4.1
-   IL_01a5: call !!0 Monocle.Calc::Choose<System.Int32>(System.Random,!!0,!!0)
+   IL_01a5: call T Monocle.Calc::Choose<System.Int32>(System.Random,T,T)
    IL_01aa: conv.r4
    IL_01ab: ldsfld System.Random Monocle.Calc::Random
    IL_01b0: ldc.r4 0.17453292
    IL_01b5: ldc.r4 0.34906584
-   IL_01ba: call !!0 Monocle.Calc::Choose<System.Single>(System.Random,!!0,!!0)
+   IL_01ba: call T Monocle.Calc::Choose<System.Single>(System.Random,T,T)
    IL_01bf: mul
    IL_01c0: stfld System.Single Celeste.FancyText/Char::Rotation
    IL_01c5: dup
@@ -177,7 +177,7 @@ IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.CustomDialogCommands.
    IL_01dc: ldc.i4.s -6
    IL_01de: ldc.i4.3
    IL_01df: ldc.i4.6
-   IL_01e0: call !!0 Monocle.Calc::Choose<System.Int32>(System.Random,!!0,!!0,!!0,!!0)
+   IL_01e0: call T Monocle.Calc::Choose<System.Int32>(System.Random,T,T,T,T)
    IL_01e5: conv.r4
    IL_01e6: stfld System.Single Celeste.FancyText/Char::YOffset
    IL_01eb: dup

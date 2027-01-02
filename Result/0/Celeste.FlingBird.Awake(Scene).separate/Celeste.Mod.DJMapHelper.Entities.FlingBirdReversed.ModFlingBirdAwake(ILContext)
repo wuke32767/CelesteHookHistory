@@ -8,7 +8,8 @@
    IL_0007: ldarg.0
    IL_0008: call Monocle.Scene Monocle.Entity::get_Scene()
    IL_000d: callvirt Monocle.EntityList Monocle.Scene::get_Entities()
-   IL_0012: callvirt System.Collections.Generic.List`1<!!0> Monocle.EntityList::FindAll<Celeste.FlingBird>()
+   IL_0012: callvirt System.Collections.Generic.List`1<T> Monocle.EntityList::FindAll<Celeste.FlingBird>()
+ + IL_10000: call System.Collections.Generic.List`1<Celeste.FlingBird> Celeste.Mod.DJMapHelper.Entities.FlingBirdReversed::RemoveFlingBirdReversedFrom(System.Collections.Generic.List`1<Celeste.FlingBird>) @ [DJMapHelper::]Celeste.Mod.DJMapHelper.Entities.FlingBirdReversed.ModFlingBirdAwake(ILContext)
    IL_0017: stloc.1
    IL_0018: ldloc.1
    IL_0019: callvirt System.Int32 System.Collections.Generic.List`1<Celeste.FlingBird>::get_Count()
@@ -105,7 +106,7 @@
    IL_0115: stfld System.Single Microsoft.Xna.Framework.Vector2::X
    IL_011a: ldarg.1
    IL_011b: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
-   IL_0120: callvirt !!0 Monocle.Tracker::GetEntity<Celeste.Player>()
+   IL_0120: callvirt T Monocle.Tracker::GetEntity<Celeste.Player>()
    IL_0125: stloc.0
    IL_0126: ldloc.0
    IL_0127: brfalse.s IL_013d

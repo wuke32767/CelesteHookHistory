@@ -124,11 +124,11 @@
    IL_018d: call System.Single Monocle.Engine::get_DeltaTime()
    IL_0192: sub
    IL_0193: stfld System.Single Celeste.Debris::lifeTimer
-   IL_0198: br.s IL_01d2
+   IL_0198: br.s IL_10000
    IL_019a: ldarg.0
    IL_019b: ldfld System.Single Celeste.Debris::alpha
    IL_01a0: ldc.r4 0
-   IL_01a5: ble.un.s IL_01d2
+   IL_01a5: ble.un.s IL_10000
    IL_01a7: ldarg.0
    IL_01a8: ldarg.0
    IL_01a9: ldfld System.Single Celeste.Debris::alpha
@@ -140,10 +140,10 @@
    IL_01bf: ldarg.0
    IL_01c0: ldfld System.Single Celeste.Debris::alpha
    IL_01c5: ldc.r4 0
-   IL_01ca: bgt.un.s IL_01d2
+   IL_01ca: bgt.un.s IL_10000
    IL_01cc: ldarg.0
    IL_01cd: call System.Void Monocle.Entity::RemoveSelf()
- + IL_10000: call System.Boolean Celeste.Mod.MintChocolateHelper.Entities.DebrisTweaksController::ShouldReplaceColorLerp() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.DebrisTweaksController.DebrisILUpdate(ILContext)
+ + IL_10000: ldsfld System.Boolean Celeste.Mod.MintChocolateHelper.Entities.DebrisTweaksController::AlternateFadeout @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.DebrisTweaksController.DebrisILUpdate(ILContext)
  + IL_10001: brtrue IL_10002 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.DebrisTweaksController.DebrisILUpdate(ILContext)
    IL_01d2: ldarg.0
    IL_01d3: ldfld Monocle.Image Celeste.Debris::image

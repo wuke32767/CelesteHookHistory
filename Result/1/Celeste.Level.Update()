@@ -104,7 +104,7 @@ IL: [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass5_0.<IlHo
         [CelesteTAS-EverestInterop::]TAS.Utils.HookHelper+<>c__DisplayClass6_0.<IlHook>b__0(ILContext)
 IL: [SSMHelper::]Celeste.Mod.SSMHelper.Entities.DashBoostField.IL_Level_Update(ILContext)
 IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.StylegroundsWhilePausedController.LevelOnUpdate(ILContext)
-IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.EvenOnRetry(ILContext)
+IL: [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.EvenOnRetry(ILContext)
 IL: [GhostModForTas::]Celeste.Mod.GhostModForTas.Utils.Attributes.AttributeUtils.ILLevelUpdate(ILContext)
 [V_0] System.Int32
 [V_1] System.Int32
@@ -175,7 +175,7 @@ IL: [GhostModForTas::]Celeste.Mod.GhostModForTas.Utils.Attributes.AttributeUtils
    IL_0075: brtrue.s IL_00a4
    IL_0077: ldarg.0
    IL_0078: call Monocle.Tracker Monocle.Scene::get_Tracker()
-   IL_007d: callvirt !!0 Monocle.Tracker::GetEntity<Celeste.Player>()
+   IL_007d: callvirt T Monocle.Tracker::GetEntity<Celeste.Player>()
    IL_0082: brfalse.s IL_00a4
    IL_0084: ldarg.0
    IL_0085: ldfld Celeste.ScreenWipe Celeste.Level::Wipe
@@ -430,12 +430,12 @@ IL: [GhostModForTas::]Celeste.Mod.GhostModForTas.Utils.Attributes.AttributeUtils
    IL_0387: brtrue.s IL_03f7
    IL_0389: ldarg.0
    IL_038a: ldfld Celeste.PlayerDeadBody Celeste.Level::RetryPlayerCorpse
- + IL_10011: brfalse IL_0391 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.EvenOnRetry(ILContext)
- + IL_10012: call System.Boolean Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath::NOTPseudoDeadAffectRetries() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.SystemHandlers.PseudoDeath.EvenOnRetry(ILContext)
-   IL_038f: brtrue.s IL_039c
+   IL_038f: brtrue.s IL_10011
    IL_0391: ldarg.0
    IL_0392: call System.Void Monocle.Scene::Update()
    IL_0397: br IL_0445
+ + IL_10011: call System.Boolean Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic::get_PseudoDeadAffectRetries() @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.EvenOnRetry(ILContext)
+ + IL_10012: brtrue IL_0391 @ [MintChocolateHelper::]Celeste.Mod.MintChocolateHelper.Entities.PseudoDeathLogic.EvenOnRetry(ILContext)
    IL_039c: ldarg.0
    IL_039d: ldfld Celeste.PlayerDeadBody Celeste.Level::RetryPlayerCorpse
    IL_03a2: callvirt System.Void Monocle.Entity::Update()
@@ -783,11 +783,11 @@ IL: [GhostModForTas::]Celeste.Mod.GhostModForTas.Utils.Attributes.AttributeUtils
    IL_07bf: brfalse.s IL_07f9
    IL_07c1: call Monocle.Scene Monocle.Engine::get_Scene()
    IL_07c6: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
-   IL_07cb: callvirt !!0 Monocle.Tracker::GetEntity<Celeste.KeyboardConfigUI>()
+   IL_07cb: callvirt T Monocle.Tracker::GetEntity<Celeste.KeyboardConfigUI>()
    IL_07d0: brtrue.s IL_07f9
    IL_07d2: call Monocle.Scene Monocle.Engine::get_Scene()
    IL_07d7: callvirt Monocle.Tracker Monocle.Scene::get_Tracker()
-   IL_07dc: callvirt !!0 Monocle.Tracker::GetEntity<Celeste.ButtonConfigUI>()
+   IL_07dc: callvirt T Monocle.Tracker::GetEntity<Celeste.ButtonConfigUI>()
    IL_07e1: brtrue.s IL_07f9
    IL_07e3: ldarg.0
    IL_07e4: ldfld Celeste.Session Celeste.Level::Session
